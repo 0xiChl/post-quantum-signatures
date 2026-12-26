@@ -1,0 +1,91 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "leanXMSS and leanSPHINCS streaming: a complete two-producer criterion for uniform resumable cursor equality",
+  "research_direction": "Proof-friendly signature verification schedules and implementation equivalence",
+  "claim": "EndpointFusion.result imports Statement.LeanXmss and Statement.LeanSphincs at b813e679. Fix any lawful monad, any effectful Keccak backend and any class P of digest producers containing pure values. Compare staged (pinned sequenceFin collects all results, then feeds their bytes) with run (produce one digest and immediately absorb any newly completed block). Both return the unfinalized state and pending bytes. Start anywhere with strictly fewer than 136 pending bytes.\n\nIt is necessary and sufficient for uniform equality of the entire resumable cursor action at ALL lengths and all such cursors to check just length TWO, with the FIRST producer PURE and the second arbitrary in P. Two is a universally quantified equation, not two test vectors. As sufficient consequences only, the theorem supplies equality after finalizing with every byte suffix against native absorbWith on the serialized digests, and two direct specializations: streaming from the 32-byte leanXMSS header equals sequenceFin followed by LeanXmss.th, and streaming from the 48-byte leanSPHINCS header equals sequenceFin followed by Sphincs.Verification.addressedHash. Both hold for every field/address and length. Equality is in the given monad, not just equality of returned hash bits after erasing effects.\n\nUnconditional application: for every pure backend f instrumented to increment a Nat on each permutation, the fused leanXMSS OTS leaf equals the pinned Verification.otsLeaf as a StateM Nat action for all parameters, leaf indices, messages, randomizers and value tables. This includes decode rejection, output and final count from every initial count. The proof discharges the criterion for the actual chain computations; it does not assume that their effects commute.\n\nSignature benchmark tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (input format unchanged; no size theorem, XMSS leaf permutation count preserved only, not modeled, not modeled, not applicable: not modeled). No FORS risk predicate; this is implementation refinement, not parameter selection.",
+  "novelty": "Unlike #4631, an emitted block actually performs the backend effect before producing the next digest. Pure streaming proofs #602 and #606 cannot justify moving a flush past the next effectful endpoint, and #3012 deliberately retains the endpoint table. The substantive direction is sufficiency of the two-producer test for uniform resumable cursor equality. After a flush at most 15 input bytes survive, so a second 16-byte digest fits without another permutation. Its bytes and the prior flush state can both be recovered from the final cursor. Injectivity proved bitwise from HashSig.littleEndianBytes therefore turns equality at this tiny context into a swap law for every continuation. Lift that law through the dependent sequenceFin collector and induct on producers, using a separate native full-block identity with arbitrary suffix. No global commutative-monad instance is required. The same theorem handles XMSS leaf endpoints, SPHINCS WOTS endpoints or FORS roots when their producer class meets the test. It replaces separate pure absorption inductions without counting either as a new result.",
+  "limitations": "Necessity is for uniform resumable cursor equality, not for final truncated output, one fixed header, one producer table or successful signatures alone. Not every stateful backend passes. A deployment must prove Two for its producer class; arbitrary effect logs are not assumed reorderable. No whole-verifier cost claim in the candidate, timing, whole-scheme theorem, runtime-memory, binary, gas, security or standards certification claim. The XMSS instantiation preserves the count, not the ordered log of permutation arguments. The 136-byte bound is a precondition on the incoming carry, not a new optimal memory bound. Local reuse is not adoption or credit. The cursor is the state of endpoint production and absorption. The checked leaf example does not establish pause and resume for an entire signature verifier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/602",
+      "relationship": "Source of the pure cursor convention and continuation proof pattern. Here endpoint production and block absorption can both have effects."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/606",
+      "relationship": "Separate public use of the same pure streaming architecture. Our two-input criterion covers arbitrary producer families and all tweak fields; no whole-verifier or carry novelty claimed."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement",
+      "relationship": "Native sequenceFin, digest serialization, absorbWith and the two compression boundaries compared directly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/514",
+      "relationship": "Already counts permutations using StateM Nat. Counting is not new. Here we prove equality across a schedule change. In a separate local client, its sim_walkChain and sim_xth1 discharge the producer invariant for the two-producer rule, transferring its verifier proof to the streamed leaf. No dependency on that client in the candidate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4476",
+      "relationship": "State transport is distinct from changing the placement of block effects within a single interpretation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4631",
+      "relationship": "Closest buffered collector: blocks retained or a PURE emitter with append and finalization laws. Delaying effects as data does not prove that executing the effectful block call now commutes with later producers. We characterize exactly that and prove the native hash bridges."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4057",
+      "relationship": "Reindexes the producers themselves. We keep them ordered, but interleave native block calls with them."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3012",
+      "relationship": "Effect-preserving lane gather after collecting XMSS endpoints. It does not move absorption across future producers. We decide exactly when that reordering works uniformly."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/602",
+        "title": "Stream leanSPHINCS verifier compression with a sharp 128-byte carry",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Source of the pure cursor convention and continuation proof pattern. Here endpoint production and block absorption can both have effects.",
+        "priority_evidence": "Credited on the research branch before this work."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/606",
+        "title": "Stream the whole leanXMSS verifier: sharp 128-byte leaf carry, single-block path hashes",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Separate public use of the same pure streaming architecture. Our two-input criterion covers arbitrary producer families and all tweak fields; no whole-verifier or carry novelty claimed.",
+        "priority_evidence": "Credited on the research branch before this work."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement",
+        "title": "LeanVM signature statements",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Native sequenceFin, digest serialization, absorbWith and the two compression boundaries compared directly.",
+        "priority_evidence": "Active Policy v7 leanVM pin."
+      }
+    ],
+    "discovery_basis": "Generalize the repeated pure cursor argument and ask what a resumable two-entry observation forces when block calls and later producers interact."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hashsig-two-producer-fusion.json",
+    "reproduce": "Check EndpointFusion.result using the pinned Policy v7 six-checker verifier on this version-2 artifact; no dependency bundles."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Devin"
+    },
+    "contributions": "AI-assisted with Devin: formulated the two-producer criterion and formalized the proof and implementation bridges, building on the credited pure cursor pattern identified in provenance. Codex reviewed the result and edited the description."
+  }
+}
