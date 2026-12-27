@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact subsystem-lift outcome law: Born measure from reduced state, complement no-signalling (formal)",
+  "claim": "Contribution.result over pinned QuantumFoundations@5ecbeec2 (SubInstrument.lift over Subsystem, DSubInstrument.outcomeMeasure): for every subsystem S of a register M (factorization M ≃ A × S.rest), every subinstrument p on A, every substate σ on M, and reduced matrix ρ = traceRight A S.rest (σ.matrix.submatrix S.equiv.symm S.equiv.symm): (1) (p.lift S).outcomeMeasure σ is exactly the Born sum over outcomes a of ENNReal.ofReal (p.branch a ρ).trace.re • dirac a; (2) the lifted law is determined by the reduced matrix: any substate τ with the same reduced matrix ρ gives the same lifted outcome measure; (3) complement no-signalling: a later lossless operation on S.rest tagged with the first outcome does not change the first outcome law.",
+  "novelty": "Upstream DSubInstrument/Observe proves outcomeMeasure_frame for a product reference register (the Subsystem.fst case) and marginal preservation under lossless continuations, but states no outcome law for a general subsystem factorization M ≃ A × S.rest with entangled complement. This record gives that law: the lifted Born measure depends only on the reduced matrix, with reduced-state determination and complement no-signalling. Disclosure: own PR #5314 stated a wider 8-conjunct version and was invalidated pre-merit on canonical statement size (>32768B, 0 penalty, not a merit decision); this is the same own topic narrowed to the three substantive conjuncts (corollary total/singleton/coarse-graining/zero conjuncts dropped, not padding), pp.all non-whitespace 13.6KB. Posting-day plain-phrase scout (merged+open+closed): \"subsystem lift outcome\", \"lift outcomeMeasure reduced\", \"no-signalling subsystem outcome\" hit only own #5314; \"SubInstrument.lift outcomeMeasure\" 0 hits.",
+  "prior_art": [
+    {
+      "reference": "Pinned QuantumFoundations@5ecbeec2 DSubInstrument/Observe outcomeMeasure_frame and SubInstrument.map_fst_outcomeMeasure_bind_map_prodMk",
+      "relationship": "Foundation: product-reference framing and lossless-continuation marginals. This record generalizes framing to arbitrary subsystem factorizations and adds determination/zero/complement laws not stated upstream."
+    },
+    {
+      "reference": "Pinned QuantumFoundations@5ecbeec2 SubInstrument/Subsystem lift, lift_branch_apply, Lossless.lift, branch_lift_comm_complement",
+      "relationship": "Foundation: subsystem lift and branch commutation. No outcome-measure law for lift is stated there."
+    }
+  ],
+  "research_direction": "QROM signature adversary semantics: exact reference-register/subsystem outcome laws and no-signalling over pinned QuantumFoundations",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original outcome law composed from the pinned QuantumFoundations subsystem-lift and outcome-measure definitions, generalizing upstream product-reference framing to an arbitrary subsystem factorization; duplicate search recorded in prior_art. Narrowed resubmission of own #5314 (invalidated pre-merit on canonical size), disclosed in novelty."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-subsystem-lift-outcome-law-exact.json",
+    "reproduce": "pnp format + pnp check on this record at the current protocol pin, then hosted preflight on the exact PR head. Locally the source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true against the pinned QuantumFoundations modules; axioms propext, Classical.choice, Quot.sound; triviality simp/decide/omega/rfl all fail at the root; pp.all non-whitespace 13,590B."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: subsystem-lift outcome law, Lean formalization, collision scout and gate checks."
+  },
+  "limitations": "Exact outcome semantics of the pinned subsystem-lift layer for finite registers and arbitrary outcome types; it proves no disturbance bound, unforgeability, or QROM query bound by itself. Reduced-state determination is one direction (same reduced matrix, same law), not a converse reconstruction of the reduced matrix from all outcome laws."
+}
