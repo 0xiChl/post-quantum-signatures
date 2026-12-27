@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact PSD sign classification for pinned QuantumFoundations Kronecker product: both PSD, both NSD, or zero factor; zero iff and one-sided transfer (formal)",
       "targets": "InvolutiveStar.toStar StarAddMonoid.toInvolutiveStar AddCommMonoid.toAddMonoid NonUnitalNonAssocSemiring.toAddCommMonoid NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5237-adc2b7f18d91-2e8d8a0048e3.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52104518618",
-      "updatedAt": "2026-12-27T15:09:52.591Z",
+      "updatedAt": "2026-12-27T15:09:59.742Z",
       "commentId": 8113358045,
       "githubAuthorId": 153964677,
       "prCreatedAt": "2026-12-27T05:56:19Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T15:09:59.742Z"
     },
     {
       "id": "pr-5242-6ec913a0c7cf-950d562a4dad",
