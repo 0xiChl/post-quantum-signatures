@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio determined-cost exact: singleton cost support iff every response is the handler answer, sharp two-path dichotomy (formal)",
       "targets": "OracleSpec.Range MonadAttach.support PFunctor.FreeM.instMonadAttach OracleSpec.toPFunctor WriterT.run WriterT.instMonadOfMonoid Multiplicative.monoid QueryImpl.withAddCost CostModel.queryCost OracleSpec QueryImpl OracleComp CostModel",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5078-326a519ac3ea-fd63a31e7d48.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52029139104",
-      "updatedAt": "2026-12-27T02:55:28.869Z",
+      "updatedAt": "2026-12-27T02:55:34.531Z",
       "commentId": 8097148723,
       "githubAuthorId": 280230258,
       "prCreatedAt": "2026-12-26T15:55:46Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T02:55:34.531Z"
     },
     {
       "id": "pr-5085-5c87be71f1a0-ecc7640c8995",
