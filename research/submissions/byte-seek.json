@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Locate arbitrary native EthLib XMSS claim-set bytes in ragged input rows",
+  "claim": "Seek.result proves a direct reader returns exactly the native serialized byte or none at every natural offset for all statement and signature arrays. A second conjunct proves the occurrence locator and the reverse row-column index are partial inverses in both directions.",
+  "novelty": "Use minima of paired row widths to skip whole rows and quotient and remainder to select a column and one of three source fields. No flattened entries or serialized buffer is built by the reader. The inverse law preserves distinct positions even for repeated identical inputs and excludes unpaired columns and empty rows.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean#L94-L111",
+      "relationship": "Defines the native ordered serialization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+      "relationship": "Zip-min length accounting versus exact byte values."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2972",
+      "relationship": "Surplus input invariance versus lookup of individual output positions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3973",
+      "relationship": "My earlier decoder goes from flat signature payload to rows. The new reader goes from rows to arbitrary output bytes including keys and messages."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4131",
+      "relationship": "Archive lookup for signature prefixes, separate from claim serialization."
+    }
+  ],
+  "research_direction": "Functional correctness of ordered key, message and signature serialization in EthLib XMSSProver.claimSet.proveAggregates",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean#L94-L111",
+        "relationship": "Defines the native ordered serialization.",
+        "title": "EthLib XMSSProver.claimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+        "relationship": "Zip-min length accounting versus exact byte values.",
+        "title": "leanXMSS claim-set prover and merge have exact 1620-byte accounting: zip-min truncation, per-occurrence cost, no merge deduplication",
+        "authors": [
+          "ujfbeohmtahl"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2972",
+        "relationship": "Surplus input invariance versus lookup of individual output positions.",
+        "title": "Exact leanXMSS claim-set prover length-mismatch frontier: surplus rows, statements and signatures are byte-for-byte inert, a missing row is rejected",
+        "authors": [
+          "sfvh043104"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3973",
+        "relationship": "My earlier decoder goes from flat signature payload to rows. The new reader goes from rows to arbitrary output bytes including keys and messages.",
+        "title": "Exact flat-byte decoder for EthLib XMSS signature matrices and equivalence to native prover completeness",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared native ordered entry production with length, truncation and flat decoding results to isolate exact input provenance of output bytes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/byte-seek.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/byte-seek.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the direct reader and reverse index and proved native byte equality and the inverse law."
+  },
+  "limitations": "The reader builds a zipped row list and can scan it twice. No timing, allocation, validity or cryptographic claim. The inverse concerns occurrences, not uniqueness of values. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
