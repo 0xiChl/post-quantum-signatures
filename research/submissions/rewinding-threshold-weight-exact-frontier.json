@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Rewinding threshold-attempt expected weight exact in all regimes: k times average up to the accepting count, saturated formula and equality frontier beyond",
+  "claim": "One theorem, Contribution.thresholdWeight_exact_frontier, over the pinned VCVio threshold attempt (ProbComp.thresholdWeight and ProbComp.listWeight at VCVio de1c84d6): a threshold attempt draws one challenge uniformly from a pool list l, stops if it rejects, and otherwise keeps drawing without replacement until k accepting challenges are collected. Write G for the number of accepting positions in l, W for the total weight listWeight w l, and B for the total weight of rejecting positions. The expected inspected weight is exactly k * W / |l| when k <= G, and exactly (G * W + B) / |l| when k > G, with no side conditions (empty pool and k = 0 included, in NNReal arithmetic). Consequently the upstream bound thresholdWeight_le, thresholdWeight <= k * W / |l|, is an equality if and only if k <= G, or W = 0, or k = G + 1 with all weight on rejecting positions. In the unsaturated regime the first-draw decomposition and the upstream exact drawWeight formula telescope to k times the average weight; beyond saturation an accepting first draw forces the continuation to inspect the whole remaining pool, giving the saturated value (G * W + B) / |l|, independent of k, so the bound keeps growing with k while the true expected work stops. The boundary case k = G + 1 with weight only on rejecting positions is the unique nontrivial saturated equality case: there the attempt still inspects G + 1 positions in expectation-weighted terms because every accepting position is weightless.",
+  "novelty": "Upstream VCVio Rewinding.ThresholdWeights defines thresholdDraws/thresholdWeight, identifies thresholdWeight with the expected inspected weight (lintegral_listWeight_thresholdDraws), and proves only the inequality thresholdWeight_le: expected work at most k times the pool average weight. It states no exact value in either regime and no equality condition. The exact drawWeight formula upstream (drawWeight_eq) covers only drawing until r successes with r at most the accepting count; the exhaustion value of drawWeight beyond that count is not in upstream and is proved here as a private lemma. GitHub search on MuncleUscles/post-quantum-signatures: thresholdWeight (0 PRs), thresholdDraws (0), thresholdWeight_le (0); the closest result is #4629, a drawWeight exhaustion trichotomy for the plain draw-until loop, which does not treat the threshold attempt's rejecting-first-draw stop, its saturated expected weight, or the equality frontier of thresholdWeight_le. The new step is the exact two-regime formula for the threshold attempt and the iff classification of equality in the upstream bound, including the weightless-accepting boundary case k = G + 1, grouped in one submission. Different family from rewinding-fixedtape, fors-covering, salted-merkle, entropy-smoothing, hash-and-mac, gamma-spread, SDH, pairing-dlog, uber-independence, CoCDH/SXDH, XMSS, coordinate-fork and threshold-error.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/Rewinding/ThresholdWeights.lean",
+      "relationship": "Defines thresholdDraws and thresholdWeight, proves lintegral_listWeight_thresholdDraws and the bound thresholdWeight_le; no exact two-regime value and no equality classification."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/Constructions/WithoutReplacement/Weighted.lean",
+      "relationship": "Defines listWeight and drawWeight and proves drawWeight_eq for r at most the accepting count and drawWeight_le; the exhaustion value for r above the accepting count is proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4629",
+      "relationship": "Closed drawWeight exhaustion trichotomy and bound-equality frontier for the plain draw-until loop; does not cover the threshold attempt, its saturated formula, or equality in thresholdWeight_le."
+    }
+  ],
+  "research_direction": "Exact expected weighted work and bound-equality frontier for the pinned VCVio rewinding threshold attempt.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision; upstream proves only thresholdWeight_le, no exact formula or equality case.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/Rewinding/ThresholdWeights.lean",
+        "relationship": "Threshold-attempt model used in the proof; the exact two-regime formula and equality frontier are proved here.",
+        "title": "VCVio.CryptoFoundations.Rewinding.ThresholdWeights at the pinned Policy v7 commit"
+      }
+    ],
+    "discovery_basis": "Read VCVio Rewinding/ThresholdWeights at the Policy v7 pin de1c84d6 (VCVio prefix in post-quantum-signatures-config/.open-math/open-policy.json libraries); upstream thresholdWeight_le is an inequality whose proof already telescopes to equality below saturation, suggesting the exact frontier. GitHub PR search on MuncleUscles/post-quantum-signatures: thresholdWeight (0 total), thresholdDraws (0), thresholdWeight_le (0), drawWeight (1, #4629 exhaustion trichotomy for draw-until, checked and cited), eagerTable (0), logCounted (1, #5054), thresholdError (2, #3510/#4335). Avoided rewinding-fixedtape, fors-covering, salted-merkle, entropy-smoothing, hash-and-mac, gamma-spread, SDH, pairing-dlog, uber-independence, CoCDH/SXDH, XMSS, coordinate-fork and threshold-error families. Limits: search-API title/body matching, not every PR body read in full."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rewinding-threshold-weight-exact-frontier.json",
+    "reproduce": "Verified locally on 2026-12-27 with Lean 4.36.0 and VCVio at de1c84d6a948a3f7f6b379d94dd4358904188b34: lake env lean --trust=0 on the bundle source with the listed import exited 0, and #print axioms Contribution.thresholdWeight_exact_frontier reported only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I read the pinned VCVio Rewinding.ThresholdWeights module, which bounds a threshold attempt's expected inspected weight by k times the pool average, checked GitHub PR search for thresholdWeight/thresholdDraws/thresholdWeight_le (all zero) and the closest drawWeight result #4629, and proved the exact frontier: expected weight k * W / |l| for k at most the accepting count G and (G * W + B) / |l| beyond saturation, where B is the rejecting weight, with equality in the upstream bound iff k <= G, W = 0, or k = G + 1 with all weight on rejecting positions. The saturated regime uses a private exhaustion lemma: drawing for more successes than the pool contains inspects the whole pool."
+  },
+  "limitations": "This is about the pinned VCVio ProbComp.thresholdWeight recursion exactly as stated: a list pool with positions counted separately, NNReal weights, first draw uniform over positions, rejection stops the attempt. By upstream lintegral_listWeight_thresholdDraws it is the expected inspected weight of thresholdDraws. It does not bound the success probability or expected number of complete reruns of a threshold finder, any knowledge error, or a signature parameter set; no sig_bytes/verifier_hashes/eip7623_total_gas/signing_hashes/q_s improvement is claimed."
+}
