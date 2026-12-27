@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exactly which test suites certify byte equality of ragged XMSS prove-and-merge batches",
+  "claim": "For any nonempty suite assigning signature vectors to input labels, agreement on the suite implies identical merged proof bytes on every assignment for every pair of native claim-set batch plans iff each pair of distinct labels differs in some test. Plans may use different statement arrays, repeated labels, arbitrary numbers of batches and both kinds of zip truncation.",
+  "novelty": "An implementer can therefore use binary label digits and two distinct vector markers for a finite label space, without testing all possible vector contents. The proof factors nested native calls through the ordered surviving claim and label positions. Codec inversion recovers the observations at every position. Necessity uses a single native statement with one key and a separating assignment.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+      "relationship": "Length accounting does not recover which inputs occupy each surviving output position."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2158",
+      "relationship": "Aggregator composition gives semantic laws assuming completeness and soundness. This proof gives a necessary and sufficient test criterion for literal output equality under a specific native prover."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5071",
+      "relationship": "That decoder reconstructs complete proofs from labels on valid rows. Here labels name signature input slots and the concern is test coverage for equality of two executions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5297",
+      "relationship": "Our separate inverse-image submission fixes statements and a target and searches over unknown rows. This theorem compares two fixed schedules under universal substitutions. The codec argument is shared."
+    }
+  ],
+  "research_direction": "Complete regression tests for batch scheduling of native claim-set provers",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Xmss/ClaimSet.lean",
+        "title": "EthLib.Cryptography.Xmss.ClaimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "The public EthLib source at the policy pin predates this submission.",
+        "relationship": "Uses both native prover methods, their nested zip order and the private upstream ClaimSet round-trip argument also adapted in #5297. The test separation criterion and proof of necessity are specific to this submission."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation with related open and adjudicated PR titles. The citations describe nearby work identified in that review. No claim of general priority is intended."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-batch-cuts.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-batch-cuts.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed this proof for metaremover. Local Lean checks use a subset of pinned declarations with an equivalent decoder termination proof. Full imports require hosted verification."
+  },
+  "limitations": "The theorem concerns exact bytes with fixed routing and shapes. It does not establish verifier acceptance, require valid signatures, or cover routing decisions that depend on vector contents. The binary illustration is a consequence of the criterion, not a formal cost bound."
+}
