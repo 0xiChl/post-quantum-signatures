@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Optimal d-ary leaf-order count exact: recursive child-block permutation characterisation and (d!)^((d^h-1)/(d-1)) optimal orders (formal)",
+  "claim": "PROVED IN THIS SUBMISSION: The optimal-order count for d-ary leaf-visiting orders. OptimalOrderCount.result proves, for d >= 2 and h >= 1: (1) a leaf-visiting order of a perfect d-ary tree of height h is optimal, attaining the all-orders minimum fresh-sibling cost, if and only if it is a recursive child-block permutation (optOrders); equivalently, if and only if at every level l < h the level-l block sequence has exactly d^(h-l)-1 transitions, i.e. single contiguous runs of every block; (2) the number of optimal orders is exactly (d!)^((d^h-1)/(d-1)); (3) at the pinned leanXMSS height (d = 2, h = logLifetime = 32, lifetime = 2^32 leaves) the count is 2^(lifetime-1). This answers the stated gap in credited PR #947, whose limitations say verbatim: 'the recursive child-block permutation description and the optimal-order count (d!)^((d^h-1)/(d-1)) are verified by Python in exhaustive cases, not formalised in Lean.' Context (combinatorial signer-state law for XMSS/WOTS leaf ordering): the count is exact for perfect d-ary trees and fresh-sibling node count only; hash recomputation, node retention/caching policy, batching and byte/gas floors are not modelled; no unforgeability or QROM claim.",
+  "novelty": "No prior merged or open PR formalises the recursive child-block permutation characterisation of optimal leaf orders or the optimal-order count in Lean. Credited PR #947 proves the all-orders minimum fresh-sibling cost 2*d^h - (d-1)*h - 2 and the equality-case single-run characterisation, but states verbatim that the recursive child-block permutation description and the optimal-order count are verified by Python in exhaustive cases, not formalised in Lean; this submission proves exactly those two missing pieces in Lean. The characterisation proof is new Lean mathematics, not a transcription of #947's Python enumeration: the forward direction splits an optimal order into its level-h blocks and forces each block's transition count by a sum argument over the flattened blocks; the converse recovers the child permutation from the block decomposition via a bijection between block positions and child indices and applies the induction hypothesis to each unshifted child block. The count is proved by induction through the image cardinality of the child-block map, with the exponent identity (d^(h+1)-1)/(d-1) = d*((d^h-1)/(d-1)) + 1. The binary sequential-optimality record #885 and the d-ary sibling-refresh law #487 are context only; neither states the recursive characterisation or the count.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#947 (merged, credited +325, dary-leaf-order-minimum-equality)",
+      "relationship": "Supplies the stated gap this submission fills: its limitations say verbatim 'the recursive child-block permutation description and the optimal-order count (d!)^((d^h-1)/(d-1)) are verified by Python in exhaustive cases, not formalised in Lean.' #947 proves the all-orders minimum 2*d^h - (d-1)*h - 2 and the equality-case single-run characterisation over the same stepCost/trans definitions (restated in-namespace here) and the same perfect d-ary trees. This submission proves exactly the two missing pieces #947 leaves open, with new machinery (block split + sum forcing, position-to-child bijection, image-cardinality count); #947's minimum and single-run characterisation are prior art only and their proofs are not reused."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#885 (merged, Exact optimality of sequential leaf order for Merkle authentication-path updates)",
+      "relationship": "The binary sequential-optimality record: it proves the sequential leaf order is optimal for Merkle authentication-path updates. It treats one optimal order, not the enumeration of all optimal orders, and it does not state the recursive child-block permutation characterisation or the (d!)^((d^h-1)/(d-1)) count proved here. Cited as the binary-case context for the d-ary enumeration."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#487 (merged, Exact Per-Step Sibling Refresh Law, Universal < 2 Amortized Sequential XMSS Cost, and Batch-Equivalence Theorem for d-ary Merkle Trees)",
+      "relationship": "The d-ary sibling-refresh law: per-step refresh cost and amortized sequential cost for d-ary Merkle trees. It is a cost law for the sequential order, not an enumeration of optimal orders; it does not state the recursive characterisation or the optimal-order count proved here. Cited as the d-ary cost-law context."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3102 (merged, credited +900, exact WOTS+C codeword antipode frontier)",
+      "relationship": "Precedent for anchoring at the pinned Statement targets: #3102 proves its law with conjuncts reaching Statement.LeanSphincs / Statement.LeanXmss, the same INTAKE_TARGET pattern this submission uses with Statement.LeanXmss (logLifetime, lifetime in the root). A different object (antipode frontier: fixed-point dichotomy, distance spectrum, midpoint parity); cited as the Statement-anchoring precedent."
+    }
+  ],
+  "research_direction": "Optimal-order count for d-ary leaf-visiting orders",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/947",
+        "title": "d-ary leaf-order minimum exact: all-orders fresh-sibling bound and equality-case single-run characterisation",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "Supplies the stated gap this submission fills: its limitations say verbatim 'the recursive child-block permutation description and the optimal-order count (d!)^((d^h-1)/(d-1)) are verified by Python in exhaustive cases, not formalised in Lean.' This submission proves exactly those two missing pieces in Lean over the same stepCost/trans definitions and the same perfect d-ary trees; #947's minimum and single-run characterisation are prior art only and their proofs are not reused.",
+        "priority_evidence": "Credited PR #947, merged Dec 12, 2026, +325 research points."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/885",
+        "title": "Exact optimality of sequential leaf order for Merkle authentication-path updates",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "The binary sequential-optimality record: one optimal order, not the enumeration of all optimal orders; it does not state the recursive characterisation or the count proved here.",
+        "priority_evidence": "Merged PR #885, merged Dec 12, 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/487",
+        "title": "Exact Per-Step Sibling Refresh Law, Universal < 2 Amortized Sequential XMSS Cost, and Batch-Equivalence Theorem for d-ary Merkle Trees",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "The d-ary sibling-refresh cost law for the sequential order; it does not enumerate optimal orders or state the recursive characterisation or the count proved here.",
+        "priority_evidence": "Merged PR #487, merged Dec 9, 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3102",
+        "title": "Exact WOTS+C codeword antipode frontier: fixed-point dichotomy, distance spectrum, midpoint parity",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "Precedent for anchoring at the pinned Statement targets, the same INTAKE_TARGET pattern this submission uses with Statement.LeanXmss. A different object (antipode frontier); cited as the Statement-anchoring precedent.",
+        "priority_evidence": "Credited PR #3102, merged Dec 20, 2026, +900 research points."
+      }
+    ],
+    "discovery_basis": "Dec 20 Limitations-mining scout (rank PQS 5, A-P5): credited PR #947's limitations state verbatim 'the recursive child-block permutation description and the optimal-order count (d!)^((d^h-1)/(d-1)) are verified by Python in exhaustive cases, not formalised in Lean.' #947, #885 and #487 submissions and artifacts read live from the research branch Dec 27 and the distinction verified by content (minimum + single-run characterisation vs recursive characterisation + count), not by titles. Crowding re-verified live Dec 27 by content over 1,652 research submission files: 'child-block permutation', 'recursive child-block' and 'optimal-order count' appear only in #947's submission; '(d!)' appears only in #947 plus two WOTS+C geodesic-midpoint records on a different object; slug dary-leaf-order-optimal-count verified free (404 on research). Python math check first (math_check.py): 4,049 checks, 0 failures (exhaustive optimal-set enumeration at (2,1), (2,2), (2,3), (3,2); recurrence vs formula at (3,3) = 13,060,694,016; 2,000 random recursive (3,3) orders all optimal; 0 of 2,000 random permutations of 27 leaves optimal; sequential order optimal at eight (d,h) pairs). Checked locally with Lean 4.36.0 + pinned Mathlib fc4f59e5 (axioms propext, Classical.choice, Quot.sound only; no sorry, no native_decide; compiles clean at 2M heartbeats, the verifier's limit; local statement-closure diagnostic: root statement constants include LeanXmss.logLifetime and LeanXmss.lifetime, BUNDLE = 2 candidate-namespace constants (optOrders, isOpt), precedented by credited #2255 and the A-P7 submission, pp.all statement 1,936 B, well under the 32,768 B canonical limit). Pin re-verified live Dec 27: da044c0f7b80e61da5d03305fd5391083ab82a94, not rolled; research head e41e49e2e51dd0050d366e2092005b931400d962 (re-verify at pipeline time)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dary-leaf-order-optimal-count.json",
+    "reproduce": "Hosted verification: pnp preflight PR_NUMBER --wait (Open-Mathematics-Check, 6-checker Lean 4.36.0). Local format check: pnp check research/submissions/dary-leaf-order-optimal-count.json. Local kernel check: Lean 4.36.0 + Mathlib fc4f59e5 on the artifact source passes at 2M heartbeats with axioms propext, Classical.choice, Quot.sound only; no sorry, no native_decide. Python model check: math_check.py, 4,049 checks, 0 fails."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): Dec 20 scout finding the stated gap in credited PR #947 (rank PQS 5, A-P5); live read of #947, #885 and #487 submissions and artifacts and verification of the distinction by content; live crowding re-verification by content over 1,652 research submission files; Python math check establishing the optimal-order count numerically before the Lean proof (4,049 checks, 0 fails, including exhaustive enumeration and the (3,3) = 13,060,694,016 instance); Lean proof of the recursive child-block permutation characterisation and the exact count, with the root reaching the pinned Statement.LeanXmss definitions (BUNDLE = 2, precedented by credited #2255 and the A-P7 submission).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x9480bb0Dc7aAe5b13B239132105083481eE94f8C"
+  },
+  "limitations": "Perfect d-ary trees and fresh-sibling node count only: it characterises and counts the optimal leaf-visiting orders for a fixed height and arity, and it does not model hash recomputation, node retention/caching policy, batching or byte/gas floors, and it is not a signature-format change. Multi-tree and mixed-arity orders are not classified here, and the count is exact only for the stated optimal-order predicate (single contiguous runs of every block at every level). The leanXMSS conjunct is a specialization at the pinned height (logLifetime 32, lifetime 2^32 leaves), not a statement about the deployed XMSS implementation. No unforgeability or QROM claim."
+}
