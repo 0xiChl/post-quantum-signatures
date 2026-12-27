@@ -1,6 +1,35 @@
 {
   "entries": [
     {
+      "id": "pr-5270-30a823bc5d7b-d304d8edb9a4",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 5270,
+      "head": "30a823bc5d7b90d37e82608f65fc3caec71715f0",
+      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Same-index Merkle equivocation in the ROM: #3457's (Q+2H)/N bound tight to first order (Q >> 2^H), best success >= 1-(1-1/N)^(Q-2^H+H) (formal)",
+      "targets": "NPow.toPow Monoid.toNPow ENNReal.instLE ENNReal.instSub ENNReal.instOne Semiring.toMonoid CommSemiring.toSemiring ENNReal.instCommSemiring DivInvMonoid.toDiv ENNReal.instDivInvMonoid AddMonoidWithOne.toNatCast",
+      "status": "provisional",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-3457-0ead315f94e6-29af1a45ae25"
+      ],
+      "report": "reports/pr-5270-30a823bc5d7b-d304d8edb9a4.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52145130246",
+      "updatedAt": "2026-12-27T18:44:11.528Z",
+      "commentId": 8116270223,
+      "creditDueAt": 1798397077416,
+      "githubAuthorId": 56756534,
+      "prCreatedAt": "2026-12-27T08:47:57Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-5277-bb81cbe39715-e9fbba1f13b1",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -24,35 +53,6 @@
       "commentId": 8116717204,
       "githubAuthorId": 282221833,
       "prCreatedAt": "2026-12-27T09:15:05Z",
-      "needsResume": true
-    },
-    {
-      "id": "pr-5270-30a823bc5d7b-d304d8edb9a4",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 5270,
-      "head": "30a823bc5d7b90d37e82608f65fc3caec71715f0",
-      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Same-index Merkle equivocation in the ROM: #3457's (Q+2H)/N bound tight to first order (Q >> 2^H), best success >= 1-(1-1/N)^(Q-2^H+H) (formal)",
-      "targets": "NPow.toPow Monoid.toNPow ENNReal.instLE ENNReal.instSub ENNReal.instOne Semiring.toMonoid CommSemiring.toSemiring ENNReal.instCommSemiring DivInvMonoid.toDiv ENNReal.instDivInvMonoid AddMonoidWithOne.toNatCast",
-      "status": "provisional",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-3457-0ead315f94e6-29af1a45ae25"
-      ],
-      "report": "reports/pr-5270-30a823bc5d7b-d304d8edb9a4.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52145130246",
-      "updatedAt": "2026-12-27T18:44:05.917Z",
-      "commentId": 8116270223,
-      "creditDueAt": 1798397077416,
-      "githubAuthorId": 56756534,
-      "prCreatedAt": "2026-12-27T08:47:57Z",
       "needsResume": true
     },
     {
