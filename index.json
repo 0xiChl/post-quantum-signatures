@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact FORS root prefix-verification downgrade forgery dichotomy: a verifier checking only the first k tree roots accepts iff those k roots match",
       "targets": "EthLib.Cryptography.Xmss.XMSS_SIGNATURE_SIZE Name getElem lambda NatLtLength",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5069-f2db737f71b2-4300a637db18.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52025132993",
-      "updatedAt": "2026-12-27T01:33:15.570Z",
+      "updatedAt": "2026-12-27T01:33:22.429Z",
       "commentId": 8096428145,
       "githubAuthorId": 322332735,
       "prCreatedAt": "2026-12-26T15:20:35Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T01:33:22.429Z"
     },
     {
       "id": "pr-5065-a88fdcbe2ce9-e76c66ab418f",
