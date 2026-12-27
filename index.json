@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact deadline oracle for ordered EthLib XMSS proof merges with staggered arrivals",
       "targets": "EthLib.Cryptography.Xmss.XMSSChecks EthLib.Cryptography.Xmss.XMSSProver EthLib.Cryptography.Xmss.XMSSProver.MergeSoundOn EthLib.Cryptography.Xmss.XMSSAggregateStatement EthLib.Cryptography.Xmss.XMSSChecks.verifyAggregates Max.max",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5296-d73418a3ad14-806849d14976.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52162087007",
-      "updatedAt": "2026-12-27T21:25:15.182Z",
+      "updatedAt": "2026-12-27T21:25:24.441Z",
       "commentId": 8118912148,
       "githubAuthorId": 116074301,
       "prCreatedAt": "2026-12-27T11:10:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T21:25:24.441Z"
     },
     {
       "id": "pr-5297-ff5fc1d29931-fb1cc24ccfab",
