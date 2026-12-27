@@ -21,13 +21,30 @@
       "impactReserve": "65",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-5285-43bdad65ad38-cdbcc10c2831",
+        "status": "provisional",
+        "budget": 65,
+        "band_points": 21,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-4145-7be0e5180b1e-50a80ed3fb3d",
+            "points": "21",
+            "reason_excerpt": "Useful but replaceable known infrastructure. The downstream ref_entry proof applies the earlier artifact's shape-and-entry conjunct to the actual addressed FORS node function; its entry recurrence supplies ref_zero and ref_succ, which support forest_ok and the final opening equality. This is substantive proof use, not merely a citation or import. However, the reused Merkle-level recurrence is standard infrastructure that could be reproved directly; the new tile-prefix invariant, cross-tree routing and cut composition remain downstream contributions. The evidence supports modest infrastructure ",
+            "reason_hash": "c8213b5d06758ee8057569aa753551fd0d68e085a39b7fb5716016882819b22d"
+          }
+        ],
+        "reason": "Award one band, paying 21 points from the existing 65-point attribution reserve. The bounded eligible excerpt identifies the exact shape-and-entry law, and the downstream proof demonstrates its concrete use. No artificial splitting, circular attribution or duplicate allocation is demonstrated for this dependency. Verified use alone does not justify elevating a replaceable standard recurrence beyond band1. The remaining 44 reserve points return to the downstream contributor; the existing 260-point upfront payout remains unchanged. No additional points or recursive propagation are authorized."
+      },
       "dependencies": [
         "pr-4145-7be0e5180b1e-50a80ed3fb3d"
       ],
       "report": "reports/pr-5285-43bdad65ad38-cdbcc10c2831.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52155625005",
-      "updatedAt": "2026-12-27T19:47:48.118Z",
+      "updatedAt": "2026-12-27T19:47:54.747Z",
       "commentId": 8117876748,
       "githubAuthorId": 39459650,
       "prCreatedAt": "2026-12-27T10:16:55Z",
