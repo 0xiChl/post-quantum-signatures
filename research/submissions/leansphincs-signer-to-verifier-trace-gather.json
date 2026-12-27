@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Recover 515 leanSPHINCS verifier calls from the signing trace in two increasing runs",
+  "claim": "For every total function on Keccak states, secret key, message and signature returned by the pinned leanSPHINCS signer, log each call as an input and output pair. Start each log empty. The verifier with the corresponding public key accepts, and its entire log equals the rows selected from the signing log in the stated order. The selector uses the two message digest outputs, the three counters in the signature and the outputs at the successful counter tests. It does not need a search for matching states.\n\nLogging returns the same signature. The signing log has 481329 + c0 + c1 + c2 rows, where the c values are the counters from bottom to top. The selector has length 515. Its first 433 indices increase strictly and lie between 271362 and the last signing row, inclusive. Its last 82 increase strictly within rows 2 through 271360. Indices start at zero. Thus all selected positions are different even when the pairs repeat.",
+  "novelty": "The new result is an explicit map from verifier call numbers to signing call numbers. A prover that already holds the private signing trace can read the exact verifier pairs in two forward passes. The map skips the secret derivations in each forest tree and selects the parents of the opened leaf in successive level intervals. In a one-time key it selects only the suffix after each signed chain prefix, even when that suffix is empty. It also preserves all eight blocks of the hash of the chain ends. The third counter test belongs to the first pass, but the following 82 calls come from the earlier top tree.\n\nCorrectness and call counts leave the row correspondence undetermined. The proof tracks each subcomputation inside any surrounding log and transports the actual ordered inputs through the path folds. It uses the pinned EthLib byte lengths and remaining-step sum. No credited bundle is imported.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Defines the sequential leanSPHINCS signer and verifier, including the top tree that signing reuses. These are the algorithms in the theorem (correctness, signing counts and verifier counts are credited in provenance.sources)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/e000a3ed73ebb467cee97a3d811a14eb963583ab/research/submissions/leansphincs-upstream-keccak-sponge-qrpm-suf.json",
+      "relationship": "Previously instruments both algorithms and proves honest acceptance and both trace lengths. Our theorem adds an explicit cross-algorithm 515-row occurrence selector and two-run ordered (input, output) trace equality for arbitrary total functions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b5a4f8d2e7f31c97a8b4db59c749361094037315/research/submissions/sphincs-replay-cache-width.json",
+      "relationship": "Preserves chronological verifier occurrences for cache-width bounds, alongside https://github.com/MuncleUscles/post-quantum-signatures/blob/a8a4f4c19964fb70022d96adb314323564e08e09/research/submissions/leansphincs-exact-batch-replay-support.json. This selector reads an honest signing log instead of a verifier cache."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/fc1887d0b0949c933282f5e3e896ba146a847991/research/submissions/sphincs-cache-cut-frontier.json",
+      "relationship": "Preserves chronological verifier occurrences for cache-cut frontiers. Here we map each of the 515 verifier calls directly to its source index in the signing log in two strictly increasing passes."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/LeanSphincs/Permutations.lean",
+      "relationship": "Supplies directly used byte-length and remaining-step lemmas and the accepting-verifier census. We lift these to cross-algorithm signing-to-verifier row indices."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/4c33c9ac25deaa398071c5da64ece94134a8833c/research/submissions/leansphincs-merkle-levels-exact-shape.json",
+      "relationship": "Relates level tables to roots and path folds. The new index formula locates each parent in the sequence of logged calls and certifies their order."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f66ba8debca5710596dda86aad6af68f738c6e6b/research/submissions/leansphincs-signlayer-honest-verifier-recovery-exact-frontier.json",
+      "relationship": "Recovers an honest layer in the identity monad. The trace equality additionally selects its chain suffixes, leaf compression and path, including the top tree built earlier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/8fb1f7f1a5c5e1748dc7251c07e7513090c181ec/research/submissions/leansphincs-leanxmss-monad-transport-frontier.json",
+      "relationship": "Transports a single algorithm across monads. The selector relates two different algorithms, in different orders, without assuming a mapping between their callbacks."
+    }
+  ],
+  "research_direction": "Proof-friendly leanSPHINCS verification by reusing ordered calls from a private signing trace",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/efb3618d44a343f4208b954e7fde331d132774a4/research/submissions/leansphincs-correctness.json",
+        "title": "leanSPHINCS correctness: verify(keygen sk, m, sign(sk, m)) = true for every Keccak permutation (milestone lv-sphincs-correctness)",
+        "authors": [
+          "using-system"
+        ],
+        "priority_evidence": "Merged into the first-parent research history at efb3618d44a343f4208b954e7fde331d132774a4.",
+        "relationship": "Extends the honest byte-level correctness question from a Boolean to an ordered equality of logs. Uses the chain, path and layer decomposition, not the earlier proof as a Lean dependency."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/785b2b31d87997bf4ad9d003a522d2c666cda198/research/submissions/leansphincs-keygen-sign-keccak-permutation-count.json",
+        "title": "leanSPHINCS on the pinned code: key generation makes exactly 271,361 Keccak-f calls, a signature 481,329 plus its three WOTS+C counters (formal)",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "priority_evidence": "Merged into the first-parent research history at 785b2b31d87997bf4ad9d003a522d2c666cda198.",
+        "relationship": "Uses the stage lengths and the relation between retry counts and serialized counters to design the offsets. Proves where the replayed calls occur inside those stages."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/1c77e70f099f06f3df55cf8fa3c2929765f306f2/research/submissions/leansphincs-verifier-keccak-permutation-count.json",
+        "title": "leanSPHINCS: the pinned verifier uses at most 515 Keccak-f[1600] permutations, exactly 515 on every accepted signature (formal)",
+        "authors": [
+          "PowerVANO"
+        ],
+        "priority_evidence": "Merged into the first-parent research history at 1c77e70f099f06f3df55cf8fa3c2929765f306f2.",
+        "relationship": "Uses the verifier count and its decomposition as the target size. The position map and the split after call 433 are new obligations."
+      }
+    ],
+    "discovery_basis": "Discovery refers only to the new Lean occurrence selector and its two-run replay theorem, not to the underlying correctness and cost results credited in provenance.sources. The construction follows where the sequential signer computes each verifier input, rather than deduplicating by input value. The search covered the pinned definitions, the related records on research through 7569b490f70f99b4e8fc715ba60d2c18813a8c80 and open track titles on forest compaction, distinct verifier inputs and replay of a second level table. No matching cross-algorithm occurrence map was found. This search does not establish priority outside the reviewed records."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-signer-to-verifier-trace-gather.json",
+    "reproduce": "Run pnp check research/submissions/leansphincs-signer-to-verifier-trace-gather.json --lean with the pinned Policy v7 verifier. The selected theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the occurrence map and formalized the log composition, tree and chain replay, counter offsets and final byte-level equality with AI assistance. The work builds on the cited correctness and counting results and uses the pinned leanVM algorithms unchanged."
+  },
+  "limitations": "This is a schedule for successful signing in the sequential 16-byte profile at the pinned leanVM revision. The callback need not be injective. For example, with an all-zero key and message, a callback returning 25 lanes of repeated 0xaa bytes gives digit 2 in all 64 positions. The sum is 128, so all three searches succeed at counter zero. The signing log is private and may contain secrets. The theorem gives no safe disclosure method, standalone speedup, timing bound, security reduction or result for other profiles.\n\nFor context only, (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (7740, 491, 309600, 470574 + c0 + c1 + c2, q_s) for both q_s = 2^16 and q_s = 2^20. These hash counts use Keccak-256 invocations and the gas figure uses the track README model. The theorem counts Keccak-f calls, not gas or whole hashes. The scheme uses native plain 24-tree FORS, not compressed FORS+C. Neither study risk predicate is assumed or certified."
+}
