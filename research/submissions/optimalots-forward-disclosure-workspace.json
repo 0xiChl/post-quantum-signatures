@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "Exact workspace for forward disclosure in whole-word OptimalOTS plans",
+  "claim": "For a forward-only disclosure reader and an ordered whole-word verification plan, the least uniform workspace across internal hash boundaries is the maximum over 1 <= n < C of min(W + 2n, 4(C - n)) words. Here W is the disclosure-word budget and C is the reconstruction compression-block budget. An empty set of internal boundaries needs zero words. For every positive attainable requirement the proof constructs a pinned native DAG witness with the same budget, all earlier hash sites evaluated in order, and a terminal operand containing precisely the witness plan's live words. At C = 92 and W = 42 the frontier is 150 words or 2,400 bytes.",
+  "novelty": "The one-pass parser in #3074 materializes disclosure slices. The workspace frontier in #4945 gives the sharp bound when read-only signature inputs are outside the resource account. Here a query can force the forward reader past words used only later. The proof counts these words jointly with live replies under the remaining compression budget and constructs witnesses that keep at least one half of every prior reply, so the native DAG really evaluates all of those hashes. Adding both independent maxima would predict 164 words at the 92-block, 42-word point.",
+  "limitations": "Known-length, forward-only disclosure input and a fixed causal query plan. The count measures words retained between reconstruction queries. The public plan, index operation and active query and reply ports sit outside the count. Native witnesses certify query order, block count and terminal packing in the pinned reference model. Production compiler adoption, allocation, runtime, cycles and gas remain unverified.",
+  "research_direction": "Sharp workspace bounds for OptimalOTS whole-word verifier plans",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3074",
+      "relationship": "Proves native equivalence for a forward decoder that materializes disclosure slices. This theorem prices their simultaneous liveness with hash replies."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4945",
+      "relationship": "Proves the sharp oracle-reply workspace bound when read-only inputs remain externally available. The new result charges words already forced through a forward-only stream."
+    },
+    {
+      "reference": "https://condor.depaul.edu/dmumaugh/readings/handouts/CSC548/toplas99.pdf",
+      "relationship": "Poletto and Sarkar give the general fixed live-interval context. The new proof adds the disclosure cursor and native whole-word compression accounting."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/WholeWords.lean",
+        "title": "OptimalOTS whole-word DAG model",
+        "authors": [
+          "OptimalOTS contributors"
+        ],
+        "relationship": "Supplies the native whole-word graph contract for the witness family and the hash input and reply widths used by the workspace proof.",
+        "priority_evidence": "The Signatures Policy v7 descriptor pins OptimalOTS at 8b140a99."
+      }
+    ],
+    "discovery_basis": "Compared the native forward parser with the inter-query reply bound and accounted for disclosure words that must arrive before their last use."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-forward-disclosure-workspace.json",
+    "reproduce": "Check WireWorkspace.result with the pinned Signatures Policy v7. Its only direct import is OptimalOTS.WholeWords and it has no prior contribution dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Derived and formalized the joint workspace threshold, the forward replay invariant and the native witness family. Prior work is credited above."
+  }
+}
