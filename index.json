@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact budget test for correlated interval outages in packetized EthLib XMSS aggregates",
       "targets": "EthLib.Cryptography.Xmss.XMSSPubkey EthLib.Base.Bytes32 EthLib.Cryptography.Xmss.XMSSSignature EthLib.Cryptography.Xmss.XMSSAggregateStatement EthLib.Cryptography.Xmss.XMSSClaim EthLib.Cryptography.Xmss.XMSSChecks.verifyAggregates",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5064-7eeed3160738-eb27307a04f4.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52025132993",
-      "updatedAt": "2026-12-27T01:26:29.608Z",
+      "updatedAt": "2026-12-27T01:26:36.013Z",
       "commentId": 8096361876,
       "githubAuthorId": 270219369,
       "prCreatedAt": "2026-12-26T15:16:56Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T01:26:36.013Z"
     },
     {
       "id": "pr-5069-f2db737f71b2-4300a637db18",
