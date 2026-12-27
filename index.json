@@ -14,17 +14,20 @@
       "verification": "verified",
       "title": "Exact tail-sum frontier of pinned VCVio rewinding expected complete runs (formal)",
       "targets": "Rewinding.expectedCalls ENNReal.instAddCommMonoid ENNReal.instTopologicalSpace DFunLike.coe MeasureTheory.Measure MeasureTheory.Measure.instFunLike OracleComp.instEvalDistSemantics OracleSpec.UniformAnswerMeasure.toAnswerMeasure",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "one active contribution per GitHub account; finish or expire the existing claim",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5286-c65d03263f4b-61c4fd5607ce.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52158643329",
-      "updatedAt": "2026-12-27T19:52:38.048Z",
+      "updatedAt": "2026-12-27T19:52:43.491Z",
       "commentId": 8118284623,
       "githubAuthorId": 279905927,
       "prCreatedAt": "2026-12-27T10:36:43Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-27T19:52:43.491Z"
     },
     {
       "id": "pr-5285-43bdad65ad38-cdbcc10c2831",
