@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Parallel-QROM (MAXDEPTH) No-Square-Root SM-DT-DSPR and SM-DT-UD Security for SLH-DSA & leanSPHINCS Tweakable Hashes",
+  "research_direction": "Parallel-QROM (MAXDEPTH) no-square-root SM-DT-DSPR and SM-DT-UD security, PK.seed isolation, and witnesses for SLH-DSA & leanSPHINCS",
+  "claim": "Proves `ParallelQromDsprUdTight.result` (dependencies `[]`, 0 self-definitions in the statement, baseline-only over pinned `VCVio` and `QuantumFoundations`).\n\n1. Universal Multi-Slice Disjoint-Outcome Parallel-QROM (`MAXDEPTH`) No-Square-Root Engine: For any domain `X`, index set `I_idx`, partition map `slice : X -> Option I_idx`, slice-indexed oracle families `H' : I_idx -> Ω -> X -> Y` supported inside `slice q = some i` with per-point reprogramming probability `<= p`, and mutually disjoint outcome events `E : I_idx -> Out -> Prop`, every `d`-round `Q`-query adaptive Parallel-QROM distinguisher `x` on substate `ρ` satisfies linear-in-`p` two-sided bounds with zero square-root loss and zero `|I_idx|` factor: `sum_i sum_ω μ_i(ω) Pr[x^{H' i ω}(ρ) in E i] <= sum_i Pr[x^H(ρ) in E i] + ((8d + 4) Q p) Tr(ρ)` and `sum_i Pr[x^H(ρ) in E i] <= sum_i sum_ω μ_i(ω) Pr[x^{H' i ω}(ρ) in E i] + ((4d + 4) Q p) Tr(ρ)`.\n2. Tight Single-Target & Multi-User `SM-DT-DSPR` (Decisional Second-Preimage Resistance): (a) Exact second-preimage probability identity `Pr[SP] + ((|Y| - 1)/|Y|)^(|M| - 1) = 1`; (b) Single-target conditional `SP1` vs `not SP` two-sided linear-in-`1/(|M|-1)` bounds `((8d+4)Q/(|M|-1))` / `((4d+4)Q/(|M|-1))` with a matching Parallel-Grover witness (`avgNo = 0`, `avg1 >= (2d+1)^2 w / (4(|M|-1))`); (c) Multi-user `SM-DT-DSPR` over `u` users and `p` distinct tweaks: for non-expanding hashes (`|Y| <= |M|`), injective `PK.seed` gives `u`-free and `p`-free advantage `<= ((4d+4)Q/(|M|-1)) avgTr`, random uniform `PK.seed` adds only `u(u-1)/(2|PK|)`; conversely, expanding hashes (`2(|M|-1) <= |Y|`) admit a 0-query witness with advantage `>= (|Y| - 2(|M|-1))/|Y|`, formally proving non-expansion is strictly required.\n3. Tight Multi-User `SM-DT-UD` (Undetectability) & Salted-vs-Unsalted Separation: For any embedding `emb : M' -> M` (covering both `F` and `H`/`T_ell` domain subsets), (a) salted `PK.seed`-tweaked `SM-DT-UD` satisfies `u,p`-free min-entropy bounds `((8d+4)Q pmax)` / `((4d+4)Q pmax)`, uniform bounds `((8d+4)Q/|M'|)` / `((4d+4)Q/|M'|)`, exact `Q = 0` equality `real = ideal`, and random-`PK.seed` overhead `+ u(u-1)/(2|PK|)`; (b) unsalted `SM-DT-UD` degrades linearly in `u` plus tweak collisions: `((8d+4) u Q + p u(u-1)/2) / |M'|`; (c) constructive Parallel-Grover witnesses over `LocalSig.instruments.{0}` achieve `ideal + (2d+1)^2 w / (16|M'|) <= real` (salted) and `ideal + u(2d+1)^2 w / (32|M'|) <= real` (unsalted).\n4. Concrete Parametric Security & Hegota 144-bit Separation: Universal `2^-exp` concrete cap (`exp + ld + lQ + 4 = bits`, `2 lu <= ld + lQ + 3`) instantiates FIPS 205 `SLH-DSA-128/256` and Hegota 144-bit `leanSPHINCS` / 256-bit `leanXMSS`. At Hegota 144-bit (`|M'| = |Y| = 2^144, u = 2^30, d = 2^31, w = 2^39`), unsalted achieves `ideal + 2^-16 <= real` while salted satisfies `real <= ideal + 2^-36 * avgTr` (`>= 2^20x` separation).",
+  "novelty": "First machine-checked Parallel-QROM (`MAXDEPTH`) no-square-root security and tightness theorem for the `SM-DT-DSPR` (decisional second-preimage resistance) and `SM-DT-UD` (undetectability) tweakable-hash pillars of NIST FIPS 205 `SLH-DSA` and Ethereum Hegota `leanSPHINCS` / `leanXMSS`, proving exact `O(dQ/(|M|-1))` and `O(dQ/|M'|)` rates, `u,p`-free `PK.seed` isolation, necessity of non-expansion (`|Y| <= |M|`) for DSPR, and an explicit `>= 2^20x` salted-vs-unsalted `SM-DT-UD` separation.\n\nClosest prior art: `#1952` formalizes sequential QROM `leanSPHINCS`; `#5094` formalizes XMSS seed ratchets; `#5125` (`PRF_msg` hedging) and `#5158` (`H_msg` MM-eTCR) handle message hashing with O2H square-root terms; `#5183` proves single-slice no-square-root Parallel-QROM `MU-PRF` for `PRF(PK.seed, ADRS, SK.seed)`. None establish a multi-slice disjoint-outcome no-square-root Parallel-QROM engine (essential for multi-target decisional games where the distinguisher adaptively chooses which target `i in Fin u x Fin p` to output), `SM-DT-DSPR`, `SM-DT-UD`, non-expansion necessity, or `SM-DT-DSPR`/`SM-DT-UD` Parallel-Grover witnesses.\n\nNew proof steps: (1) Multi-slice coupled `(m, a, b)` Kraus induction (`msDelta_ind`) tracking per-slice perturbations `(delta_i)` and summing `sum_i E_i` via orthogonal-domain `slice`-partitioned fiber projections, eliminating both the O2H square root and any `u * p` union-bound factor. (2) Fiberwise `plantAt` bijection (`fiber_noSP_to_SP1`) mapping the `not SP` oracle fiber onto unique-SP oracles with per-point reprogramming rate `<= 1/(|M|-1)`, combined with an algebraic non-expansion bound `Pr[not SP] <= Pr[SP]` (`nosp_le_sp_of_nonexpanding`) to cancel the `b = false` decisional branch. (3) Constructive Parallel-Grover witnesses for conditional `SP1 vs not SP`, salted `SM-DT-UD`, and unsalted `SM-DT-UD` plus the 0-query expanding-hash DSPR witness.",
+  "prior_art": [
+    {
+      "reference": "NIST FIPS 205 (SLH-DSA, Section 10: F, H, T_ell) & EF Hegota 144-bit leanSPHINCS / 256-bit leanXMSS",
+      "relationship": "Specifies domain-separated tweakable hashes F, H, T_ell keyed by PK.seed and ADRS. This PR proves tight Parallel-QROM (MAXDEPTH) no-square-root SM-DT-DSPR and SM-DT-UD security, PK.seed isolation, non-expansion necessity, and matching witnesses."
+    },
+    {
+      "reference": "Hulsing & Kudinov (ASIACRYPT 2022 / ePrint 2022/1061): Recovering the Tight Security Proof of SPHINCS+",
+      "relationship": "Introduces the SM-DT-DSPR and SM-DT-UD tweakable-hash assumptions for tight SPHINCS+ / SLH-DSA security in sequential QROM. This PR lifts both assumptions to full Parallel-QROM (MAXDEPTH) without square-root loss and proves matching Parallel-Grover witnesses."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #1876, #1952, #3423, #4765, #5094, #5125, #5158, and #5183",
+      "relationship": "Formalize sequential leanSPHINCS (#1952), XMSS seed ratchets (#5094), Parallel-QROM PRF_msg (#5125), H_msg MM-eTCR (#5158), and single-slice MU-PRF (#5183). This PR completes the tweakable-hash SM-DT-DSPR and SM-DT-UD pillars via a multi-slice disjoint-outcome engine."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 & lean-crypto-foundations/QuantumFoundations@5ecbeec2",
+      "relationship": "Imported unchanged: parallel quantum oracle runtime, Kraus decompositions, query and charge bounds."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+        "title": "Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the tweakable hash functions F, H, and T_ell parameterized by PK.seed and ADRS. This PR proves tight no-square-root Parallel-QROM (MAXDEPTH) SM-DT-DSPR and SM-DT-UD security and salted-vs-unsalted separation.",
+        "priority_evidence": "NIST FIPS 205 (2024), Section 10 / Section 11."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/1061",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hulsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Defines single-function multi-target distinct-tweak DSPR (SM-DT-DSPR) and UD (SM-DT-UD) for SPHINCS+ / SLH-DSA; lifted here to Parallel-QROM (MAXDEPTH) with no square-root loss, multi-slice adaptive target selection, and matching Parallel-Grover witnesses.",
+        "priority_evidence": "ASIACRYPT 2022 / IACR ePrint 2022/1061."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/904",
+        "title": "Quantum security proofs using semi-classical oracles",
+        "authors": [
+          "Andris Ambainis",
+          "Mike Hamburg",
+          "Dominique Unruh"
+        ],
+        "relationship": "Standard O2H incurs a square-root penalty in decisional bounds; this PR extends coupled (m, a, b) Kraus induction to slice-partitioned disjoint-outcome reprogramming with zero square-root and zero target-count loss.",
+        "priority_evidence": "CRYPTO 2019 / IACR ePrint 2018/904."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1309.6116",
+        "title": "Optimal parallel quantum query algorithms",
+        "authors": [
+          "Stacey Jeffery",
+          "Frederic Magniez",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Parallel Grover search achieving Omega(d^2 w / N); adapted here into constructive LocalSig.instruments witnesses for conditional SP1 vs not SP, salted SM-DT-UD, and unsalted SM-DT-UD.",
+        "priority_evidence": "ESA 2014 / Algorithmica 2017, arXiv:1309.6116."
+      }
+    ],
+    "discovery_basis": "On 2026-12-27 we surveyed MuncleUscles/post-quantum-signatures and pq-theory (open, merged, and closed PRs matching DSPR, SM-DT-DSPR, SM-DT-UD, undetectability, tweakable hash, second-preimage, multi-slice reprogramming). No Parallel-QROM (MAXDEPTH) no-square-root SM-DT-DSPR / SM-DT-UD security and tightness theorem exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-dspr-ud-slhdsa-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-dspr-ud-slhdsa-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `de3446bd70d493a581ed75c490a69ffa8ea2f72ceaa3b25a03a042125fe5bcd3`, `statement_hash` `e5d6aab6d403cbcccd88e3417fa536392d57ece5c620377d8cbc0f3cf9ae3b0b` (32564 B), source 249614 B, bundle 252532 B, `leanexport` 254.04 MB / 4,683,367 interned nodes, `IntakeProbe` `truncated: false, fallen: 0`, kernels: leanchecker 42.91s, leanchecker-paranoid 50.81s, lean4lean 51.41s, nanoda_bin 13.02s, con-leche 33.96s, con-ron 42.87s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromDsprUdTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models tweakable hash calls as a quantum random oracle (QROM) rather than a concrete compression function such as SHAKE256, SHA-256, or Poseidon2. The `SM-DT-DSPR` non-expansion condition `|Y| <= |M|` holds for all standard SLH-DSA / leanSPHINCS `F`, `H`, and `T_ell` instantiations (`|M| = |Y|` or `|M| = |Y|^k`); the accompanying 0-query expanding-hash witness proves the hypothesis is tight. Upper and lower bounds match asymptotically in `(d, Q, u, |M|, |M'|)` with explicit constant-factor gaps (`(8d+4)` / `(4d+4)` vs `1/4` for conditional `SP1`, `1/16` for salted `SM-DT-UD`, and `1/32` for unsalted `SM-DT-UD`). The constructive Grover witnesses require standard non-saturation inequalities (`4 (2d+1)^2 w <= |M|-1` or `|M'|`, `256 (2d+1)^2 w <= |Y|`, and unsalted `8 u (2d+1)^2 w <= |M'|`, `1024 u (2d+1)^2 w <= |Y|`, `128 u^2 <= |Y|`)."
+}
