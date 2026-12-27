@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact leanSPHINCS verification permutation batch splice: counts add, bound and accept-exactness transport (formal)",
       "targets": "EthLib.Cryptography.HashSignatures.Sphincs.PublicKey EthLib.Cryptography.HashSignatures.Message EthLib.Cryptography.HashSignatures.Sphincs.Signature MulZeroClass.toZero EthLib.Cryptography.HashSignatures.Sphincs.verifyPermutations",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5289-007066529930-235b10e4b232.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52162087007",
-      "updatedAt": "2026-12-27T20:23:30.919Z",
+      "updatedAt": "2026-12-27T20:23:38.185Z",
       "commentId": 8118461819,
       "githubAuthorId": 280398212,
       "prCreatedAt": "2026-12-27T10:49:26Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T20:23:38.185Z"
     },
     {
       "id": "pr-5288-6615ba2e1841-57e6f3a3cb31",
