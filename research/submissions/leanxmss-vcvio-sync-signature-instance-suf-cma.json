@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanXMSS as VCVio's synchronized signature scheme: exact correctness, and SY-SUF-CMA from leanVM's 127-bit bound in the random-permutation model (formal)",
+  "claim": "XS.result (Lean 4.36.0, Policy v7; leanVM b813e679's Statement.LeanXmss and VCVio de1c84d6's SyncSignatureAlg imported unchanged; dependencies #2670 and #532). The pinned leanXMSS is an instance of VCVio's synchronized signature scheme (SyncSignatureAlg, the SY-UF-CMA model of leanSig, ePrint 2025/055): alg sigma takes the leaf index as the epoch, keygen and sign from leanVM's sufCmaScheme (Statement/LeanXmss.lean L457), a returned none as signing failure, and verifies with leanVM's Ver (L315) over a permutation sigma of the Keccak state plus the check that the signature's leaf index is the epoch; rt sigma is VCVio's state-oracle runtime running leanVM's lazy random permutation from sigma's complete table, so it answers pi by sigma and pi^-1 by sigma^-1.\n(1) Exact correctness: for every permutation sigma of the Keccak state, epoch and 32-byte message, VCVio's jointSuccessMass equals the probability over a uniform secret key that leanVM's signer over sigma returns a signature. So every returned signature verifies at its epoch, and the correctness error is exactly the signing-failure mass.\n(2) Synchronized strong unforgeability: assuming leanVM's end statement LeanXmssStronglyUnforgeable (L480), for every q and every VCVio synchronized adversary A whose forge makes at most q calls of pi and pi^-1 on every path, with any number of signing requests, A's strongUnforgeableAdvantage averaged over a uniform sigma (the random-permutation model) is at most (q + 2^10) * 2^-127.\nThis puts leanSig's security notion on the pinned scheme at leanVM's 127 bits.",
+  "novelty": "New:\n1. The first instance of VCVio's SyncSignatureAlg by a real signature scheme; the earlier ones are toy counterexamples (#3298's badKeyAlg, VCVio's own tests). The credited sync-game records are generic: #4533 \"proves no scheme secure or insecure\", #4148 does not \"prove security of any concrete synchronized scheme\".\n2. The epoch mapping: leaf index as epoch, none as failure, and a verifier that binds the epoch to the signature's leaf index (VCVio's freshness looks only at the forgery's epoch, so an epoch-blind verifier would accept a returned signature at an unused epoch; observed, not formalized).\n3. A reduction that runs the synchronized adversary under VCVio's epoch discipline inside leanVM's game, with a coupling of VCVio's history to leanVM's log (no leaf index reused); it keeps the pi budget and forwards at most 2^32 requests whatever the adversary asks. #1488 did the same kind of front end for EthLib's leaf counter (the adversary picks messages only); new here are VCVio's epoch discipline and history coupling, and averaging over sigma for a pure verifier.\nReused: (1) is #433's leanXmss_correct, carried through #2670 into VCVio's jointSuccessMass; #532's eager form of the lazy permutation (MultiKey.eager, fixedImpl, run_full), needed because VCVio's verifier is a pure function; #2670's monad-naturality lemmas. #4952 bridged leanSPHINCS into VCVio's stateless SignatureAlg by program equality, with no epochs.",
+  "limitations": "Part (2) is conditional on LeanXmssStronglyUnforgeable, upstream's theorem, taken as a hypothesis as #4952 does. It bounds the advantage averaged over a uniform permutation (the random-permutation model), not at Keccak-f[1600] itself. Part (1) gives the correctness error as the signing-failure mass but does not bound that mass. The reduction is in the proof, not in the statement. Classical adversaries, one key, 32-byte messages, the single tree of 2^32 leaves of Statement.LeanXmss.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SyncSignatureAlg/Unforgeability.lean#L146-L357",
+      "relationship": "VCVio's synchronized game and correctness (Basic.lean L32-L145), imported unchanged; leanXMSS is the instance built here."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean#L400-L481",
+      "relationship": "leanVM's leanXMSS, sufCmaScheme and LeanXmssStronglyUnforgeable, imported unchanged; part (2) transfers its bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/532",
+      "relationship": "Credited, declared dependency: MultiKey.eager, fixedImpl and run_full used by name."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2670",
+      "relationship": "Credited, declared dependency: Mor, keygen_nat, sign_nat, verify_nat and, through it, #433's leanXmss_correct used by name."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4952",
+      "relationship": "Credited: leanSPHINCS into VCVio's stateless SignatureAlg by program equality, with no epochs and a monadic verifier. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4533",
+      "relationship": "Credited, with #4148: generic SUF/EUF identities of VCVio's synchronized game; no scheme proved secure. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1488",
+      "relationship": "brilliantnodes, credited: leanXMSS behind EthLib's leaf counter, plain SUF-CMA at the same (q + 2^10)*2^-127 bound through a front end into leanVM's game and a no-leaf-reused invariant. Not used."
+    },
+    {
+      "reference": "J. Drake, D. Khovratovich, M. Kudinov, B. Wagner, Hash-Based Multi-Signatures for Post-Quantum Ethereum, ePrint 2025/055, Definition 8",
+      "relationship": "The SY-UF-CMA notion VCVio's game formalizes."
+    }
+  ],
+  "research_direction": "Security reductions for the pinned stateful hash-based schemes in the standard synchronized (leanSig) signature model",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SyncSignatureAlg/Basic.lean#L32",
+        "title": "VCVio.CryptoFoundations.SyncSignatureAlg",
+        "authors": [
+          "Matthias Meijers"
+        ],
+        "relationship": "Supplies the synchronized scheme structure, correctness and the SY-SUF-CMA game.",
+        "priority_evidence": "Policy v7 pins VCVio de1c84d6 before this contribution."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "Statement.LeanXmss",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Supplies leanXMSS and its random-permutation end statement.",
+        "priority_evidence": "Policy v7 pins leanVM b813e679 before this contribution."
+      }
+    ],
+    "discovery_basis": "PR titles and bodies of every state up to #5244 and the credited records were searched on 2026-12-27 for SyncSignatureAlg, synchronized and epoch: all sync-game records are generic, and pinned VCVio uses SyncSignatureAlg only in its own tests."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-vcvio-sync-signature-instance-suf-cma.json",
+    "reproduce": "Run pnp check research/submissions/leanxmss-vcvio-sync-signature-instance-suf-cma.json --lean on the pinned Policy v7 verifier. The selected theorem is XS.result; its parts are correct, step, drop_log, inv_run, sign_leaf, perm_budget and sign_budget."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2670-7afa96b710f7-1bb31c8627cb",
+      "use": "Mor, keygen_nat, sign_nat and verify_nat carry leanVM's algorithms to the fixed permutation; #433's leanXmss_correct (its dependency) gives that returned signatures verify and carry their leaf index.",
+      "importance": "Essential for part (1) and for answering the verifier by a fixed permutation in part (2)."
+    },
+    {
+      "id": "pr-532-d943fbe24b94-22d4e1c1d832",
+      "use": "MultiKey.eager turns leanVM's lazily sampled permutation into the average over uniform permutations answered by fixedImpl; run_full equates fixedImpl with the lazy permutation started from the complete table of sigma.",
+      "importance": "Essential for part (2): VCVio's synchronized verifier is a pure function, so the instance fixes the permutation and the bound averages over it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Claude Opus agents working for the submitter designed the instance and the reduction and proved the theorem in Lean on the two dependencies."
+  }
+}
