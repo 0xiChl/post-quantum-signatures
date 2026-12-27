@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact 490 distinct Keccak-f inputs of a whole leanSPHINCS verification (H_msg, FORS, hypertree), attained by an involutive permutation (formal)",
+  "claim": "Sx.result (Lean 4.36.0, Policy v7; the pinned leanVM commit b813e679, Statement.LeanSphincs, used unchanged; one dependency, #2246, which builds on #623). Run the whole leanSPHINCS verifier Verification.verifyFields (LeanSphincs.lean lines 638-647: message digest H_msg, FORS recovery, hypertree walk, root comparison) in #623's recording monad 'trace π', which applies a permutation π of the Keccak-f state and records each input. (1) For every π, public key, 32-byte message and signature, an accepting run records at least 490 distinct permutation inputs. (2) An involution π with a key, a message and a signature gives an accepting run with exactly 490. (3) So 490 is the least value over involutive permutations (IsLeast).\n\nAn accepting run makes 515 permutation calls (#586) in 491 Keccak-256 calls; 490 is one less than the number of Keccak-256 calls. The forced inputs are the 264 single-block FORS calls, the 221 single-block walk calls and the first blocks of the three one-time leaf compressions (as in #2246), the first block of the FORS roots compression, and one of the two H_msg calls. A padded 84-byte H_msg input can equal the first 136-byte block of the 432-byte roots compression or of a 1,072-byte leaf compression (the roots case is attained). The two H_msg inputs agree on bytes 19 and 35 (a first block's layer and address type) and differ in byte 83, so at most one of them coincides, and byte 84 (the pad 0x01) separates them from every single-block call. The attaining run has public seed 0, randomizer 0, message 0 and PK.root = 0x04000000, so its first H_msg input is the roots compression's first block; the involution XORs a mask selected by bytes 19, 35, 43 and 47 of its input, and every later block of a long input is absorbed back to its first block. So a replay of one accepting verification needs at least 490 distinct permutation answers, and an involution brings it down to exactly 490; the count under Keccak-f[1600] is not stated.",
+  "novelty": "New:\n1. The exact count, 490, for the whole verifier. Credited #2246 states as its limitation 'Covers the hypertree walk verifyLayers only, not H_msg or FORS'; credited #619 proves 264 for FORS recovery and says 'the last four are roots compression, and are outside the claimed witness family'.\n2. The count is not additive: one H_msg input can share its permutation input with the first block of a long input. Proved both ways: at most one coincidence in every run, and one is attained.\n3. The FORS roots compression: its first block is forced, and its three later blocks can all repeat it.\n4. An accepting attaining run of the whole verifier, with its public key.\nReused: #2246 and #623 by name (walk membership and address lemmas, first-block byte lemmas, walk_gen, ots_split, and #2246's signature sigStar and two of its masks). #619's FORS argument is proved again over #623's helpers, since its own helpers are private.",
+  "limitations": "The minimum is over involutive permutations, the class that contains the attainer; part (1) holds for every permutation. The attaining permutation is an explicit involution chosen so that the sponge repeats inputs, not Keccak-f[1600], and its key is not honestly generated; the count under Keccak-f[1600] is not stated. Counts are of distinct inputs inside one accepting run of verifyFields (verify is verifyFields on the decoded fields), not across signatures, and nothing here is a security statement. Deployed instance, from credited records: 7,740-byte signatures, 491 Keccak-256 calls (515 permutations) per verification, EIP-7623 gas 309,600, about 118,000 signing hashes, q_s = 1,182,000,000, plain k-tree FORS predicate.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2246",
+      "relationship": "filipmm, credited: exactly 224 distinct inputs for the hypertree walk alone, attained by an involution. Declared dependency; this record adds H_msg and FORS, which its limitations leave out."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/623",
+      "relationship": "PowerVANO, credited: at least 221 distinct inputs for the walk, with the recording monad trace and the single-block address lemmas used here by name (through #2246)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/619",
+      "relationship": "chuanqili77, credited: at least 264 distinct inputs for FORS recovery, the roots compression outside its witness family. Not a dependency (its helpers are private); its argument is proved again here and the roots compression is added."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/586",
+      "relationship": "PowerVANO, credited: an accepting verification makes exactly 515 permutation calls. Not used; it puts the 490 in context."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5049",
+      "relationship": "webski101, credited: the same exact count for leanXMSS (93 distinct inputs, attained by an involution). Not used; this is the leanSPHINCS case, which needs the FORS and cross-component steps."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1668",
+      "relationship": "Credited: the 84-byte H_msg input never equals an addressed hash input of another length as a byte string. Not used; at the level of permutation inputs a padded H_msg block can equal the first block of a long input, which this record proves possible for one call only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/600",
+      "relationship": "PowerVANO, credited: the recorded inputs of a batch are its least replay support, with the size left as a computed list. For one accepting verification this record gives that size's exact minimum over involutive permutations."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean#L593-L647",
+      "relationship": "The pinned verifier: messageDigestCall, messageDigest, forsRecover's roots compression and verifyFields, imported unchanged."
+    }
+  ],
+  "research_direction": "Exact verifier hash floors and oracle support of the pinned leanSPHINCS and leanXMSS verifiers",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2246",
+        "title": "leanSPHINCS hypertree walk: exactly 224 distinct Keccak-f inputs are forced, and a Keccak-state involution attains it (formal)",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Its stated limitation (walk only, not H_msg or FORS) is the gap closed.",
+        "priority_evidence": "Credited record leansphincs-hypertree-distinct-inputs-exact."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles of every state up to #5244 were searched on 2026-12-27 for distinct permutation inputs, involutions and leanSPHINCS verifier counts: the whole verifier's count is not stated anywhere; webski101's open #5231 is about layer-acceptance patterns."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-verification-distinct-inputs-exact-490.json",
+    "reproduce": "Run pnp check research/submissions/leansphincs-verification-distinct-inputs-exact-490.json --lean on the pinned Policy v7 verifier. The selected theorem is Sx.result; its parts are lowB (lower bound), ps_inv and upB (the attaining run)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2246-b6fa7ad3f97b-912c0e2e7ee3",
+      "use": "#623's trace monad and lemmas (layers_mem, spot_injective, address_of_state, trace_address, fold_mem) and #2246's (leaves_mem, firstBlock and its byte lemmas, walk_gen, ots_split, sigStar, encState, blockState) are used by name in both bounds.",
+      "importance": "Essential: the walk part of the lower bound and of the attaining run is #2246's, extended here to the whole verifier."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Claude Opus agents working for the submitter found the H_msg coincidence and the attaining involution and proved both bounds in Lean on #2246 and #623."
+  }
+}
