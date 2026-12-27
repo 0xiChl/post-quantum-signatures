@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Minimize EthLib XMSS persistence calls while preserving every crash, restart reading and leaf release",
+  "claim": "Flush.result lifts every native signer run to a persistence-counted trace. For each feasible trace with fixed endpoints and ordered non-persist events, the minimum number of persist steps equals the number of adjacent changes from the initial record through the observed restart records to the final record. The minimum is attained with the identical event list and endpoints and projects to a native run.",
+  "novelty": "The proof preloads the next observed durable value at each epoch boundary. A backward invariant shows that advancing the record early keeps every covered sign enabled without changing memory, including across crashes. Each persist can account for at most one necessary change. This handles repeated loads, no-op writes, missing memory, arbitrary initial state and empty release traces.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Leaves.lean#L182-L222",
+      "relationship": "Supplies the four transitions and native run semantics."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3754",
+      "relationship": "My release log theorem minimizes reloads. Here restart positions and values are observable and fixed, while the number and positions of persists vary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4582",
+      "relationship": "Block reservations trade persistence against waste. Here the whole observed run must be reproduced."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1290",
+      "relationship": "Studies crash ordering and waste. This counts minimum writes under a fixed trace of native operations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2837",
+      "relationship": "Endpoint reachability does not prescribe intermediate restart readings."
+    }
+  ],
+  "research_direction": "Trace refinement for the persisted counter of EthLib XmssSignerStep",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Leaves.lean#L182-L222",
+        "relationship": "Supplies the four transitions and native run semantics.",
+        "title": "EthLib XmssSignerStep and XmssSignerRun",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3754",
+        "relationship": "My release log theorem minimizes reloads. Here restart positions and values are observable and fixed, while the number and positions of persists vary.",
+        "title": "Exact minimum counter reloads for a fixed EthLib XMSS release log and endpoint states",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4582",
+        "relationship": "Block reservations trade persistence against waste. Here the whole observed run must be reproduced.",
+        "title": "Exact XMSS reserve-block frontier: persist count vs crash waste Pareto boundary for the pinned leaf counter (formal)",
+        "authors": [
+          "fretheimkariotis340387-hash"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1290",
+        "relationship": "Studies crash ordering and waste. This counts minimum writes under a fixed trace of native operations.",
+        "title": "XMSS persist-before-release crash frontier: ordering iff, one wasted leaf per crash, exact block-reservation writes/waste tradeoff (formal)",
+        "authors": [
+          "orisade2"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the native signer transitions with endpoint reachability, minimum reloads and reservation tradeoffs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/flush-trace.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/flush-trace.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa designed the observation trace and preload invariant, proved the sharp cost and native correspondence, and tested finite traces independently."
+  },
+  "limitations": "Offline equivalence for the specified crash and restart schedule. No guarantee for additional record observations or unexpected crashes. Counts native persist steps, not physical writes or lost leaves. No persistence protocol, security or tree-size claim. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
