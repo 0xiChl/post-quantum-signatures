@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Minimum hash-block cost for whole-word OptimalOTS on acceptance or with a cached index",
+  "research_direction": "How many hash blocks must a verifier read to reproduce the OptimalOTS verdict?",
+  "claim": "Fix any WholeWords scheme, public key, message, signature and table H. Cache the answers of H on a finite set K of total queryCost at most 2^125. One deterministic program matches Scheme.verify on every table J agreeing with H on K. On each J its total queryCost equals the sum of queryCost over distinct inputs read by Scheme.verify on J outside K. If verification accepts on J or K contains the message and nonce index input, this cost is minimal on J among all deterministic programs correct on every such table. Repeats count in each competing program.",
+  "novelty": "Memoization attains the cost. Replay fixes only the verdict. On acceptance, an unknown index could select an invalid cut. Once the index is fixed, a cheaper trace leaves some reconstruction input uncovered. Maximize the first use of such an input in graph order across all tables agreeing on the cache and trace. Changing its reply preserves inputs through that node. At the root we can vary the verdict. Else put a fresh 128-bit word in both halves. Four words per block and the key generation bound leave a word absent from fixed inputs and the old reconstruction. It survives selection and concatenation to the next hash, forcing a later first use, a contradiction. Example: hash the empty string three times with empty cuts and payload, zero message, nonce and answers. Input lengths are 384, 0, 256, 256. The last input repeats. Key zero needs three blocks uncached. Caching only the index leaves two for acceptance at key zero or rejection at key one.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5a81446e9a147684148999092294789ffa0614c8/research/submissions/optimalots-evaluate-fixpoint-frontier.json",
+      "relationship": "Changing a reply affects its first node in Graph.evaluate, but need not affect the verdict. We maximize first use across compatible oracle tables to prove a verdict-only lower bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/035e821e8800a4b20dc0c0422824416ff5746557/research/submissions/vcvio-xmss-batch-verdict-instance-optimality.json",
+      "relationship": "XMSS uses tagged paths with fixed siblings. We allow repeated untagged inputs, even at the root. We derive replay on the pinned API. Later VCVio proves replay at https://github.com/Verified-zkEVM/VCVio/blob/f245a817ec6f5b1ad38ac024786bdaedcb8cdfac/VCVio/OracleComp/QueryTracking/RunLog.lean"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/92e1365eaf3be6712de96352e41f0c5b30f9a71d/research/submissions/ots-whole-word-conditional-code.json",
+      "relationship": "Counts advice bits to recover word columns under a shared table. We use the four-words-per-block bound to find a fresh word for one changed reply."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b89b554f8256e09a326f1d0cedbb212179bb1d68/research/submissions/wholewords-word-aligned.json",
+      "relationship": "Proves alignment, used here to track a word through concatenations under https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/WholeWords.lean"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b52e7d4be5b764d9b1083e7752acb7100b1a0cf4/research/submissions/ots-unconditional-verifier-floor-17.json",
+      "relationship": "Proves a 17-block floor and an honest-path distinct-input tail for admissible secure OracleAlgorithm schemes. We minimize replacement cost per table without security assumptions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/c461a61aa763bd89b7a6aa57c3db137c01678101/research/submissions/optimalots-wholeword-verifier-workspace.json",
+      "relationship": "Preserves ordered queries to minimize space. We allow any order and query set."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f940d753d4df549c8ba9a54a2fd2478a672d5620/research/submissions/optimalots-dag-operational-frontier.json",
+      "relationship": "Bounds native paths and proves determinism, not replacement cost. Block charges: https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Model.lean"
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Dag.lean",
+      "relationship": "Defines verification, including the index and root comparison. We prove bit conversion by prefix induction independently of the witness at https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/Witnesses/Generality1/Reconstruct.lean"
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "We derived the maximal-first-use argument across compatible oracle tables for untagged reconstruction. We claim no novelty for replay, alignment or bit conversion. No credited proof is imported."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-verifier-read-minimum.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-verifier-read-minimum.json --lean with the pinned Policy v7 verifier. The selected theorem is result."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the memoization, verdict lower bound and independent bit-list proofs with AI assistance."
+  },
+  "limitations": "Without a cached index, rejection can be cheaper. If no cut fits the payload, constant false costs nothing. This does not change verifyCost or bound security, time or space. (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (variable, distinct uncached blocks for the replacement, unmodeled, unmodeled, not applicable). Neither signing budget (2^16 or 2^20) nor a FORS predicate applies."
+}
