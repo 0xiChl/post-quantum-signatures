@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio ROM cache identifiability exact frontier: distinct prefilled caches are separated by one query (formal)",
       "targets": "OracleSpec.QueryCache OracleSpec.ofFn MeasureTheory.Measure OracleComp.instEvalDistSemantics OracleSpec.UniformAnswerMeasure.toAnswerMeasure OracleSpec.UniformAnswerMeasure.unifSpec PFunctor.FreeM.instFunctor OracleSpec.toPFunctor",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5287-04cae9f2f578-2cff0269c422.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52162087007",
-      "updatedAt": "2026-12-27T20:15:59.994Z",
+      "updatedAt": "2026-12-27T20:16:09.256Z",
       "commentId": 8118303014,
       "githubAuthorId": 211718400,
       "prCreatedAt": "2026-12-27T10:39:55Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T20:16:09.256Z"
     },
     {
       "id": "pr-5289-007066529930-235b10e4b232",
