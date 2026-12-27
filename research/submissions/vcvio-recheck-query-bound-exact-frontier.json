@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio recheck exact: total query bound iff log length, least bound sharp (formal)",
+  "claim": "Exact frontier for pinned VCVio query-log rechecking in Lean 4.36.0, anchored to OracleSpec.QueryLog.recheck and IsTotalQueryBound of VCVio@de1c84d6. For every oracle spec with decidable nonempty answer types and every query log, with no further hypotheses: (1) recheck has total query bound n if and only if the log length is at most n; (2) the log length is the exact least bound, attained and sharp below; (3) the bound for a concatenated log is exactly the sum of lengths. Normative basis: the pinned module states every logged query is made again with no short-circuit, so a signature adversary transcript recheck costs exactly one query per logged entry; upstream proves only acceptance correctness, while clauses (1)-(3) prove the exact query cost. The nonempty-answer hypothesis is sharp: with an empty answer type the bound can drop below the length.",
+  "novelty": "Uncovered query-cost direction, by fresh three-gate search 2026-12-27: credited slugs on research 1628 (recheck zero; querylog-projection-nth-answer is a different projection result), bricks index 1557 (recheck/QueryLog.recheck/recheck_bound zero), and PR search (QueryLog.recheck/rechecking zero; recheck titles only the unrelated closed EthLib XMSS verifier-upgrade #3897). Upstream proves acceptance iff agreement; the exact total query bound, least-bound sharpness and concatenation additivity are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/QueryLogCheck.lean",
+      "relationship": "Pinned upstream recheck definition and acceptance correctness theorems. It states no total query bound for recheck."
+    },
+    {
+      "reference": "post-quantum-signatures PR #5083 (open)",
+      "relationship": "QuantumFoundations relabelOut exact frontier on DSubInstrument family traces. Different family and different anchor."
+    },
+    {
+      "reference": "post-quantum-signatures PR #5078 (open)",
+      "relationship": "VCVio determined-cost singleton-support exact frontier for handler responses. Different function: no query-log recheck."
+    },
+    {
+      "reference": "post-quantum-signatures slug querylog-projection-nth-answer-exact (merged)",
+      "relationship": "Merged query-log projection nth-answer result. It does not bound the query cost of rechecking a whole log."
+    },
+    {
+      "reference": "post-quantum-signatures PR #3897 (closed)",
+      "relationship": "Closed EthLib XMSS verifier-upgrade aggregate rechecks. Unrelated scheme-level result, no VCVio QueryLog.recheck bound."
+    }
+  ],
+  "research_direction": "VCVio query-log recheck: exact total query cost of transcript rechecking",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/QueryLogCheck.lean",
+        "title": "VCVio QueryLogCheck (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream anchor: defines QueryLog.recheck/recheckStep and proves acceptance correctness, with no query-bound statement.",
+        "priority_evidence": "Policy v7 library pin VCVio@de1c84d6 in signatures open-policy.json."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-27: research slugs 1628, bricks 1557, PR title/body and code search with synonyms including closed PRs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-recheck-query-bound-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-recheck-query-bound-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by three-gate search; proved exact recheck query bound in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound."
+  },
+  "limitations": "Decidable nonempty answer types as in the pinned module; exact query cost only, no concrete scheme bound. No milestone claimed."
+}
