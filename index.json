@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "WOTS+C adjacent-meet exact frontier: leanSPHINCS 61..126, leanXMSS 71..130, threshold-run equality (formal)",
       "targets": "MulZeroClass.toZero EthLib.Cryptography.HashSignatures.Xmss.Signature LeanXmss.signatureByteCount LeanXmss.Signature.bytes EthLib.Cryptography.HashSignatures.Sphincs.Signature Sphincs.signatureByteCount Sphincs.Signature.bytes Min.min",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-4858-7ecd5ed7f18d-debbe3f6b6fa.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52097371907",
-      "updatedAt": "2026-12-27T13:14:47.721Z",
+      "updatedAt": "2026-12-27T13:14:53.763Z",
       "commentId": 8116629295,
       "githubAuthorId": 96245004,
       "prCreatedAt": "2026-12-25T19:10:55Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T13:14:53.763Z"
     },
     {
       "id": "pr-5213-1a691a9d750d-6c09138339d3",
