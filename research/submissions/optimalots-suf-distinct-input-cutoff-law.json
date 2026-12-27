@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "OptimalOTS strong unforgeability at the distinct-input cost of both adaptive stages",
+  "claim": "For every OptimalOTS OracleAlgorithm adversary A and natural cutoff q there is one adversary D for all schemes S and natural caps K, L, V. Assume S rejects signatures longer than 5504 bits and has pathwise costs at most K for key generation, L for signing and V for verification on all inputs. Set B = K + L + V + q. Let P_c be the law of the one-signature experiment with A from shared random oracle cache c, logging only message choice and forgery. Record the win W, the final cache J and X, the sum of blockCost over distinct hash inputs in the concatenated logs. A k-bit input costs max(1, ceil(k / 512)) blocks. A win means acceptance of a pair other than the signed pair, or any acceptance if signing fails. (1) CostAtMost (experiment S D) B holds. (2) For every c and final cache predicate R, the probability that D wins from c and its final cache satisfies R equals P_c(W and X <= q and R(J)). (3) From the empty cache, P_empty(W) equals probTrue (experiment S A). (4) If S.Secure, then P_empty(W and X <= q) < B / 2^127 and probTrue (experiment S A) < B / 2^127 + P_empty(W and X > q).",
+  "novelty": "OptimalOTS charges every hash call, including repeats. The reduction keeps this cost rule and needs no separate caps on A. D carries a private set and replies across signing. It forwards the first request for each input only if the full new cost fits, even when an honest stage already queried it. Repeats use the private reply. A stop leads to an oversized signature, including when D must still request signing. One induction reserves the cost of the continuation on arbitrary answer paths. A second compares event probabilities on supported runs, using cache extension across signing. This gives equality for each winning cache event, so the loss term counts only wins above the cutoff, not all overflows.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/890bee4bbd8f5ed22555310ab0f175eda61d113e/research/artifacts/optimalots-secure-admissible-budget-vacuity-sharp.json",
+      "relationship": "Bounds success using separate worst-case caps for choice and forgery. Here one observed cost covers their union of inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/890bee4bbd8f5ed22555310ab0f175eda61d113e/research/artifacts/ots-unconditional-verifier-floor-17.json",
+      "relationship": "Measures distinct blocks in honest verification to prove a verifier floor. The cutoff here applies to both adversary stages instead."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/c2249b84c10d0aa76b70df841eb50ec2094dded3/research/artifacts/optimalots-dag-to-oraclealgorithm-bridge.json",
+      "relationship": "The bridge already clips both stages under one budget, reserves cost for continuations and falls back to an oversized signature. Here we charge each distinct adversary input once across both stages, even if the scheme queried it first."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/1d03300f3f1b2dea77fb69d744626d57b452188c/research/artifacts/optimalots-hinted-metered-adaptive-soundness.json",
+      "relationship": "Transfers observed checker prefix-cost events to bounded adversaries, giving a lower bound on success. Here the bounded win probability equals the original in-budget win probability for every initial cache and every predicate on the final cache."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/a1562a17f9b3671f4d98410a97d089c0c89fe9e5/research/artifacts/vcvio-weighted-cap-exact-frontier.json",
+      "relationship": "For handlers that report cost exactly, the cap preserves the full law of the result and final state if and only if every run fits. Our equality for winning cache events holds even when some runs exceed the cutoff."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/OracleAlgorithm.lean#L32-L90",
+      "relationship": "Defines the experiment, whole-game security and honest caps. The witness D inhabits this adversary type."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/LoggedRun.lean#L83-L91",
+      "relationship": "Supplies the logged run and cache handoff. The proof combines two such runs across an unlogged signing step."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/WeightedCap.lean#L30-L51",
+      "relationship": "capCompOpt checks each request's weight against the remaining budget. Here a private table carries replies across signing, so repeated inputs incur no further charge. Compare https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/Enforcement.lean#L490-L507 (additive enforcement with an explicit abort flag proving exact restricted-event equality despite overflow, distinct from our two-stage distinct-input reduction)."
+    }
+  ],
+  "research_direction": "Classical random oracle bounds for one-time signatures with adaptive hash queries",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "We developed this reduction for the OptimalOTS experiment from the difference between charged calls and distinct inputs across signing. We checked the cited library results, merged track submissions and open titles, not all literature. No external proof was ported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-suf-distinct-input-cutoff-law.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-suf-distinct-input-cutoff-law.json --lean with the Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the two-stage reduction and its Lean proof with AI assistance, including the pathwise cost, cache invariant and probability bounds."
+  },
+  "limitations": "Classical random oracle only. Only the two strict inequalities require security. No correctness or admissibility premise is needed. The theorem does not equate cache distributions on losses. For admissible schemes the profile (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (<=688 packed bytes, <=V, not modeled, <=L, 1). Costs count compression blocks, at least one per hash. Neither q_s = 2^16 nor q_s = 2^20 applies. No FORS predicate is used."
+}
