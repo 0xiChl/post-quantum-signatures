@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio non-adaptive vector-commitment check: contradictory query log rejects under every oracle, consistency is exact boundary (formal)",
+  "claim": "VcLogConsistency.result (pinned VCVio VectorCommitment.NonadaptiveCheck). If the query log computed from (cm, ans, pf) logs one oracle input with two different answers, the check rejects against every fixed oracle function and every partial answer table, and qVC |Q| is at least 2. Conversely every consistent log is accepted by some total oracle and by its own partial table; a one-entry log accepts exactly at oracles/tables storing its entry; repeating one entry n times preserves acceptance exactly and charges n against qVC. Parseability and the qVC length bound therefore do not imply an opening can ever verify: log consistency is a separate obligation.",
+  "novelty": "Pinned NonadaptiveCheck records the recheck form and qVC length bound but imposes no consistency on the log; upstream QueryLog defines Consistent and agreesWith separately. GitHub closed/open search for NonadaptiveCheck contradictory log, checkOn agreesWith and QueryLog recheck contradictory returns no neighbour. This prices inconsistency at the vector-commitment check level: universal rejection versus exact consistent acceptance.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/VectorCommitment/NonadaptiveCheck.lean",
+      "relationship": "Pinned upstream non-adaptive check structure, checkOn and simulateQ_check."
+    }
+  ],
+  "research_direction": "Non-adaptive check obligations for vector-commitment consumers in succinct arguments",
+  "provenance": {
+    "discovery_basis": "Deep funnel 2026-12-27 under Sig streak3 breaker: only different-shape I4/N4 thick canonical 8192-29768, stated-limitation/vacuity/exact avoided; rotated to pinned built-olean VCVio.CryptoFoundations.VectorCommitment.NonadaptiveCheck. Terminal refill 2026-12-27: #5149 birthday-hrange merit-rejected streak3->4; queue 4808/4828/4841 demoted and 5050 held all I4/N3 auto-forbidden; this thick different-shape candidate selected, advantage-exactly-1 family avoided.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "gqzy999"
+        ],
+        "priority_evidence": "Closed/open double searches NonadaptiveCheck contradictory, vc-log-consistency, checkOn agreesWith, QueryLog recheck contradictory, nonadaptive check vector commitment log all empty in post-quantum-signatures, fresh re-run 2026-12-27 refill.",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5149",
+        "relationship": "Different-shape defect-witness after that merit rejection; found auditing pinned VCVio NonadaptiveCheck, not birthday/collision-hrange family.",
+        "title": "VCVio birthday hrange minimality is load-bearing (#5149)"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vc-log-consistency.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vc-log-consistency.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved a contradictory non-adaptive vector-commitment query log rejects under every oracle and partial table with qVC at least 2, consistency is the exact acceptance boundary, and entry repetition preserves acceptance while charging length. Written with AI assistance."
+  },
+  "limitations": "Fixed-oracle and partial-table semantics of the pinned NonadaptiveCheck; randomized-oracle completeness and position binding are not priced here."
+}
