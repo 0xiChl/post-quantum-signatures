@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact energy spectrum of pinned leanXMSS WOTS+C codewords: odd 281..397, all attained, extremal iff balanced or concentrated (formal)",
+  "claim": "CodewordEnergySpectrum.xmss_codeword_energy_spectrum_frontier. For a pinned leanXMSS WOTS+C codeword d : LeanXmss.Encoding (64 chains, digits 0..3) with HashSig.digitSum d = LeanXmss.targetSum = 133, the quadratic opening-depth energy E(d) = sum over chains of (d i)^2 is classified exactly, with no extra hypothesis: (1) 281 <= E(d) <= 397 and E(d) is odd; (2) E(d) = 281 iff every chain opens at depth at least 2 (the balanced profile: five chains at depth 3, the rest at depth 2); (3) E(d) = 397 iff exactly one chain has middle depth 1 or 2 (the concentrated profile: 44 chains at depth 3, one at depth 1, 19 at depth 0); (4) every odd value 281 + 2j for j <= 58 is attained by a codeword, so the spectrum is exactly {281, 283, ..., 397} with no gaps. Hence the variance of signer opening depths over the 64 chains, and the parallel chain-evaluation load imbalance it measures, takes exactly these 59 values on the pinned codeword layer.",
+  "novelty": "Nearest neighbours measure different quantities: the inner-product frontier of two pinned codewords (closed PR 3505, where 397 appears only as an upper-bound mechanism for a pair), the generic spherical quadratic-sum layer (closed PR 1751, arbitrary cap, antichain and join-meet identities, no pinned spectrum), zero/saturated chain counts (closed PR 2341), and the adjacent-variation spectrum (merged PR 3400, a different functional of the depth profile). None states the exact energy spectrum of one pinned codeword. The new step is the full classification: tangent-inequality lower bound 281 with balanced extremal iff, middle-digit marker identity E + 2M = 399 giving the concentrated extremal iff, parity from the odd target 133, and two-regime count constructions attaining every odd value in between.",
+  "prior_art": [
+    {
+      "reference": "Closed PR 3505: exact inner-product frontier of pinned leanXMSS codewords, 222..397",
+      "relationship": "Pairwise correlation of two codewords; 397 is an upper bound there. Here the one-codeword energy spectrum, parity, extremal iffs and attainment of every odd value."
+    },
+    {
+      "reference": "Closed PR 1751: spherical quadratic-sum Winternitz layer, antichain and join-meet energy identity",
+      "relationship": "Generic cap and equal-energy pairs; no pinned 64-chain target-133 spectrum or extremal classification."
+    },
+    {
+      "reference": "Closed PR 2341: pinned leanXMSS codeword frontier, at most 19 zero chains and at least 5 saturated chains",
+      "relationship": "Extreme digit counts only; no quadratic energy, spectrum or attainment."
+    },
+    {
+      "reference": "Merged PR 3400: adjacent-variation frontier for pinned leanSPHINCS/leanXMSS WOTS+C codewords",
+      "relationship": "Total adjacent depth jump along chain order; a different functional from quadratic energy."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-codeword-energy-spectrum-frontier.json",
+    "reproduce": "Run pnp check research/submissions/xmss-codeword-energy-spectrum-frontier.json --lean under Policy v7. Select CodewordEnergySpectrum.xmss_codeword_energy_spectrum_frontier; its conjuncts are the energy bounds with parity, the two extremal characterizations, and attainment of every odd value 281+2j. Verified locally with Lean 4.36.0 in assembled verifier form (import Init plus the imports field plus source extracted from the artifact): exit 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "limitations": "The classification is about the quadratic energy of one pinned leanXMSS codeword (64 chains, digit cap 3, target sum 133). It does not count codewords at each energy, does not treat the leanSPHINCS target-128 layer, and makes no security, grinding-probability or hash-collision claim; the energy distribution under randomizer search is a separate counting problem.",
+  "research_direction": "leanXMSS WOTS+C codeword layer: exact quadratic opening-depth energy spectrum and extremal profiles",
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization of the exact energy spectrum of pinned leanXMSS codewords: tangent-inequality lower bound with balanced extremal characterization, middle-digit marker identity for the concentrated maximum, parity from the odd target sum, and two-regime block constructions attaining every odd energy between 281 and 397."
+  },
+  "provenance": {
+    "mode": "integration",
+    "discovery_basis": "Searched post-quantum-signatures open/closed PRs via GitHub issue search (2026-12-27) for the slug and theorem name (0), codeword energy sum of squares (1, generic spherical layer PR 1751), digit squares 281 397 (no relevant result), quadratic energy WOTS+C (PR 3505 inner product and PR 4184 join/meet, disclosed), and variance of chain opening depths (0). Credited slugs in local state contain no energy entry. Search is not exhaustive.",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "title": "leanVM formal Statement, Statement/LeanXmss.lean and Statement/HashSignatures.lean (Encoding, targetSum, digitSum) at b813e6792f81be77b6b6bef8baae539a0426fe48",
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement",
+        "priority_evidence": "Pinned source of LeanXmss.Encoding, LeanXmss.targetSum and HashSig.digitSum at the Policy v7 LeanVM pin.",
+        "relationship": "Anchor declarations only; the energy spectrum theorem is proved here over the pinned codeword layer."
+      }
+    ]
+  }
+}
