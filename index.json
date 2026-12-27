@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact leanSPHINCS WOTS+C digit-alphabet rotation frontier: validity preserved exactly at 16 saturated, 32 half-open, or 16 shut chains (formal)",
       "targets": "Sphincs.Encoding HashSig.digitSum Sphincs.chainCount Sphincs.targetSum Sphincs.ChainIndex HashSig.chainLength lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5235-5ea40224fe2a-6f7a63bc7d41.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52097371907",
-      "updatedAt": "2026-12-27T14:43:41.435Z",
+      "updatedAt": "2026-12-27T14:43:48.788Z",
       "commentId": 8113315593,
       "githubAuthorId": 352405430,
       "prCreatedAt": "2026-12-27T05:55:08Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T14:43:48.788Z"
     },
     {
       "id": "pr-5232-f3c6fd1f5eb4-ef7e5444f061",
