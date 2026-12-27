@@ -14,17 +14,20 @@
       "verification": "verified",
       "title": "Compensated-reserve tail and charge bound of pinned VCVio oracle handlers: bad-event mass paid from a finite reserve",
       "targets": "QueryImpl.PreservesInv PFunctor.FreeM.instMonadAttach OracleSpec.toPFunctor Top.top ENNReal.instTop OracleSpec.Domain ENNReal.instLE ENNReal.instAdd OracleSpec.Range ENNReal.instAddCommMonoid ENNReal.instTopologicalSpace Distrib.toMul",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "one active contribution per GitHub account; finish or expire the existing claim",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5178-0b8f6e41f276-866997643b06.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52071870574",
-      "updatedAt": "2026-12-27T10:01:06.341Z",
+      "updatedAt": "2026-12-27T10:01:11.209Z",
       "commentId": 8107819523,
       "githubAuthorId": 282221833,
       "prCreatedAt": "2026-12-27T00:45:00Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-27T10:01:11.209Z"
     },
     {
       "id": "pr-5182-b19866ec43a9-a4fe11273ead",
