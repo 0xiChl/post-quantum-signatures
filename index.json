@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Prove exact spill budgets for interleaved EthLib Merkle multiproof verification",
       "targets": "EthLib.Cryptography.Merkle.Position EthLib.Cryptography.Merkle.verify Min.min lambda induct all Spill Machine ctors isRec false isReflexive isUnsafe kind numIndices numNested numParams ctor cidx numFields Run nil add true Move load join",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5100-ee7c2461802f-e2265a82da10.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52054851721",
-      "updatedAt": "2026-12-27T04:30:20.234Z",
+      "updatedAt": "2026-12-27T04:30:26.603Z",
       "commentId": 8100079833,
       "githubAuthorId": 57105473,
       "prCreatedAt": "2026-12-26T18:11:36Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T04:30:26.603Z"
     },
     {
       "id": "pr-5099-05b395dbac46-6f6fb521d052",
