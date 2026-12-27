@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio query-bound partition exact frontier: class budgets add, sharpness and the adaptive gap",
+  "claim": "Over the pinned VCVio QueryBound.Partition module (VCVio@de1c84d6, the structural query budgets behind random-oracle signature adversaries, where hash queries and signing queries form complementary classes): (1) complementary class budgets add: if every query index satisfies exactly one of p, q and a program is p-bounded by left and q-bounded by right, its total query bound is left + right; (2) conversely a total bound n bounds every single class by n; (3) the sum is sharp at every pair of budgets: for all left, right some program has least p-budget exactly left, least q-budget exactly right and least total bound exactly left + right, each as an iff over all budgets; (4) the partition bound is not necessary, with an exact adaptive gap: some program has least total bound 3, yet every complementary class budget pair for it sums to at least 5, because different branches spend their queries in different classes; So splitting an adversary budget by query class is exact for sequential spending, lossy exactly when spending adapts across classes.",
+  "novelty": "First QueryBound.Partition classification on this track: credited research submissions give zero hits for query-bound-partition and isTotalQueryBound_of_partition slugs; live bricks give zero for QueryBound.Partition, isTotalQueryBound_of_partition and query_bound_partition in title, theorem, imports and surface statement; GitHub PR search gives zero for the theorem name and isTotalQueryBound_of_partition. Upstream Partition.lean proves only the one-way additivity of two complementary class budgets. It states no converse, no sharpness at arbitrary budgets, no adaptive gap between the least total bound and the least partition budget sum. The new step is the exact frontier: additivity is sharp for sequential class spending and provably lossy, by an explicit gap of 3 versus 5, once the adversary adapts which class it spends in.",
+  "prior_art": [
+    {
+      "reference": "VCVio VCVio/OracleComp/QueryTracking/QueryBound/Partition.lean (pinned de1c84d6): isTotalQueryBound_of_partition",
+      "relationship": "Pinned upstream one-way additivity of complementary class budgets, classified and sharpened here; upstream has no converse, sharpness, or adaptive gap."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited query-bound-predicate-budget-implication-frontier",
+      "relationship": "Classifies when one predicate budget implies another for all programs (subset of classes and budget order); does not treat complementary partitions, total bounds, sharpness, or the adaptive gap."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2847 SUF-CMA query-budget composition exact (closed)",
+      "relationship": "Sequential composition of query caps in the SUF-CMA experiment; not a partition of one program's queries into complementary classes with least-budget iff and gap."
+    }
+  ],
+  "research_direction": "Exact query-budget partition frontier: complementary class budgets, sharpness, adaptive gap for ROM adversaries.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/QueryBound/Partition.lean",
+        "title": "VCVio.OracleComp.QueryTracking.QueryBound.Partition (pinned VCVio@de1c84d6)",
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "relationship": "Pinned upstream partition query-budget declaration classified here. No upstream proof is imported beyond the pinned module.",
+        "priority_evidence": "Three-gate sweep 2026-12-28: credited slugs zero query-bound-partition/isTotalQueryBound_of_partition; live bricks zero QueryBound.Partition/isTotalQueryBound_of_partition/query_bound_partition; GitHub PR search theorem name and isTotalQueryBound_of_partition zero. Neighbours credited predicate-budget implication and closed #2847 checked and distinguished."
+      }
+    ],
+    "discovery_basis": "Three-gate sweep 2026-12-28 as in priority_evidence; nearest neighbours disclosed in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-query-bound-partition-exact-frontier.json",
+    "reproduce": "With Lean 4.36.0 and Mathlib cache at fc4f59e5, compile pinned VCVio QueryBound.Partition to an olean, then lean --trust=0 on import+source (exit 0, axioms propext, Classical.choice, Quot.sound); run pnp format and pnp check on the submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1455b43Fd2dA385053E53D9438fA2A60E168ee6b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization and proof over pinned VCVio QueryBound.Partition declarations, locally compiled with Lean 4.36.0 (lean --trust=0, axioms propext/Classical.choice/Quot.sound)."
+  },
+  "limitations": "Structural query budgets only: bounds count queries on every branch of the free oracle program, with no probability, runtime, or concrete signature scheme security statement claimed. The gap example is a three-index program exhibiting the exact loss of class-partition budgeting under adaptivity."
+}
