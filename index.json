@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "VCVio Fiat-Shamir SUF-CMA extraction: strong advantage minus same-message term and HVZK loss bounds witness recovery (formal)",
       "targets": "SigmaProtocol.SpeciallySound PFunctor.FreeM.instMonadAttach OracleSpec.toPFunctor ChallengeVerifyProtocol.HVZK PFunctor.FreeM.instMonad OracleComp.instEvalDistSemantics OracleSpec.UniformAnswerMeasure.toAnswerMeasure",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5245-6ed2c139b2d2-3424eb8061ea.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52104518618",
-      "updatedAt": "2026-12-27T15:32:30.489Z",
+      "updatedAt": "2026-12-27T15:32:38.274Z",
       "commentId": 8114119482,
       "githubAuthorId": 280393744,
       "prCreatedAt": "2026-12-27T06:42:43Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T15:32:38.274Z"
     },
     {
       "id": "pr-5243-79e00bbf45af-94bc230c8f67",
