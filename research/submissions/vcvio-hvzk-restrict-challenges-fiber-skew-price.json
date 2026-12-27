@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "HVZK under surjective challenge restriction: simulator transport with explicit fiber-skew price 1-|C'|/(|Chal|*max fiber) (formal)",
+  "claim": "What is proved: for a ChallengeVerifyProtocol sigma over ProbComp with finite challenge type Chal, finite nonempty C', a surjective e : C' -> Chal, any simulator sim and error zeta with HVZK sigma sim zeta, there exists a simulator sim' for restrictChallenges sigma e with HVZK error at most zeta + (1 - |C'|/(|Chal| * M)) in ENNReal, where M is the maximum fiber size sup_c |{y : e y = c}|. The simulator resamples the simulated challenge uniformly inside its e-fiber. Equal fibers give price 0 (zeta preserved exactly); skewed fibers pay the explicit closed-form price above. Hypotheses are satisfiable (e.g. perfect HVZK zeta=0, Chal=Fin 4, C'=Fin 5, fibers 2,1,1,1).",
+  "novelty": "Upstream VCVio ChallengeRestriction explicitly states full-transcript simulation under challenge restriction requires a separate argument; it proves completeness/unique-responses/special-soundness preservation only, with no HVZK transport. This piece supplies that missing argument: a fiber-resampling simulator construction plus the explicit fiber-skew price 1-|C'|/(|Chal|*max fiber), proved via the upstream uniform-preimage TV identity and a per-commit conditional bound. Adjacent pieces do not cover it: #4030 is unique-responses restriction, #4294 is HVZK preservation under the abort cofunctor (different transform), and the upstream fiber identity alone gives only a marginal TV equality, no simulator or HVZK bound. Downstream users are the Fiat-Shamir/Fischlin sigma layer when the challenge space is reparameterized or compressed through e: the zeta+price bound is directly substitutable from fiber data.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4030",
+      "relationship": "Unique-responses preservation under challenge restriction; adjacent face, no simulator/HVZK transport. This piece proves the HVZK price for surjective restriction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4294",
+      "relationship": "HVZK distance preservation under sigma-to-abort transform; different transform (abort cofunctor, not challenge restriction), no fiber price."
+    },
+    {
+      "reference": "https://github.com/VCVio/VCVio",
+      "relationship": "Pinned VCVio ChallengeRestriction header states simulation requires a separate argument; UniformPreimage fiber TV identity is upstream and used as a component, not the transport theorem."
+    }
+  ],
+  "research_direction": "HVZK simulator transport under challenge-space restriction in pinned VCVio sigma protocols",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Documented gap in pinned VCVio ChallengeRestriction (simulation requires a separate argument): fiber-resampling simulator with explicit fiber-skew price, proved here."
+  },
+  "limitations": "Price is explicit but not claimed tight in general (equal fibers exact price 0; fibers 2,1,1,1 price 0.375 vs true marginal TV 0.15; fibers 100,1 price 0.495 vs 0.49 near-tight). Finite Chal/C', surjective e only; no optimality, no non-surjective or infinite-challenge claim, no computational/time bound on the simulator.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-hvzk-restrict-challenges-fiber-skew-price.json",
+    "reproduce": "Run pnp check on this submission; source compiles against pinned VCVio ChallengeRestriction/UniformPreimage with only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved HVZK transport under surjective challenge restriction with explicit fiber-skew price."
+  }
+}
