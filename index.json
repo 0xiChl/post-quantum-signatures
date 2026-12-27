@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "VCVio SM-DT-OpenPRE reciprocal/collision mass balance frontier: equality iff mass only on doubleton fibers",
       "targets": "Top.top ENNReal.instTop TweakableHash.SM_DT_OpenPRE_SourceFinalValidity.reciprocalMass TweakableHash.SM_DT_OpenPRE_SourceFinalValidity.collisionMass ENNReal.instZero ENNReal",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5248-333016922e23-d94dd3da4409.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52106025968",
-      "updatedAt": "2026-12-27T16:04:16.915Z",
+      "updatedAt": "2026-12-27T16:04:24.171Z",
       "commentId": 8114537253,
       "githubAuthorId": 282214097,
       "prCreatedAt": "2026-12-27T07:08:10Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T16:04:24.171Z"
     },
     {
       "id": "pr-5247-9758acd834a5-3c5fae867317",
