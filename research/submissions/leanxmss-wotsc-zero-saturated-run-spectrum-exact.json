@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact zero-run and saturated-run spectrum of pinned leanXMSS WOTS+C acceptance: zero runs 0..19, saturated runs 1..44, extremal censuses (formal)",
+  "research_direction": "Pinned leanXMSS WOTS+C acceptance (64 chains, digits [0,3], target 133): longest consecutive zero run and saturated run, exact spectra.",
+  "claim": "A run is a block of consecutive chains at one fixed digit. In general, for a digit word of length v over [0,3] with digit sum S, a zero run of length r forces S <= 3*(v-r), a saturated run of length r forces 3*r <= S, 2*v < S forces a saturated chain, and S < v forces a zero chain. At the pinned leanXMSS parameters (LeanXmss.Encoding, HashSig.digitSum, targetSum 133) no accepting word has a zero run of length 20 or a saturated run of length 45; the zero count is at most 19 and the saturated count lies in 5..44. Every zero-run length r in 0..19 is attained as the exact longest zero run (a run of length r and none of length r+1), by the profile r zeros, 5+2r saturated, then twos; and every saturated-run length r in 1..44 is attained as the exact longest saturated run, by three regimes (1..4: block plus isolated saturated chains separated by twos, five saturated in total; 5..34: block, then 69-2r twos, then ones; 35..44: block, then 133-3r ones, then zeros). A saturated run of length 44 forces the census 19 zeros, 1 one, 0 twos, 44 saturated; a zero run of length 19 forces 19 zeros and one of the two deficit-two censuses (1 one, 0 twos, 44 saturated) or (0 ones, 2 twos, 43 saturated). Digit complement d -> 3-d reflects the accepting layer to digit sum 59 and swaps zero runs with saturated runs.",
+  "novelty": "Measured 2026-12-27 over 1664 submission files on the research branch (head 630087b3) and 307 open PR titles: 'zero run', 'saturated run', 'zero-run', 'consecutive zeros', 'consecutive saturated', 'longest zero', 'longest saturated' and 'block of zeros' each have 0 mentions in submissions and 0 open PR titles ('saturated-run' and 'run spectrum' each occur in exactly one unrelated submission, mirror-mismatch and monotone-grid-path). The slug is free in the current research tree. Nearest neighbours measure different objects: first-saturated-chain locates the first cap digit, not consecutive saturated blocks; zero/saturated joint-profile and histogram laws count chains by digit, not their consecutive arrangement; mode census bounds digit counts; adjacent variation sums absolute jumps between neighbours; run-length-two restricts words with no three consecutive equal digits and extremizes the sum. None determines the longest zero/saturated run spectra, their extremal censuses, or the complement reflection between the two run notions.",
+  "limitations": "Runs are blocks of consecutive chains in chain order at digit 0 or at the cap 3; no claim about runs at digits 1 or 2, hash-chain execution, digest preimages, or signature security. The general bounds are for digit cap 3 and every length v; the spectra 0..19 and 1..44 and the extremal censuses are pinned-parameter (64 chains, target 133), where the three saturated witness regimes meet at r=5 (five saturated chains minimum) and r=35. Local verification is stub-partial against a faithful same-name anchor (chainLength=2^2, WinternitzDigit, digitSum, chainCount=64, ChainIndex, Encoding, targetSum=133); the hosted verifier compiles the real Statement.LeanXmss.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-first-saturated-chain-frontier.json",
+      "relationship": "First saturated chain position at most 59, every position attained. Location of the first cap digit, not lengths of consecutive saturated or zero blocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/wots-c-zero-saturated-joint-profile-census.json",
+      "relationship": "Joint census of zero and saturated chain counts. Counts by digit, not consecutive arrangement or run lengths."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/wotsc-zero-saturated-histogram.json",
+      "relationship": "Histogram of zero and saturated counts on constant-sum layers. Count distribution, not run spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-mode-census-frontier.json",
+      "relationship": "Digit-count census law and mode frontier (c0<=19, 5<=c3<=44 among its bounds). Counts, not longest consecutive runs or their attainability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/wots-c-adjacent-variation-frontier.json",
+      "relationship": "Total adjacent jump sum frontier. Neighbour-difference statistic, not constant-digit block lengths."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/wotsc-runlength-two-pinned-digit-frontier.json",
+      "relationship": "Words with no three consecutive equal digits: sum interval and complement reflection. A restriction on all digits, not the zero/saturated run spectra of accepting words."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "On 2026-12-27, after signatures #5175 (quadratic position moment) failed its hosted proof/bundle check and a signatures slot opened, candidate families were screened against 1664 research-branch submissions (head 630087b3) and 307 open PR titles; prefix-envelope was rejected as too close to the credited prefix-band feasibility law, while consecutive zero/saturated run lengths had 0 mentions under eight keyword variants. The bounds are interval-sum arguments (a zero run of length 20 leaves 44 chains contributing at most 132; a saturated run of length 45 already contributes 135); attainability uses explicit three-block profiles, with the low saturated regime 1..4 needing the remaining saturated chains isolated by twos since five saturated chains are forced; extremal censuses follow from the two census equations plus the run-to-count bound; complement reflection swaps the two run notions at sum 59.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-wotsc-zero-saturated-run-spectrum-exact.json",
+    "reproduce": "Run pnp check research/submissions/leanxmss-wotsc-zero-saturated-run-spectrum-exact.json with the pinned tools (clientCommit da044c0). Contribution.result is proved over Statement.LeanXmss plus specific Mathlib modules (no sorry, no native_decide, no Fintype.card of a subtype); the root let-binds the run predicate once and names only pinned upstream constants otherwise. Locally verified 2026-12-27 stub-partial against a faithful same-name anchor (chainLength=2^2, WinternitzDigit, digitSum, chainCount=64, ChainIndex, Encoding, targetSum=133): lake env lean --trust=0 -DwarningAsError=true, EXIT=0, axioms propext, Classical.choice, Quot.sound, no sorryAx. Hosted verifier compiles the real Statement.LeanXmss."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Candidate selection, coverage checks, proof and submission draft by Muse Spark (Meta AI) via Muse, directed by the account owner.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  }
+}
