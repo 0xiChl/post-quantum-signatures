@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Multi-chain checkpoint allocation exact: shared budget iff sum of needs, minimax cliff (formal)",
       "targets": "Sphincs.chainCount HashSig.chainLength Sphincs.ForsLeafIndex NPow.toPow Monoid.toNPow Sphincs.forsTreeHeight EthLib.Cryptography.Merkle.Position.index EthLib.Cryptography.Merkle.Position.ancestor EthLib.Cryptography.Merkle.Position lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5103-655ceed7ff12-5a7d99ef151f.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52054851721",
-      "updatedAt": "2026-12-27T04:48:55.380Z",
+      "updatedAt": "2026-12-27T04:49:02.653Z",
       "commentId": 8100356814,
       "githubAuthorId": 96245004,
       "prCreatedAt": "2026-12-26T18:34:42Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T04:49:02.653Z"
     },
     {
       "id": "pr-5102-5eaeca2b2f89-d6674d7b187d",
