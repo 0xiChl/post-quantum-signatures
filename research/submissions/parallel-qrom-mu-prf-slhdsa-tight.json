@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Multi-User Parallel-QROM (MAXDEPTH) No-Square-Root PRF Security for SLH-DSA & leanSPHINCS: PK.seed Isolation and Witnesses",
+  "research_direction": "Multi-user Parallel-QROM (MAXDEPTH) no-square-root PRF(PK.seed, ADRS, SK.seed) isolation and decisional witnesses for SLH-DSA & leanSPHINCS",
+  "claim": "Proves `ParallelQromMuPrfTight.result` (dependencies `[]`, 0 self-definitions in the statement, baseline-only over pinned `VCVio` and `QuantumFoundations`).\n\n1. Universal No-Square-Root Parallel-QROM (`MAXDEPTH`) Averaged-Reprogramming Engine: For any finite `Ω`, distribution `μ` on `Ω`, base oracle `H : X -> Y`, and family `H' : Ω -> X -> Y` with per-point disagreement probability `<= p`, every `d`-round `Q`-query adaptive Parallel-QROM distinguisher `x` on any substate `ρ` satisfies linear-in-`p` two-sided bounds without square-root loss: `sum_ω μ(ω) Pr[x^{H' ω}(ρ) in E] <= Pr[x^H(ρ) in E] + ((8d + 4) Q p) Tr(ρ)` and `Pr[x^H(ρ) in E] <= sum_ω μ(ω) Pr[x^{H' ω}(ρ) in E] + ((4d + 4) Q p) Tr(ρ)`.\n2. Salted `PRF(PK.seed, ADRS, SK.seed)` Multi-User Security (across `u` users and all addresses `Adrs`): For injective `pk : Fin u -> PK`, (a) arbitrary independent min-entropy user seeds (`μ_a(k) <= pmax`) achieve `u`-free and `|Adrs|`-free no-square-root bounds `((8d + 4) Q pmax) avgTr` and `((4d + 4) Q pmax) avgTr`; (b) uniform `SK.seed` gives `((8d + 4) Q / |Key|) avgTr` and `((4d + 4) Q / |Key|) avgTr` plus exact `Q = 0` equality `real = ideal`; (c) under arbitrary disclosed user subset `C : Fin u -> Bool` with revealed seeds `skC` kept real in both games, undisclosed users retain the exact same `((8d + 4) Q / |Key|)` / `((4d + 4) Q / |Key|)` bounds with zero degradation; (d) random uniform `PK.seed : Fin u -> PK` adds only `u(u - 1) / (2 |PK|)`.\n3. Unsalted `PRF(ADRS, SK.seed)` Multi-User Bounds: omitting `PK.seed` incurs both linear `u`-scaling and seed collisions: `((8d + 4) u Q + u(u - 1)/2) / |Key| * M` and `((4d + 4) u Q + u(u - 1)/2) / |Key| * M`.\n4. Constructive Decisional Parallel-Grover Witnesses over `LocalSig.instruments.{0}` (`2d + 2` rounds, `(2d + 1) w + 1` points, exact ideal probability `= 1 / |Y|`): using 1-query confirmation on a second address `j1 != j0`, salted achieves `ideal + (2d + 1)^2 w / (16 |Key|) <= real` and unsalted achieves `ideal + u (2d + 1)^2 w / (32 |Key|) <= real`, proving exact `Theta(d Q / |Key|)` and `Theta(u d Q / |Key|)` quadratic-depth tightness with no square-root gap.\n5. Concrete Parameter Bounds & Separation: random-`PK.seed` salted `MU-PRF` error is `<= 2^-36` for Hegota 144-bit `leanSPHINCS` (`u <= 2^30, d <= 2^40, Q <= 2^64`), `<= 2^-132` for Hegota 256-bit `leanXMSS` (`u <= 2^32, d <= 2^40, Q <= 2^80`), `<= 2^-28` for FIPS 205 `SLH-DSA-128` (`u <= 2^32, d <= 2^32, Q <= 2^64`), and `<= 2^-92` for `SLH-DSA-256` (`u <= 2^32, d <= 2^64, Q <= 2^96`). At Hegota 144-bit (`|Key| = |Y| = 2^144, u = 2^30, d = 2^31, w = 2^44`), unsalted vs salted exhibits an explicit `>= 2^20x` decisional separation (`ideal + 2^-11 <= real` unsalted vs `real <= ideal + 2^-31 * avgTr` salted).",
+  "novelty": "First machine-checked no-square-root (`O(d Q / |Key|)` rather than `O(sqrt(d Q / |Key|))`) multi-user Parallel-QROM (`MAXDEPTH`) PRF security and decisional tightness theorem for `PRF(PK.seed, ADRS, SK.seed)` in FIPS 205 `SLH-DSA` and Ethereum Hegota `leanSPHINCS` / `leanXMSS`, proving exact `u`-free `PK.seed` isolation, zero-loss adaptive user-subset disclosure, and an explicit `>= 2^20x` salted-vs-unsalted decisional separation.\n\nClosest prior art: `#1952` proves sequential QROM security of `leanSPHINCS`; `#5125` (`PRF_msg` hedging) and `#5158` (`H_msg` MM-eTCR) formalize the randomized message-hashing pillars with O2H square-root terms; `#5094` formalizes epoch-tweaked XMSS seed ratchets. None establish a general no-square-root Parallel-QROM averaged-reprogramming engine, `O(d Q / |Key|)` decisional `MU-PRF` security of `PRF(PK.seed, ADRS, SK.seed)`, user-subset disclosure isolation, or 1-query-confirmed decisional Parallel-Grover witnesses matching the linear `d Q / |Key|` rate.\n\nNew proof steps: (1) A direct Kraus-decomposed pure-state induction over `QuantumComp` tracking three coupled quantities `(m, a, b)` — reference norm, mean-square perturbation `sqrt(sum μ ||δ||^2)`, and averaged perturbation `||sum μ δ||` — via block-diagonal fiberwise `Y`-shift invariance (`sqNorm_split_fibers`), which eliminates the O2H square root completely and yields exact `(8d+4) Q p` / `(4d+4) Q p` bounds. (2) Lazy-sampling bijection (`ptsEquiv`) decoupling the entire key table `T : Fin u x Adrs -> Y` from the oracle with `u`-free and `|Adrs|`-free per-point probability `pmax` (salted) vs `u / |Key|` (unsalted). (3) Constructive Parallel-Grover + 1-query address-`j1` confirmation witnesses (`groverConfirmProg`) over `LocalSig.instruments.{0}` with exact ideal probability `1/|Y|` and real lift `(1 - 1/|Y|)`.",
+  "prior_art": [
+    {
+      "reference": "NIST FIPS 205 (SLH-DSA, Section 10: PRF) & EF Hegota 144-bit leanSPHINCS / 256-bit leanXMSS",
+      "relationship": "Specifies domain-separated secret-key derivation PRF(PK.seed, ADRS, SK.seed). This PR proves tight no-square-root multi-user Parallel-QROM (MAXDEPTH) security, PK.seed isolation, user-disclosure isolation, and decisional tightness witnesses."
+    },
+    {
+      "reference": "Hulsing & Kudinov (ASIACRYPT 2022 / ePrint 2022/1061) & Pan & Zeng (EUROCRYPT 2024)",
+      "relationship": "Analyze multi-user PRF security of SPHINCS+ and tight no-square-root QROM PRF bounds in sequential QROM. This PR lifts no-square-root MU-PRF security to full Parallel-QROM (MAXDEPTH) with min-entropy seeds, user-subset disclosure, and matching decisional Parallel-Grover witnesses."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #1952, #5094, #5125, and #5158",
+      "relationship": "Formalize sequential leanSPHINCS (#1952), XMSS seed ratchets (#5094), Parallel-QROM PRF_msg hedging (#5125), and two-stage adaptive H_msg MM-eTCR (#5158). This PR completes the complementary WOTS/FORS secret-key-derivation PRF pillar with no-square-root O(dQ/|Key|) bounds."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 & lean-crypto-foundations/QuantumFoundations@5ecbeec2",
+      "relationship": "Imported unchanged: parallel quantum oracle runtime, Kraus decompositions, query and charge bounds."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+        "title": "Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Specifies keyed secret-value generation PRF(PK.seed, ADRS, SK.seed). This PR proves tight multi-user no-square-root Parallel-QROM (MAXDEPTH) security and salted-vs-unsalted separation.",
+        "priority_evidence": "NIST FIPS 205 (2024), Section 10 / Section 11."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/1061",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hulsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Analyzes multi-user PRF security of SPHINCS+ key derivation; lifted here to no-square-root Parallel-QROM (MAXDEPTH) with min-entropy seeds, user-subset disclosure, and decisional Parallel-Grover witnesses.",
+        "priority_evidence": "ASIACRYPT 2022 / IACR ePrint 2022/1061."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/904",
+        "title": "Quantum security proofs using semi-classical oracles",
+        "authors": [
+          "Andris Ambainis",
+          "Mike Hamburg",
+          "Dominique Unruh"
+        ],
+        "relationship": "Standard O2H loses a square root in decisional bounds; this PR replaces O2H with a direct coupled (m, a, b) Kraus induction eliminating the square root completely in Parallel-QROM.",
+        "priority_evidence": "CRYPTO 2019 / IACR ePrint 2018/904."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1309.6116",
+        "title": "Optimal parallel quantum query algorithms",
+        "authors": [
+          "Stacey Jeffery",
+          "Frederic Magniez",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Parallel Grover search achieving Omega(d^2 w / N); combined here with 1-query address confirmation to obtain exact decisional salted and unsalted MU-PRF witnesses achieving ideal = 1/|Y| and real >= ideal + Omega(u d^2 w / |Key|).",
+        "priority_evidence": "ESA 2014 / Algorithmica 2017, arXiv:1309.6116."
+      }
+    ],
+    "discovery_basis": "On 2026-12-26 we surveyed MuncleUscles/post-quantum-signatures and pq-theory (open, merged, and closed PRs matching MU-PRF, PK.seed, SK.seed, no-square-root, averaged reprogramming, SLH-DSA PRF). No Parallel-QROM (MAXDEPTH) no-square-root MU-PRF security and decisional witness theorem exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-mu-prf-slhdsa-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-mu-prf-slhdsa-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `2983b4bc53e386636e16977ee04f3c03293f8acc447a8a47594aef85c6a36133`, `statement_hash` `e2eeacb8632661ef75fa65639a6fb0c5979609a6c9e840c25946b979d29f1842` (32313 B), source 249124 B, bundle 253773 B, `leanexport` 252.38 MB / 4,651,521 interned nodes, `IntakeProbe` `truncated: false, fallen: 0`, kernels: leanchecker 42.07s, leanchecker-paranoid 49.96s, lean4lean 50.73s, nanoda_bin 12.79s, con-leche 33.36s, con-ron 42.24s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromMuPrfTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models `PRF` as a quantum random oracle (QROM) rather than a concrete instantiation such as SHAKE256, SHA-256, or Poseidon2. The user-disclosure bound models a fixed disclosed user subset `C : Fin u -> Bool` with arbitrary revealed seeds `skC` specified ahead of the distinguisher's execution rather than interactive mid-execution disclosure queries. Upper and lower bounds match asymptotically in `(d, Q, u, |Key|)` with explicit constant-factor gaps (`(8d+4)` / `(4d+4)` vs `1/16` salted and `1/32` unsalted). The constructive decisional witnesses require two distinct addresses `j0 != j1`, `2 <= |Y|`, and `8 (2d+1)^2 w <= |Key|, |Y|` (salted) or `8 u (2d+1)^2 w <= |Key|, |Y|` (unsalted)."
+}
