@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Multi-User Parallel-QROM (MAXDEPTH) Adaptive Key-Exposure Security for Domain-Separated Hash-Based Signatures (SLH-DSA & leanXMSS)",
+  "research_direction": "Multi-user Parallel-QROM (MAXDEPTH) adaptive key-exposure security, PK.seed isolation, and two-level leaf authenticity for SLH-DSA & leanXMSS",
+  "claim": "Proves `ParallelQromAdaptiveExposure.result` (dependencies `[]`, 0 self-definitions in the statement, baseline-only over pinned `VCVio` and `QuantumFoundations`).\n\nModels a dual-port Parallel-QROM (`MAXDEPTH`) oracle specification `Port = Nat (+) I_idx` combining `w`-parallel quantum hash queries (`inl w`, depth `<= d`, total query points `<= Q`) with unlimited adaptive classical key-reveal queries (`inr i`, returning secret `sec i` at zero hash cost, path-tracked via exact exposed-user list `C : List I_idx`).\n\n1. Universal Multi-Slice Adaptive-Exposure Parallel-QROM (`MAXDEPTH`) No-Square-Root Switching Engine: For any domain `X`, user index set `I_idx`, secret type `Sec`, partition `slice : X -> Option I_idx`, slice-localized oracle/secret families `(H' i w, sec' i w)` matching `sec` outside `i` with per-point reprogramming rate `<= p`, and mutually disjoint unexposed-user events `E i` (`i notin C`), every `d`-depth `Q`-point procedure satisfies two-sided linear-in-`p` bounds with zero `|I_idx|` loss and zero square-root loss: `sum_i E_w[Pr[H' i w, sec' i w in E i]] <= sum_i Pr[H, sec in E i] + ((8d + 4) Q p) Tr(rho)` and `sum_i Pr[H, sec in E i] <= sum_i E_w[Pr[H' i w, sec' i w in E i]] + ((4d + 4) Q p) Tr(rho)`.\n2. Multi-User Adaptive-Exposure `PK.seed`-Isolated `MU-PRF` Security: (a) Two-sided `(8d + 4) Q / |SK|` and `(4d + 4) Q / |SK|` switching across all `u` users (injective `pk`, `emb`); (b) Exact `Q = 0` zero-leakage identity (`real = ideal`) under arbitrary adaptive key exposures; (c) Consistent-exposure bootstrapped PRF isolation (`real <= 2 * ideal_at_i + (32 d Q / |SK|) avgTr`) for injective `pk, adrs, emb`, and `+ u(u - 1) / (2 |PK|) * T` for random independent `PK.seed` (zero `u, p, |C|` factor).\n3. Two-Level FIPS 205 `SLH-DSA` / `leanXMSS` (`PRF -> F_leaf`) Adaptive-Exposure Leaf Authenticity: Under `leafY(j, t) = H(pk j, adrsL t, embL (H(pk j, adrsP t, embS (sk j))))` over disjoint `adrsP, adrsL` and injective `embS, embL`, any `d`-depth `Q`-point procedure receiving `rho(leafY)` and arbitrary adaptive key exposures produces a valid leaf preimage `H(pk i, adrsL t, m) = leafY(i, t)` for any unexposed user `i notin C` with probability `<= ((320 + 6656 d Q)/|Y| + 32 d Q/|SK|) avgTr` (injective `PK.seed`), and `+ u(u - 1)/(2 |PK|) * T` (random `PK.seed`) — zero `u`, `p`, `|C|` loss and zero square-root loss.\n4. Concrete Parametric `2^-exp` Security Cap: For `2^bits <= |Y|, |SK|, |PK|`, `d <= 2^ld`, `Q <= 2^lQ`, `u <= 2^lu`, `exp + ld + lQ + 14 <= bits`, `exp + 2 lu <= bits`, unexposed-user leaf-preimage probability is `<= 2^-exp * T`, instantiating 256-bit `leanXMSS` (`<= 2^-138 * T` at `u <= 2^24, d <= 2^40, Q <= 2^64`), 144-bit `Hegota` (`<= 2^-50 * T`), and `SLH-DSA-128s` (`<= 2^-34 * T`).",
+  "novelty": "First machine-checked Parallel-QROM (`MAXDEPTH`) multi-user adaptive key-exposure security proof for domain-separated two-level hash-based signatures (`PRF -> F_leaf` in NIST FIPS 205 `SLH-DSA` and Ethereum `leanXMSS` / `Hegota`), establishing `u`-free, `p`-free, `|C|`-free, and square-root-free isolation of unexposed users even when up to `u - 1` of `u` users' secret keys are adaptively revealed.\n\nClosest prior art: `#1952` formalizes single-user sequential QROM `leanSPHINCS`; `#5094` formalizes sequential XMSS seed ratchets; `#5183` proves static (non-exposure) Parallel-QROM `MU-PRF`; `#5252` proves static Parallel-QROM `SM-DT-DSPR` and `SM-DT-UD`. None model adaptive classical key-reveal oracles interleaved with parallel quantum hash queries, path-tracked unexposed-user predicates `i notin C`, consistent-exposure PRF isolation, or full two-level `PRF -> F_leaf` multi-user leaf authenticity.\n\nNew proof steps: (1) Dual-port `Port = Nat (+) I_idx` Parallel-QROM runtime (`expRT`) with exact path-tracked exposure list (`trackRev`), proving branch-exact cancellation (`queryRev i` zeroes slice-`i` unexposed outcomes via `i notin C`, while `queryRev j` for `j != i` preserves `sec' i w j = sec j`). (2) Bootstrapped slice-weight aggregation (`sliceWeight_boot_ind`, `singleSlice_o2h_ind`, and target-dependent `singleSlice_o2h_dep_ind`) lifting single-slice quadratic O2H inequalities to consistent multi-user adaptive exposure with zero `u` union-bound penalty. (3) Three-stage two-level `PRF -> F_leaf` reduction: lazy joint sampling of `(H0, S, Ypub)`, slice-by-slice unplanting of `adrsP` (`1/|SK|`) and `adrsL` (`1/|Y|`), and an avoiding-fiber mixture decomposition for unplanted leaf preimages (`slice_unplanted_preimage_bound_real`), followed by a `nanoda_bin`-safe symbolic `2^-exp` concrete parameter cap.",
+  "prior_art": [
+    {
+      "reference": "NIST FIPS 205 (SLH-DSA, Sections 9-10: PRF & F) & EF Hegota 144-bit leanSPHINCS / 256-bit leanXMSS",
+      "relationship": "Specifies domain-separated two-level leaf derivation `leafS = PRF(PK.seed, ADRS_P, SK.seed)` and `leafY = F(PK.seed, ADRS_L, leafS)`. This PR proves tight Parallel-QROM (MAXDEPTH) multi-user adaptive key-exposure security for both levels."
+    },
+    {
+      "reference": "Hulsing & Kudinov (ASIACRYPT 2022 / ePrint 2022/1061): Recovering the Tight Security Proof of SPHINCS+",
+      "relationship": "Analyzes multi-target domain-separated tweakable hashes in sequential QROM without adaptive key exposure. This PR lifts multi-user PRF and two-level leaf-authenticity security to full Parallel-QROM (MAXDEPTH) under adaptive key reveals without square-root or user-count loss."
+    },
+    {
+      "reference": "Ambainis, Hamburg & Unruh (CRYPTO 2019 / ePrint 2018/904) & Chung, Guo, Liu & Qian (FOCS 2020 / ePrint 2020/1305)",
+      "relationship": "Establishes O2H and parallel QROM bounds. This PR develops a dual-port adaptive-exposure multi-slice engine and bootstrapped target-dependent single-slice O2H yielding linear-in-`dQ` multi-user bounds with zero `u` factor."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #1952, #5094, #5183, and #5252",
+      "relationship": "Formalize sequential leanSPHINCS (#1952), XMSS seed ratchets (#5094), static Parallel-QROM MU-PRF (#5183), and static SM-DT-DSPR / SM-DT-UD (#5252). This PR adds adaptive classical key-exposure oracles and full two-level PRF -> F_leaf multi-user authenticity."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 & lean-crypto-foundations/QuantumFoundations@5ecbeec2",
+      "relationship": "Imported unchanged: parallel quantum oracle runtime, Kraus decompositions, query and charge bounds."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+        "title": "Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the two-level `PRF -> F` domain-separated key-generation architecture parameterized by `PK.seed` and `ADRS`. This PR proves tight Parallel-QROM (MAXDEPTH) multi-user adaptive key-exposure security for this architecture.",
+        "priority_evidence": "NIST FIPS 205 (2024), Sections 9-10."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/1061",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hulsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Establishes sequential-QROM multi-target security for SPHINCS+ / SLH-DSA tweakable hashes; lifted here to Parallel-QROM (MAXDEPTH) with adaptive key exposure and two-level leaf authenticity.",
+        "priority_evidence": "ASIACRYPT 2022 / IACR ePrint 2022/1061."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/904",
+        "title": "Quantum security proofs using semi-classical oracles",
+        "authors": [
+          "Andris Ambainis",
+          "Mike Hamburg",
+          "Dominique Unruh"
+        ],
+        "relationship": "Provides one-way-to-hiding foundations; extended here to dual-port adaptive-exposure multi-slice switching and bootstrapped target-dependent single-slice O2H without square-root or user-count loss.",
+        "priority_evidence": "CRYPTO 2019 / IACR ePrint 2018/904."
+      }
+    ],
+    "discovery_basis": "On 2026-12-27 we surveyed MuncleUscles/post-quantum-signatures and pq-theory (open, merged, and closed PRs matching adaptive exposure, key reveal, multi-user leaf authenticity, PRF -> F_leaf, MAXDEPTH, SLH-DSA, leanXMSS). No Parallel-QROM (MAXDEPTH) multi-user adaptive key-exposure security theorem for domain-separated hash-based signatures exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-adaptive-exposure-mu-hbs-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-adaptive-exposure-mu-hbs-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `5e2012af6c3922aa751a6233422ddd67480bc67d09e66b9aa067941792e8822a`, `statement_hash` `95c093d653b0388a637215f26bd49a4659d45f7e3b58392b56ae332c1fb3477c` (32155 B), source 249167 B, bundle 252335 B, `leanexport` 254.91 MB / 4,701,512 interned nodes, `IntakeProbe` `truncated: false, fallen: 0`, kernels: leanchecker 42.3s, leanchecker-paranoid 50.32s, lean4lean 51.02s, nanoda_bin 12.87s, con-leche 33.48s, con-ron 41.37s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromAdaptiveExposure.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models tweakable hash calls as a quantum random oracle (QROM) rather than a concrete permutation or compression function such as SHAKE256, SHA-256, or Poseidon2. Models adaptive key exposure of users' master seeds `sk j` (full secret-key reveal, which subsumes exposing all derived `PRF` values and signatures for user `j`) and leaf-level `PRF -> F_leaf` preimage authenticity; WOTS+ chain-length authenticity games and Merkle-tree collision-resistance games compose additively on top of the leaf-authenticity and `MU-PRF` guarantees proved here. The two-level constant `(320 + 6656 d Q)/|Y| + 32 d Q/|SK|` arises from three stacked slice-weight bootstrap factors (`4x` per unplanting layer) and gives explicit `<= 2^-exp` concrete caps with a 14-bit constant overhead (`exp + ld + lQ + 14 <= bits`)."
+}
