@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Oracle-free necessity without deterministic verification: zero-cost randomized verifier forces 1 <= failure + (keygen+sign budget)/2^127",
+  "claim": "For every pinned OptimalOTS OracleAlgorithm.Scheme S, budgets kb sb and failure bound eps: KeygenCostAtMost kb, SignCostAtMost sb, Correct, SigningFailureAtMost eps, VerifyCostAtMost 0 and Secure together imply 1 <= eps + ((kb+sb : Nat) : ENNReal) / 2^securityBits. No VerifyDeterministic hypothesis: the verifier may use private randomness. What zero cost forbids is hash queries (every hash query costs at least one compression, sampling is free), so a zero-cost verifier is a sampling-only computation and its acceptance probability is independent of the shared oracle cache. The adversary signs message 0 and forges message 1 with a signature whose acceptance probability is within delta of the supremum over signatures for the public key; honest acceptance is at most the expected supremum, accept/fail/reject partition probability one, correctness kills reject and the failure bound caps fail, so the adversary wins with probability at least 1 - eps - delta at total experiment cost kb+sb. Secure bounds the win below (kb+sb)/2^127 for every delta > 0, giving the exact bound in the limit. This removes the determinism qualifier from the credited oracle-free necessity bound, whose own limitations concede the private-randomness zero-cost verifier is uncovered; coin-fixing or thresholding a randomized verifier loses a constant factor and cannot recover the exact bound, so the delta-choice against the supremum is essential.",
+  "novelty": "First oracle-free necessity bound for the pinned OracleAlgorithm model with the VerifyDeterministic hypothesis dropped: exact 1 <= eps + (kb+sb)/2^127 for a zero-cost verifier using arbitrary private randomness. Credited necessity work assumes deterministic verification; the credited bound's limitations explicitly leave the randomized zero-cost verifier uncovered. The new steps are the cache lemma (cost zero forces sampling-only, hence cache-independent acceptance), the supremum/delta-choice adversary, and the honest accept/fail/reject partition at constant message 1.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited #4865 (oracle-free necessity under VerifyDeterministic, 650)",
+      "relationship": "Closest credited result and the qualifier this removes. Its limitations concede a zero-cost verifier using private randomness is not covered. This claim proves the same exact inequality without determinism; proof is independently derived (cache lemma + delta-choice), no dependency declared."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited #3587 and #3105 (VerifyDeterministic necessity family, 475 each)",
+      "relationship": "Same determinism-qualified necessity family; neither states the randomized-verifier bound."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged #5225 (self-verifying wrapper correctness repair, determinism-conditional)",
+      "relationship": "Neighbouring determinism theme, different root: wrapper correctness with sign-cost overhead, no Secure-to-budget inequality and no VerifyCostAtMost 0 hypothesis. Disclosed as neighbour, not copied."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited #4876 (signature-size guessing bound)",
+      "relationship": "Guessing bound with size cap and exponentially weaker conclusion at zero verify cost; no determinism removal."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited #5027 (Dag.Secure implies graph.size >= 118, ours)",
+      "relationship": "Our credited unconditional-bound pattern on the Dag model; two small own lemmas (CostAtMost_bind/pure, sampling-leaves-cache) adapted from that bundle, disclosed. Different model and root statement."
+    }
+  ],
+  "research_direction": "OptimalOTS oracle-algorithm one-time signatures: necessity bounds removing qualifiers from credited conditional results",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/OptimalOTS/OracleAlgorithm.lean",
+        "title": "OptimalOTS OracleAlgorithm scheme model at the Policy v7 pin",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned Scheme, Secure, experiment, Correct, SigningFailureAtMost, VerifyCostAtMost and VerifyDeterministic definitions; the theorem quantifies over these with no self-definitions in the statement and drops the VerifyDeterministic hypothesis.",
+        "priority_evidence": "Policy v7 pin OptimalOTS@8b140a99 in the track open-policy.json."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/OptimalOTS/Model.lean",
+        "title": "OptimalOTS shared model at the Policy v7 pin",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned queryCost (sampling free, hash query at least one compression), CostAtMost, oracleImpl and probTrue; the cache lemma is proved from queryCost.",
+        "priority_evidence": "Policy v7 pin OptimalOTS@8b140a99 in the track open-policy.json."
+      }
+    ],
+    "discovery_basis": "Derived by removing the VerifyDeterministic qualifier from the credited oracle-free necessity bound (#4865), whose limitations concede the private-randomness zero-cost verifier is uncovered. Numeric truth gate first: with p(pk,sigma) the cache-independent acceptance probability, honest accept A and failure F satisfy A+F=1 under correctness, and a pure-choice adversary forging a near-supremum signature wins at least A-delta, tight in the limit; threshold/coin-fixing reductions lose a constant factor (best 0.81 vs direct 0.99 at eps=0.01) so exactness needs delta-choice. Then formalized end-to-end: cache lemma by induction on the computation, bind decomposition over run outputs, honest accept/fail/reject partition, experiment evaluation and cost, ENNReal limit. Collision checks against 300 open PR titles and the credited VerifyDeterministic family are recorded in the candidate notes; differentiation from #4865/#3587/#3105/#5225/#4876 is explicit above."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/oracle-free-necessity-randomized-verifier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/oracle-free-necessity-randomized-verifier.json --lean; the single theorem OracleFreeRandomized.one_le_failure_add_budget is proved in-bundle with zero dependencies over OptimalOTS.OracleAlgorithm at the Policy v7 pin. Locally compiled warning-free 2026-12-27 with Lean 4.36.0 (-DmaxHeartbeats=2000000) against OptimalOTS Model/OracleAlgorithm oleans plus VCVio/Mathlib at the pinned commits; #print axioms gives [propext, Classical.choice, Quot.sound]; no sorry, no decide+kernel in the source (20,565 B, 30 declarations). External-kernel budget GREEN (source <= 40 KB, decide+kernel = 0); hosted six-kernel check is the remaining gate."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xEC60Dc4dEf2b229B73853C17ba0B3e62A5559FA1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the determinism qualifier in the credited oracle-free necessity bound as removable, proved the cache lemma (zero cost implies sampling-only implies cache-independent acceptance), the supremum delta-choice adversary, and the honest outcome partition; assembled and locally kernel-checked the bundle."
+  },
+  "limitations": "The bound is exactly at VerifyCostAtMost 0: a verifier allowed even one hash query can bind acceptance to the shared oracle and the cache lemma fails, so this does not by itself give a positive verify-cost floor. The inequality is tight (a scheme failing with probability eps and otherwise accepting a fixed signature with probability 1-eps meets it with equality in the limit), so no stronger constant is available without extra hypotheses. Correctness is used at constant message 1 only."
+}
