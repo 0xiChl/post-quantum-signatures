@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Sharp continuation budget for EthLib XMSS verification inside a partial entry",
+  "claim": "FinishFrame.finish characterizes whether some raw byte suffix within a given budget can complete an encoded sequence followed by a nonempty partial frame. Only the missing bytes of that one frame need be considered jointly. Once filled, all completed entries must pass their individual checks and belong to the request. Each distinct uncovered claim must admit a signature and costs exactly one additional claimEntrySize.",
+  "novelty": "The forward implication handles arbitrary suffix bytes, with no assumption about their alignment or provenance. Decoder length accounting bounds the distinct missing claims by the remaining frames. Conversely the proof constructs a suffix using a single witness per outstanding claim. Filling the partial frame can itself discharge a missing claim, so rounding the damaged length up and then charging for the original missing set can overestimate the necessary budget.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1448",
+      "relationship": "Gives sizes from an empty buffer. An inherited partial frame imposes a fixed byte prefix on the first remaining entry."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1975",
+      "relationship": "Distinguishes covered sets in a streaming verifier. The theorem here accounts for a partial frame and the realizability and byte cost of all remaining claims."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5174",
+      "relationship": "Studies accepted prefixes of an already fixed buffer. Here the prefix is fixed inside an entry and all possible suffixes under a budget are quantified."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5297",
+      "relationship": "Our earlier inverse-image result handles fully specified target outputs of the prover. Here the verifier receives an unfinished wire stream."
+    }
+  ],
+  "research_direction": "Exact continuation of partially received native claim-set buffers",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean",
+        "title": "EthLib.Cryptography.Proofs.Xmss.ClaimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "The public EthLib source at the policy pin predates this submission.",
+        "relationship": "Uses the pinned claim-set checker and recursive decoder. The helper roundTrip follows the upstream private proof as adapted in #5297. The raw continuation budget argument is new here."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation with related open and adjudicated submissions. Citations identify nearby work from that review. No general priority claim is intended."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-frame-completion.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-frame-completion.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed this theorem and Lean proof for metaremover. Local Lean checks used selected pinned declarations with an equivalent decoder termination proof. Full imports require hosted verification."
+  },
+  "limitations": "The prefix before the unfinished frame is a list of encoded entries. This is an existential criterion for an arbitrary fixed verification function. It provides neither a signing algorithm nor a tractability bound for choosing a fill."
+}
