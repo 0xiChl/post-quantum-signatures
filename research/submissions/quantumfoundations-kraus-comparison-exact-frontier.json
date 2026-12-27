@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned QuantumFoundations Kraus comparison exact: difference weight bound 4 sharp, sign-flip identity, equality and zero iff (formal)",
+  "claim": "Exact Kraus-family comparison frontier for the pinned QuantumFoundations channel comparison law (QuantumFoundations@5ecbeec2, Quantum.MatrixMap.sum_trace_conj_sub_le_four, Quantum.MatrixMap.conj) in Lean 4.36.0. For every finite input/output/outcome registers, two complete Kraus families F and G (sum of Gram matrices = 1) and every positive semidefinite input rho, let S(F,G,rho) be the total difference weight, the sum over outcomes of ENNReal.ofReal of the real trace of conj (F a - G a) rho: (1) S(F,G,rho) <= 4 * ENNReal.ofReal (trace rho).re; (2) sign-flip complementarity S(F,G,rho) + S(F,-G,rho) = 4 * ENNReal.ofReal (trace rho).re exactly, so the constant 4 is attained (at G = -F, by (4)) and no smaller universal constant works; (3) the bound is attained, S(F,G,rho) = 4 * ENNReal.ofReal (trace rho).re, if and only if every sum branch is invisible on rho, (conj (F a + G a) rho).trace.re = 0 for all a; (4) S(F,G,rho) = 0 if and only if every difference branch is invisible on rho, (conj (F a - G a) rho).trace.re = 0 for all a. Normative basis: pinned MatrixMap/Comparison.lean sum_trace_conj_sub_le_four, which states only the one-sided bound (1); upstream has no sign-flip identity and no equality or zero classification for the total difference weight of two complete Kraus families, the cost of replacing one channel implementation by another in QROM signing-oracle models.",
+  "novelty": "Uncovered Kraus-comparison direction, by fresh three-gate search 2026-12-28: 1712 research submission slugs (kraus, kraus-comparison, comparison-exact, sign-flip, parallelogram, finish all zero), 5397 PR titles+bodies open+merged+closed (sum_trace_conj_sub_le_four, finish_triangle, finish_comparison, finish_le_complement, measured_sandwich, accepted_label, kraus comparison, finishing map, difference weight, MatrixMap.Comparison all zero; kraus only in six Stinespring/local-instrument/projected-hybrid/POVM/no-signaling/ancilla items, none stating the difference-weight frontier), and code/PR search for the pinned names zero. Upstream proves only the bound; the sign-flip complementarity identity, sharpness of 4, equality iff sum-branch invisibility and zero iff difference-branch invisibility are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap/Comparison.lean",
+      "relationship": "Pinned upstream Quantum.MatrixMap.sum_trace_conj_sub_le_four (total difference weight of two complete Kraus families at most four times input trace) and Quantum.MatrixMap.conj. No sign-flip complementarity, no sharpness, no equality/zero classification."
+    },
+    {
+      "reference": "post-quantum-signatures PR #5271 (closed), #5137 (open), #5037/#4735/#4545/#3846 (closed)",
+      "relationship": "Stinespring CP/TP characterization, local-instrument partial-trace commutation, projected-hybrid divergence, POVM/Born law, no-signaling completeness and ancilla amplification. Different family: none states the total Kraus difference weight, its sign-flip identity or its equality/zero frontier proved here."
+    },
+    {
+      "reference": "post-quantum-signatures credited QuantumFoundations relabelOut/recheck/cpmap-dual/choi-channel/selected-conditioning and in-judging DSubInstrument/basisMatrix/qcomp-prtrue/effect-acceptance",
+      "relationship": "Instrument, channel, acceptance-probability and conditional-entropy families. This result is the complete-Kraus-family replacement-cost comparison family, distinct from branch/instrument/channel acceptance."
+    }
+  ],
+  "research_direction": "QuantumFoundations MatrixMap.Comparison: exact total difference weight for replacing one complete Kraus family by another",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap/Comparison.lean",
+        "title": "QuantumFoundations MatrixMap Comparison (pinned)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned anchor module supplying Quantum.MatrixMap.sum_trace_conj_sub_le_four and Quantum.MatrixMap.conj, whose exact comparison frontier is proved here.",
+        "priority_evidence": "Policy v7 pin QuantumFoundations@5ecbeec2; MatrixMap/Comparison.lean and MatrixMap.lean compared byte-identical to the pinned commit on 2026-12-28."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-28: 1712 research submission slugs, 5397 PR titles+bodies open+merged+closed and code search zero for sum_trace_conj_sub_le_four/finish_comparison/kraus comparison."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-kraus-comparison-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quantumfoundations-kraus-comparison-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact Kraus-family comparison frontier for pinned Quantum.MatrixMap.sum_trace_conj_sub_le_four in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Finite registers, complete Kraus families and positive semidefinite inputs as in the pinned module; exact comparison frontier only, no concrete signature scheme bound. No milestone claimed."
+}
