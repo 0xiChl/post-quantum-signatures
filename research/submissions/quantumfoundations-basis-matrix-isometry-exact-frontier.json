@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned QuantumFoundations basisMatrix exact: isometry iff injective, co-isometry and unitary iff bijective (formal)",
+  "claim": "Exact isometry frontier for the pinned QuantumFoundations computational-basis gate (QuantumFoundations@5ecbeec2, Quantum.basisMatrix, Oracle/Basis) in Lean 4.36.0. basisMatrix f sends the basis vector |a> to |f a>, the classical-function embedding used to build quantum oracle gates. With no further hypotheses, for finite bases A and B: (1) (basisMatrix f)^H * basisMatrix f = 1 if and only if f is injective, so the basis gate is an isometry exactly when f has no collisions, and any collision destroys coherence between the colliding basis states; (2) basisMatrix f * (basisMatrix f)^H = 1 if and only if f is bijective: the diagonal of the range projection counts fibre multiplicities, so co-isometry forces every fibre to have exactly one element, a strictly stronger condition than injectivity when the bases differ in size; (3) on a single register, basisMatrix f lies in the unitary group if and only if f is bijective, so the unitary computational-basis gates are exactly the permutation gates. Normative basis: the pinned module defines basisMatrix as the matrix sending |a> to |f a> and proves only the forward directions (injective implies isometry, permutation implies unitary); clauses (1)-(3) give the exact converses and the injective/bijective asymmetry.",
+  "novelty": "Uncovered Oracle/Basis direction, by fresh three-gate search 2026-12-27: 1675 research submission slugs (basis-matrix, basismatrix, isometry, coisometry, permutation-matrix all zero), 5294 PR titles+bodies open+merged+closed (basisMatrix, basis_matrix_exact, basis matrix, isometry iff injective, co-isometry, computational basis gate, permutation matrix unitary all zero), and code search (basisMatrix, basis_matrix_exact, conjTranspose_basisMatrix all zero). Upstream proves only forward directions; the exact iff classification is new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Oracle/Basis.lean",
+      "relationship": "Pinned upstream Quantum.basisMatrix with forward lemmas conjTranspose_basisMatrix_mul_self (injective implies isometry) and basisMatrix_perm_mem_unitaryGroup (permutation implies unitary). No converse iff, no co-isometry/fibre-multiplicity classification."
+    },
+    {
+      "reference": "post-quantum-signatures PR #5083 (credited)",
+      "relationship": "relabelOut lossless exact frontier. Different family: outcome relabelling losslessness of a subinstrument, not the basis-gate isometry classification."
+    },
+    {
+      "reference": "post-quantum-signatures PR #3368/#3686 (closed)",
+      "relationship": "QROM oracle-unitary reprogramming/period frontiers over QuantumFoundations Oracle/Unitary. Different family: oracleUnitary of a hash function, not basisMatrix of a classical map between bases."
+    }
+  ],
+  "research_direction": "QuantumFoundations computational-basis gates: exact isometry, co-isometry and unitary classification of basisMatrix",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Oracle/Basis.lean",
+        "title": "QuantumFoundations Oracle/Basis (pinned)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned anchor module supplying Quantum.basisMatrix, whose exact isometry/co-isometry/unitary classification is proved here.",
+        "priority_evidence": "Policy v7 pin QuantumFoundations@5ecbeec2; Oracle/Basis and Observe compared byte-identical to the pinned commit on 2026-12-27."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-27: 1675 research submission slugs, 5294 PR titles+bodies open+merged+closed and code search zero for basisMatrix; nearest records #5083/#3368/#3686 distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-basis-matrix-isometry-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quantumfoundations-basis-matrix-isometry-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact isometry/co-isometry/unitary classification of Quantum.basisMatrix in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Finite computational bases as in the pinned module; exact gate classification only, no concrete signature scheme bound. No milestone claimed."
+}
