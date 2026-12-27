@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Lossless leanXMSS batch paths: one free digest per omitted neighbor check at fixed helpers",
+  "claim": "Fix one public key, any pure Keccak state function and B > 0 leanXMSS rows at strictly increasing leaf indices. Each one-time signature must recover its stated leaf digest. At each level a left child looks one row forward and a right child one row back. Test the slot if that neighbor exists and has the same parent. Require the same sibling digest for a shared child, or the result of folding the neighbor up to that level for opposite children.\n\nThe untested slots map bijectively by sibling position to the h EthLib helpers. Thus h + |T| = 32*B for test set T. Fix any h helper digests in native order and assign them to the untested slots. For every subset S of T, restriction of paths satisfying S to the slots in T minus S is a bijection onto all digest assignments there. Exactly 2^(128*(|T|-|S|)) path matrices satisfy S. With all tests the matrix is unique. EthLib returns a root, and the leanXMSS byte verifier on each completed row returns exactly whether this root equals the public key root.",
+  "novelty": "Two-table union realizes comparison patterns by varying the tables. Here the packet stays fixed and even the values at every omitted slot can be prescribed together. Within a level, left children copy from later rows and right children from earlier ones. Ranking rows in reverse order on the left and forward order on the right makes each copy read a lower rank. A split reads only lower levels. The same order proves agreement with native rebuilds without assuming that the packet came from a tree.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f684943fd5bf1b776da23b2feaa987b992a5c538/research/artifacts/merkle-proof-union.json",
+      "relationship": "Realizes subsets of equal comparisons between two input tables, not arbitrary digest values at fixed helpers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f684943fd5bf1b776da23b2feaa987b992a5c538/research/artifacts/merkle-composable-projection.json",
+      "relationship": "Projects an existing table to fewer openings. Here local equations determine the possible path matrices."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f684943fd5bf1b776da23b2feaa987b992a5c538/research/artifacts/leanxmss-cross-leaf-substitution.json",
+      "relationship": "Studies the split of two accepted rows. This result requires no prior root acceptance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f684943fd5bf1b776da23b2feaa987b992a5c538/research/artifacts/signature-frontier-hashfree-merge-codec.json",
+      "relationship": "Recovers paths from packets built from one tree, rather than counting completions for arbitrary helper values."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f684943fd5bf1b776da23b2feaa987b992a5c538/research/artifacts/hashsig-ethlib-merkle-bridge-exact.json",
+      "relationship": "Relates general folds and climbs. Here a partial leanXMSS fold supplies the value across a split."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f684943fd5bf1b776da23b2feaa987b992a5c538/research/artifacts/ethlib-multiproof-hash-conservation.json",
+      "relationship": "Counts native tree hashes and shows helper necessity, not independence of neighbor checks."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Defines the recovered leaves, addressed path fold and serialized verifier used here."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Merkle/Multiproof/Basic.lean",
+      "relationship": "Provides helper membership and rebuild equations. Honest multiproof completeness alone does not cover arbitrary packets."
+    }
+  ],
+  "research_direction": "Lossless sharing of authentication paths in single-key leanXMSS batches",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The new result identifies the exact free coordinates for every subset of local path equations with both the recovered leaves and helper values fixed. Neither projection from one table nor agreement patterns between two variable tables give this extension law. The proof uses library definitions and lemmas directly, not a port or a prior bundle."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-neighbor-checks-lossless-path-completion.json",
+    "reproduce": "Run pnp check research/submissions/leanxmss-neighbor-checks-lossless-path-completion.json --lean with the pinned verifier. For a concrete input use keccakF1600, indices (0,1), zero messages, zero parameter, randomizers (295634,25396), all chain entries zero and 31 zero helpers. The computed root is 141600535979331631837037707545956650890. Set the public root to this value. Each path starts with the other leaf digest and continues with 31 zeros."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "contributions": "Formalized the helper bijection, unique extension for arbitrary omitted values and agreement with both verifiers with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Counts paths, not accepted signatures. Omitting a check permits a free value, not necessarily a failed equality. No security or global compression optimum is claimed. Context only: (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (1044*B + 16*h, 61*B + B + h - 1 logical hash calls, N/A, unchanged per signer, B distinct indices), including both q_s = 2^16 and q_s = 2^20. This counts the unframed packet and shared root computation, not auditing original paths. No FORS predicate applies."
+}
