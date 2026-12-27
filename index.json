@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanSPHINCS digest digits overshoot exact: digits past chainCount vanish and digitSum stabilizes",
       "targets": "HashSig.Digest Sphincs.chainCount HashSig.chainLength HashSig.digestDigits HashSig.digitSum lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5258-57803b277da2-c775cf57a096.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52131236542",
-      "updatedAt": "2026-12-27T16:48:03.385Z",
+      "updatedAt": "2026-12-27T16:48:10.729Z",
       "commentId": 8115324685,
       "githubAuthorId": 280396766,
       "prCreatedAt": "2026-12-27T07:55:37Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T16:48:10.729Z"
     },
     {
       "id": "pr-5261-4536e0a6cf73-f8b737fc3248",
