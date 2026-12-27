@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Same-index Merkle equivocation in the ROM: #3457's (Q+2H)/N bound tight to first order (Q >> 2^H), best success >= 1-(1-1/N)^(Q-2^H+H) (formal)",
       "targets": "NPow.toPow Monoid.toNPow ENNReal.instLE ENNReal.instSub ENNReal.instOne Semiring.toMonoid CommSemiring.toSemiring ENNReal.instCommSemiring DivInvMonoid.toDiv ENNReal.instDivInvMonoid AddMonoidWithOne.toNatCast",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,7 +22,7 @@
       ],
       "report": "reports/pr-5270-30a823bc5d7b-d304d8edb9a4.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52145130246",
-      "updatedAt": "2026-12-27T18:35:13.684Z",
+      "updatedAt": "2026-12-27T18:35:20.559Z",
       "commentId": 8116270223,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-27T08:47:57Z",
