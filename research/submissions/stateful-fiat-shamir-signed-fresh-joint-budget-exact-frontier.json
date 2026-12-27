@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio stateful Fiat-Shamir signed-fresh exact joint budget sharpness frontier: (qS, qH+1) attained and optimal in both coordinates",
+  "claim": "Over the pinned VCVio declarations FiatShamir.Stateful.signedFreshAdv, FiatShamir.Stateful.cmaSignHashQueryBound and FiatShamir.signHashQueryBound (VCVio@de1c84d6, module VCVio.CryptoFoundations.FiatShamir.Sigma.Stateful.Bridge), the selected theorem Contribution.statefulFiatShamir_signedFresh_jointBudget_exact_frontier gives the exact sharpness frontier of the stateful Fiat-Shamir CMA bridge joint signing/hash budget. The pinned module bounds every signed-fresh adversary (candidate production with signing queries logged, then the freshness and verification suffix) by qS signing and qH + 1 hash queries when the source adversary makes at most qS signing-oracle and qH random-oracle queries at every public key. This theorem shows both coordinates are optimal uniformly: for every qS and qH some sigma protocol, generable relation and source adversary meet the source budget (qS, qH), meet the signed-fresh budget (qS, qH + 1), and every joint budget (a, b) bounding that signed-fresh adversary in the named CMA interface satisfies qS at most a and qH + 1 at most b. So logging signing queries and fetching the public key cost nothing in either coordinate, the final Fiat-Shamir verification costs exactly one hash query and no signing query, and no coordinate of the pinned (qS, qH + 1) upper bound can be improved in general. The pinned module proves the upper bounds for candidate production and the signed-fresh adversary separately; it states no sharpness in either coordinate and no converse from a signed-fresh bound back to the source adversary, which is the new content here: a converse extraction through the logging handler, the public-key fetch and the interface lift, charging the verification suffix exactly one hash query.",
+  "novelty": "Searched on 2026-12-27 GitHub PR titles and bodies in MuncleUscles/post-quantum-signatures: signedFreshAdv, signedCandidateAdv, cmaSignHashQueryBound, cmaSignLogImpl, IsCostlyQuery and signedFreshAdv_cmaSignHashQueryBound all have zero hits; statefulCmaFreshExperiment also zero. The only neighbouring stateful Fiat-Shamir claim is open #5205, the per-signing-query H3 loss cache marginal (cmaSignEpsCore), a different statement about loss pricing, not query budgets. signHashQueryBound has five closed hits (CMA-to-NMA frontiers and a per-oracle dichotomy), none about the stateful signed-fresh bridge or its sharpness. The live bricks index (generated 2026-12-27T11:24:52Z, 6395 bricks) contains signedFreshAdv, signedCandidateAdv, cmaSignHashQueryBound, cmaSignLogImpl and IsCostlyQuery zero times. The local ledger (709 slugs) has no such slug. This is a new family, distinct from the live rom-forger-count and block-children claims and from the rejected coordinate-fork, block-fork, reservoir, Fischlin, discrete-log, noisy-learning, sigma, det-vector, iden-scheme, aggregate, same-message, euf-nma and gpv families.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Bridge.lean",
+      "relationship": "Pinned upstream module: defines the signed-candidate and signed-fresh adversary wrappers and the joint signing/hash query bound, and proves the upper bounds (qS, qH) for candidate production and (qS, qH + 1) for the signed-fresh adversary. It states no sharpness in either coordinate and no converse."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5205",
+      "relationship": "Open neighbouring claim: stateful Fiat-Shamir per-signing-query H3 loss cache marginal frontier over cmaSignEpsCore. Different statement about loss pricing; no joint query-budget frontier or sharpness."
+    }
+  ],
+  "research_direction": "Exact joint signing/hash query budget frontier of the stateful Fiat-Shamir signed-fresh CMA bridge, sharp in both coordinates",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Bridge.lean",
+        "title": "VCVio stateful Fiat-Shamir CMA bridge pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned specification; the root theorem is stated directly over its signedFreshAdv, signedCandidateAdv and cmaSignHashQueryBound declarations, imported in the artifact.",
+        "priority_evidence": "Pinned commit de1c84d6 predates this submission; track policy read on 2026-12-27."
+      }
+    ],
+    "discovery_basis": "Audited on 2026-12-27: GitHub PR title+body search signedFreshAdv, signedCandidateAdv, cmaSignHashQueryBound, cmaSignLogImpl, IsCostlyQuery all total 0, cmaSignEpsCore only open #5205 loss marginal; live bricks index generated 2026-12-27T11:24:52Z with those symbols zero occurrences; local ledger 709 slugs with no such slug."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/stateful-fiat-shamir-signed-fresh-joint-budget-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/stateful-fiat-shamir-signed-fresh-joint-budget-exact-frontier.json --lean with the track-pinned tools (Policy v7). Selected theorem Contribution.statefulFiatShamir_signedFresh_jointBudget_exact_frontier, imports [VCVio.CryptoFoundations.FiatShamir.Sigma.Stateful.Bridge]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned VCVio module; axioms propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after the three-way dedup search, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: uniform sharpness of both coordinates of the pinned stateful Fiat-Shamir signed-fresh joint signing/hash budget (qS, qH + 1), attained by an explicit witness family meeting the source budget (qS, qH). The general upper bound itself is the pinned bridge theorem, cited not reproved; this result does not by itself improve any unforgeability bound. Merit risk is medium-high: the new content is the converse extraction (logging, public-key fetch and lifting cost nothing; the verification suffix is charged exactly one hash query) with the uniform sharpness witness, disclosed as such."
+}
