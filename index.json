@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanXMSS signer liveness exact iff: signable iff record strictly ahead of memory, restart alone stuck (formal)",
       "targets": "EthLib.Cryptography.Xmss.XmssSigner EthLib.Cryptography.Xmss.XmssSignerStep EthLib.Cryptography.Xmss.XMSSLeafCounter EthLib.Cryptography.Xmss.XmssSigner.memory EthLib.Cryptography.Xmss.XMSSLeafCounter.nextLeafIndex",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5268-60b8eea9e0b3-7f750332d9e8.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52145130246",
-      "updatedAt": "2026-12-27T17:52:41.907Z",
+      "updatedAt": "2026-12-27T17:52:49.037Z",
       "commentId": 8116105234,
       "githubAuthorId": 280397816,
       "prCreatedAt": "2026-12-27T08:39:51Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T17:52:49.037Z"
     },
     {
       "id": "pr-5267-f9abff9eb400-9b8515385abe",
