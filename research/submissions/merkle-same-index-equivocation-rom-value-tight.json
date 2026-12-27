@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Same-index Merkle equivocation in the ROM: #3457's (Q+2H)/N bound tight to first order (Q >> 2^H), best success >= 1-(1-1/N)^(Q-2^H+H) (formal)",
+  "claim": "Eqt.result (Lean 4.36.0, Policy v7; EthLib 7e6e4b91's position-tweaked Merkle node oracle and #3457's game used unchanged; one dependency, #3457). In #3457's same-index equivocation game in the random-oracle model (an EthLib Merkle tree of height H >= 1 over fixed leaves; the adversary gets the honest root, makes at most Q node-hash calls and outputs two openings at one index with different leaves, both of which must be accepted), let best be the highest success probability over all adversaries with at most Q calls. Then 1 - (1 - 1/N)^(Q - (2^H - H)) <= best <= (Q + 2H)/N, with N = Nat.card R, whenever 2^H - H <= Q and Q - (2^H - H) < N. The upper side is #3457's theorem. The lower side is new and answers #3457's limitation \"bound not claimed tight\": when Q is much larger than 2^H and much smaller than N, the two sides agree to first order, (Q - 2^H + H)/N against (Q + 2H)/N; they differ by (2^H + H)/N plus second-order terms.\n\nThe lower bound is reached by an explicit strategy (adv). It recomputes the honest path of leaf 0 (2^H - 1 - H calls) and the honest node v above leaves 0 and 1 (one call). It then calls the node hash at that position on (x, leaf 1) for m = Q - (2^H - H) distinct values x other than leaf 0, and opens leaf 0 twice with the honest path: once with the honest leaf, once with the first x answered v. Each such call is fresh and returns v with probability 1/N, and on a hit both openings are accepted. The strategy spends 2^H - H calls on the honest path because only the root is given; no lower bound on the calls every strategy must spend is proved, so the gap is not assigned to either side. This advances the track's ROM query bounds for Merkle authentication in hash-based signatures (XMSS and SPHINCS+ trees).",
+  "novelty": "New:\n1. A lower bound on the value of #3457's game that meets its upper bound (Q+2H)/N to first order; #3457's limitations say \"bound not claimed tight\", and no credited record or PR of any state up to #5265 gives a lower bound for this game.\n2. The adversary is given only the root (unlike EthLib's secondPreimageGame, which hands out the honest paths), so the strategy spends 2^H - H calls on the honest path; no lower bound on the calls every strategy must spend is proved, so the gap is not assigned to either side.\n3. A lemma that a cache replaying a node, its siblings and their ancestor replays the honest climb.\nReused: #3457's game, adversary type and theorem (the dependency, by name); EthLib's honest-cache lemmas (honestKeys_run_node, partial_siblings_isSome, partial_node_isSome_of_ancestor, run_randomOracle_of_partial); the fresh-call induction of our #3176, adapted to any position. The honest-path count: credited #4317 (goutao221, merged 12-24) already proves EthLib's path makes exactly 2^h-1-h hash calls (counting hash); new here is only that count as an IsQueryBoundP over OracleComp at any start level. #4744 proves the same count for VCVio's trees.",
+  "limitations": "Classical random-oracle model only, no QROM. The lower bound needs H >= 1, Q >= 2^H - H and Q - (2^H - H) < N (enough candidate leaves). It meets the upper bound only to first order and only for Q much larger than 2^H: the sides differ by (2^H + H)/N plus second-order terms, and for Q near 2^H nothing sharper is proved on either side. The leaves are fixed and known to the strategy, as #3457's game allows. The exact value of the game is not determined.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3457",
+      "relationship": "halihalibt, credited: the same-index equivocation game and the upper bound (Q+2H)/N, not claimed tight. Declared dependency: its game, adversary type and theorem are used by name; this record gives the matching lower bound."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Merkle/RandomOracle/SecondPreimage.lean#L99-L114",
+      "relationship": "EthLib's single-opening second-preimage game, in which the adversary is given the root and every honest path. #3457's game gives only the root, which is where the 2^H - H term comes from."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Tree.lean#L171-L181",
+      "relationship": "EthLib's siblings and path, which the strategy runs against the oracle to recompute the honest path; a call bound equal to the inner nodes of the sibling subtrees is proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3176",
+      "relationship": "Ours, credited: tight forest commit-then-open extraction with height-1 matching strategies in another game. Its fresh-call induction is adapted here to any position; the honest-path recomputation and the general height are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4317",
+      "relationship": "goutao221, credited: EthLib's path makes exactly 2^h-1-h hash calls (counting hash in StateM). Not used; the same count is proved here as an IsQueryBoundP over OracleComp at any start level, which the strategy's call bound needs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4744",
+      "relationship": "hanxue220, credited: the exact query budget 2^z - z - 1 of an honest authentication path in VCVio's perfect Merkle trees. Not used; the same count is proved here, as a call bound, for EthLib's siblings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1434",
+      "relationship": "brilliantnodes, credited: exact optimum 1-(1-2^-128)^(q+33) of the leanXMSS tree layer in the ROM, with the adversary given the honest tables. Another tree and game; not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/544",
+      "relationship": "misaka-eth, credited: leanSig co-path forgery rates 2/N and 1/N per query, attained, with the honest cache as the starting record. Another tree and game; not used."
+    }
+  ],
+  "research_direction": "ROM binding bounds for Merkle authentication in hash-based signatures: matching lower bounds and exact query costs",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3457",
+        "title": "Same-index equivocation bound in the ROM: two Merkle openings at one index carrying different leaves both accepted with probability at most (Q+2h)/N",
+        "authors": [
+          "halihalibt"
+        ],
+        "relationship": "Its stated limitation (bound not claimed tight) is the gap closed.",
+        "priority_evidence": "Credited record ethlib-same-index-equivocation-rom-law."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles of every state up to #5265 were searched on 2026-12-27 for equivocation, same-index openings and tightness of Merkle ROM bounds, and #3457's game was read: no lower bound exists, and the game gives only the root, so the honest path must be paid for."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-same-index-equivocation-rom-value-tight.json",
+    "reproduce": "Run pnp check research/submissions/merkle-same-index-equivocation-rom-value-tight.json --lean on the pinned Policy v7 verifier. The selected theorem is Eqt.result; its parts are adv_qb (with sib_qb), adv_win (with cands_hit, cands_support and climb_hon) and #3457's equivocation_rom_le."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3457-0ead315f94e6-29af1a45ae25",
+      "use": "SameIndexEquivocation.game and Adv state the game value; equivocation_rom_le gives its upper bound.",
+      "importance": "Essential: the theorem is the matching lower bound for this record's own game and bound, so the two are directly comparable."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter found the strategy and the honest-path cost and proved the lower bound in Lean on #3457's game and EthLib's Merkle lemmas."
+  }
+}
