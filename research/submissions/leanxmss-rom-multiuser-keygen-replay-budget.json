@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Multi-user leanXMSS in the ROM with keygen replay and bounded signing queries",
+  "claim": "Let N >= 2 and let q and s be natural numbers. Generate N full leanXMSS trees from independent uniform secret keys. Key generation, signing, the adversary and verification share one initially empty classical random oracle. For every public key vector and every answer path, the adaptive adversary makes at most q hash calls of its own and at most s signing requests in total, including repeats. Private random draws do not count. The signing history starts empty. The first request at each (user, leaf) records the message and reply even on failure. Repeats return no signature. The adversary outputs a user, message and signature. It wins exactly when verification for that user accepts and the history at that user and the leaf in the signature does not record this exact message and signature.\n\nSet L = 2^32, k = N - 1 and C = q + k*(226*L + 1) + min(s, k*L)*(L + 1). For every such adversary there exists a family of one-key leanXMSS adversaries B(i). For each user i, B(i) makes at most C hash calls of its own and at most min(s, L) signing requests on every path for every public key. Its forgery probability is at least the joint probability that the original adversary wins and outputs i. If every one-key adversary with at most C hash calls of its own and at most L signing requests has forgery probability at most (C + 1023)/2^127, then the overall probability of winning is at most N*(C + 1023)/2^127.",
+  "novelty": "The simulator spends at most 226*L + 1 hash calls to generate each of the k other keys and keeps a private table of the answers for each key. For every key and table that this computation can produce, the proof descends from the root to show that the table covers every sibling subtree. It also recovers the secret chain starts and every prefix of each chain, so signing can replay these computations without another oracle call. Only the initial randomizer and up to L digest trials remain. The simulator restarts each local signature from this same table. Counting unused leaves separately for the target and the other users gives both minima even on answer paths inconsistent with a random oracle.\n\nFor the probability comparison, the proof moves the target key draw first while retaining its vector position. Each private table agrees with the growing shared oracle, including when a private miss is a shared hit. First requests for the target produce a log with no repeated leaf. Each returned signature carries the requested leaf, so freshness in the joint history implies freshness in that log. This gives the per-user inequality before applying a union bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/72330125959e80cc4a538ab93352e3df0af5b565/research/artifacts/multikey-sufcma-reduction.json",
+      "relationship": "The generic reduction in the random permutation model charges q + N*K + Qs*S for key cost K and signing cost S. Here the simulator generates only N-1 keys and reuses the answers from a shared hash oracle when signing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f835f0ed848069af0b094595d04360249218b5c7/research/artifacts/leanxmss-optimal-static-signer-cache.json",
+      "relationship": "Optimizes which nodes to retain and proves signer agreement given a correct table. Here the proof derives the needed entries from key generation itself, including the starts and prefixes of the one-time chains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/71a8eb182acb4df8631d938bf7c8d92f0f9516ed/research/artifacts/leanxmss-whole-verifier-rom-forgery-bound-multi-key.json",
+      "relationship": "Bounds forgery against a verifier with planted tables, distinct public parameters and signatures fixed in advance. Here the game generates keys and answers adaptive signing requests without a distinctness assumption."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/2afd4d56d81341d3007d374500f4351b6091ce25/research/artifacts/sync-signing-oracle-exact-budget.json",
+      "relationship": "Counts first uses and excluded forgeries for a fixed request list and a deterministic signer. Here the remaining unused leaves control two query budgets along every adaptive path."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/404018e385b5e7ea4154c5faa98bfcd2d2003c85/research/artifacts/t1-leanxmss-upstream-adaptive-mu-corr-qrom-suf.json",
+      "relationship": "Studies adaptive multi-user leanXMSS with disclosures in a shared quantum random oracle on bounded byte inputs. This classical reduction instead produces one-key adversaries with explicit worst-case query bounds."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_xmss/XmssSecurity/Proof/Bridge/Seed.lean",
+      "relationship": "The leanVM bridge counts full-tree generation. Its Prepared.erases_sign uses a programmed randomizer. Here each local signer starts with the unmodified key generation table and pays for the randomizer and digest trials."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/SufCmaMultiKey.lean#L370-L448",
+      "relationship": "Establishes generic per-user ROM domination and N-1 auxiliary-key setup for EthLib XMSS multi-key unforgeability (applied in EthLib MultiKey.lean). Here we prove keygen-table replay directly on leanVM leanXMSS so non-target signing drops to L + 1 oracle calls alongside simultaneous pathwise q and s budgets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/2ff379eeb3ae900409959a1d6051a0074815bb26/research/artifacts/optimalots-multiuser-ro-suf-cma-and-key-collision.json",
+      "relationship": "Formalizes adaptive multi-user SUF-CMA reduction in a shared lazy ROM for one-time OptimalOTS keys. Here we target stateful full-tree leanXMSS with cached keygen replay across subtrees and chains and separate unused-leaf caps on both the target and other users."
+    }
+  ],
+  "research_direction": "Security reductions for stateful hash-based signatures with many users sharing one random oracle.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "I checked the pinned leanVM and VCVio definitions and proofs and compared the cited research artifacts on multi-key security, signing histories and caching. I found no proof there deriving both query budgets from full-tree generation in this game. The search was limited to these repositories and related track records, not a systematic literature review. The contribution is the Lean reduction and replay argument, not the general idea of choosing a target user."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-rom-multiuser-keygen-replay-budget.json",
+    "reproduce": "Run pnp check research/submissions/leanxmss-rom-multiuser-keygen-replay-budget.json --lean with the pinned verifier image to check theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the key generation replay argument, adaptive query bounds and reduction to one-key leanXMSS in Lean with AI assistance."
+  },
+  "limitations": "Only the numerical bound assumes the one-key inequality. It matches XmssSecurity.leanXmss_rom_adversary_bound at C in pinned leanVM. This artifact does not reprove that inequality. The bound can exceed one for large budgets. For N = 2 and q = s = 0, a fixed output needs no queries and the bound is 1941325219840/2^127. The game does not cover quantum queries, a random permutation, concrete Keccak, pruned trees, shared seeds or key disclosures. Counts refer to oracle calls, not running time or storage.\n\nFor context, (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (1556, 93 on the full verification path, not modeled, at most L + 1 simulated hash calls per first non-target request after setup, s). The byte and verifier counts describe the pinned scheme, not additional conclusions. The signing charge is not a deployed signer cost. The total request budget covers both q_s = 2^16 and q_s = 2^20. leanXMSS uses neither FORS predicate."
+}
