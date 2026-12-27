@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "OptimalOTS strong unforgeability after preprocessing with a fresh 128-bit public salt",
+  "claim": "Fix any OptimalOTS.OracleAlgorithm.Scheme S satisfying S.Secure. Let N = 2^128 and D = 2^securityBits = 2^127. Take any advice type Z, oracle program R returning Z and family A of adversaries indexed by advice z and salt s. Run R to obtain z, draw a uniform public 128-bit salt s and run game(z,s). This is the upstream one-signature experiment with A(z,s) and a copy of S that prepends s to every hash input in key generation, signing and verification. Random draws pass through unchanged. R and both adversary stages can query any input to the same classical random oracle. Given the public key, A(z,s) chooses a message and keeps state. After one signing request it uses the state and optional signature to return a message and signature pair. It wins if the pair verifies and differs from the signed pair. On signing failure any accepted pair wins. For natural budgets P and B with B < D, assume CostAtMost R P and CostAtMost (game z s) B for all z,s. These count compressions on every path. Let p be the overall win probability, L = sum over 0 <= j < min(P,N) of min(P-j,D-B) and u = (N*B+L)/(N*D). Then p <= u, and p < u if P+B <= D.",
+  "novelty": "Each preprocessing hash input starts with at most one 128-bit salt. Before the first match the oracle table for that prefix is empty. The proof applies base security to the remaining computation, including the matching query, before averaging its reply. A private cache preserves answers outside that prefix across both adversary stages. Each first match removes one salt and costs at least one compression. Summing the capped remaining budgets gives L. When P+B <= D the bound equals B/D plus P*(P+1)/(2*N*D), rather than adding P/N for counting a match as a win.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/OracleAlgorithm.lean",
+      "relationship": "The compression, RISC-V, hinted RISC-V and leanISA upper bounds all use this scheme interface with arbitrary secret key types and bit-string signatures. We apply its experiment to a salted copy of S."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f0633f95cf82fe25e4b8a9d62ebaa665ff7cdfcb/research/submissions/optimalots-dag-to-oraclealgorithm-bridge.json",
+      "relationship": "Embeds every Dag.Scheme into OracleAlgorithm.Scheme and transfers Secure at the same whole-experiment budget. It does not sum the remaining budgets at first matches across salts."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/Routed.lean",
+      "relationship": "Transfers unforgeability bounds by routing raw queries through a private cache and accounting for clashes. We sum capped compression budgets at the first query matching each salt."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/HiddenSeed.lean",
+      "relationship": "Bounds the chance of hitting a hidden encoding, not subsequent forgery success."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/fa0788ee57b103917624b0c1b0c2d668b2ef78eb/research/artifacts/optimalots-warm-cache-signature-variation.json",
+      "relationship": "Studies the signing output alone with a prefilled cache."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/e56398ba4c4560bf49206cf617f3821096a2aadf/research/artifacts/ai-qrom-salted-wotsc-suf-cma.json",
+      "relationship": "Bounds salted WOTS+C with quantum queries by advice cardinality rather than preprocessing cost."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/Witnesses/Generality1.lean",
+      "relationship": "The secure forest with verification cost at most 106 gives a concrete base scheme through the bridge. We do not import it or claim that salting preserves that cost."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/Witnesses/VerifyBudget.lean",
+      "relationship": "The oracle scheme badScheme signs with the empty bit string, which the nonce-prefixed DAG encoding cannot emit. Its verifier is too costly for our B < D hypothesis."
+    }
+  ],
+  "research_direction": "Strong unforgeability of one-time signatures with classical preprocessing and a public salt",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/2ff379eeb3ae900409959a1d6051a0074815bb26/research/artifacts/optimalots-multiuser-ro-suf-cma-and-key-collision.json",
+        "title": "OptimalOTS multi-user strong unforgeability and public-key collisions in one random oracle",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Adapts the shared-cache swap proof to preserve the output law and pathwise cost.",
+        "priority_evidence": "The merged artifact proves the swap for multi-user success probabilities."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Model.lean",
+        "title": "The shared model",
+        "authors": [
+          "Tom Wambsgans"
+        ],
+        "relationship": "Uses the shared random oracle and its pathwise compression costs for both budgets.",
+        "priority_evidence": "The model charges the full input length even for repeated queries."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/Commute.lean",
+        "title": "Commuting queries to the lazy random oracle",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Supplies the two-hash case of the swap.",
+        "priority_evidence": "The pin proves evalDist_run_bind_run_swap for a shared cache."
+      }
+    ],
+    "discovery_basis": "Discovery refers only to the first-touch reduction in Lean, not the signature game, private-cache routing or swap arguments. The search covered the pinned libraries, merged PQS work and open titles for salted preprocessing, not the full literature."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-public-salt-first-touch-suf.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-public-salt-first-touch-suf.json --lean with the pinned Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the salted reduction, proved the adaptive budget bound and prepared the record with AI assistance."
+  },
+  "limitations": "One key and one signing request in the classical random oracle model. This upper bound charges the full remaining preprocessing budget when each salt first matches, giving an extra P*(P+1)/(2*N*D) rather than P/(N*D) when P+B <= D, and we prove no matching lower bound. The bound can reach one for large P. We require Secure but not Admissible. We do not prove that salting preserves admissibility or cover quantum queries or concrete hashes. For an n-bit signature returned in the game, (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (ceil(n/8) packed, <=B, not modeled, <=B, 1). The salt is external. Both hash counts share the same compression budget B with key generation and the adversary. Neither q_s = 2^16 nor q_s = 2^20 applies. No FORS predicate."
+}
