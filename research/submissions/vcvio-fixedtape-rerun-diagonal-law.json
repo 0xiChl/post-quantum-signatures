@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio fixed-tape reruns are exactly diagonal: whole-program replay, joint law and final tape/cursor state (formal)",
+  "claim": "TapeRerun.result prices complete reruns on the pinned VCVio fixed private tape (Rewinding.FixedTape.answer, VCVio@de1c84d6), the ResetPolicy tape that lets extraction reruns replay a prover's coins. For every ProbComp program, tape and cursor, with no freshness hypothesis: every support outcome z of a run replays deterministically as pure (z.1,(z.2.1,z.2.2)) from its own final tape at the same cursor, so the joint law of two complete reruns on the shared tape is exactly diagonal in output. Final-state interval frontier: the tape only grows, the cursor is monotone, every consumed entry in [c n, z.2.2 n) is present in the final tape, entries outside that interval are untouched, added entries lie exactly inside it, stale entries are preserved, and freshness is preserved to the final state. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature; no FORS predicate is used.",
+  "novelty": "Merged #5186 classifies when one fixed-tape run has the honest output distribution and states in its limitations that nothing is claimed about the final tape/cursor state or joint distributions across reruns; this piece proves exactly that excluded joint/final-state package. Upstream frozen/grows/commute are one-query statements and run'_simulateQ_answer_of_fresh is a one-run marginal; whole-program replay determinism is not implied by marginal honesty, and the diagonal law holds also on stale tapes where #5186 shows the marginal is dishonest. Live search 2026-12-28 on post-quantum-signatures (open+merged+closed): 'fixed tape rerun', 'joint rerun distribution', 'frozen rerun diagonal' and 'rerun same output tape' return 0; 'tapeSpec'/'FixedTape' return only #5186 merged and closed #5259, its one-run predecessor.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5186",
+      "relationship": "One-run marginal honesty frontier; its limitations expressly exclude final tape/cursor state and joint distributions across reruns, which this piece proves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4849",
+      "relationship": "Charged-rerun expected-cost marginal; no joint output law or final-state determinism."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4713",
+      "relationship": "Structural replay-fork query budget; no joint distribution or tape-state law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5264",
+      "relationship": "Threshold-attempt expected-weight marginal over a list pool; different object and statistic."
+    }
+  ],
+  "research_direction": "Rewinding fixed private tape: joint law of complete reruns and final tape/cursor state.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5186",
+        "title": "Pinned VCVio fixed-tape freshness exact frontier: honest reruns iff no stale positive-size entry, one sharp (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "One-run marginal honesty frontier; its limitations expressly exclude final tape/cursor state and joint distributions across reruns, which this piece proves.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4849",
+        "title": "Exact quantitative expected-charge frontier of pinned VCVio Rewinding.runCharged: sharp a/b sandwich, constant-cost affine law, cost additivity, zero dichotomy",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Charged-rerun expected-cost marginal; no joint output law or final-state determinism.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4713",
+        "title": "Pinned VCVio replay-fork query cost exact: fork budget is N+N sharp, occurrence k costs N+(N-k), absent fork costs exactly N (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Structural replay-fork query budget; no joint distribution or tape-state law.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5264",
+        "title": "Rewinding threshold-attempt expected weight exact in all regimes: k times average up to the accepting count, saturated formula and equality frontier beyond",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Threshold-attempt expected-weight marginal over a list pool; different object and statistic.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Limitations-first: merged #5186 names final tape/cursor state and joint distributions across reruns as unclaimed; whole-program replay determinism and the diagonal joint law close that named gap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fixedtape-rerun-diagonal-law.json",
+    "reproduce": "Lean 4.36.0, imports as listed; theorem TapeRerun.result in the artifact source compiles against the pinned VCVio stack, no sorry."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt. The one-run fixed-tape freshness frontier, charged-rerun expected cost, replay-fork query budget and threshold-attempt expected weight are the cited precedents; whole-program replay determinism, the diagonal joint law of complete reruns and the final tape/cursor state laws are new formalization, and no theorem of another record is imported."
+  },
+  "limitations": "Private-coin ProbComp programs only, as pinned; ambient oracle queries beyond private coins are not treated. The diagonal law is for complete reruns of the same program from the same cursor on the shared tape; reruns from a different cursor or of a different program share only the frozen entries they consume. No extractor success bound, knowledge error or signature parameter set is claimed."
+}
