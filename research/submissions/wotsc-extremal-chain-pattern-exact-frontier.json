@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact extremal-chain pattern frontier for pinned leanSPHINCS/leanXMSS WOTS+C codewords: prescribed zero/saturated sets iff sharp bounds (formal)",
+  "claim": "Contribution.result (Lean 4.36.0, pinned LeanVM@b813e679 Statement.LeanSphincs and Statement.LeanXmss, no dependencies) gives the exact extremal-chain pattern frontier for deployed WOTS+C codewords: 64 chains, digits 0..3, digit sum S = 128 for leanSPHINCS (Sphincs.TargetSum.Valid) and S = 133 for leanXMSS (HashSig.digitSum x = LeanXmss.targetSum). For prescribed chain sets A, B, there is a valid codeword whose zero-digit chains are exactly A and whose saturated (digit 3) chains are exactly B if and only if A and B are disjoint and the sharp inequalities hold: 2|B| <= 64 + |A| and 2|A| <= |B| at S = 128, respectively 2|B| <= 69 + |A| and 2|A| + 5 <= |B| at S = 133. Necessity: the remaining chains carry digits 1..2, so their total is trapped between the two bounds. Sufficiency is the content: every admissible prescribed pair of extremal chain sets is realized by allocating the residual digit sum over the middle chains with digits 1..2, at both deployed sums. In particular a valid leanSPHINCS word with a zero chain must saturate at least twice as many chains as it zeroes, and leanXMSS forces five more saturated chains than twice the zero count. The root statement references only the pinned Encoding, Valid, digitSum and targetSum declarations and Finset chain sets, with no candidate-defined definitions; canonical pp.all rendering 6,327 B.",
+  "novelty": "New exact classification family for deployed WOTS+C codewords: attainability of a prescribed extremal-chain pattern (which chains sit at digit 0, which at digit 3), classified iff by disjointness and two sharp inequalities at both deployed sums. This is not the joint zero/saturated digit histogram (counts of extremal digits of one word, no prescribed positions and no iff pattern classification), not the compromised-chain support frontier (which compromised chains give forgery gain), not the joint zero-count/digit-sum interval (one count against a varying sum), and not the target-sum geometry or chain-depth dispersion results (antichain/diameter and deviation spectra). Here both extremal chain sets are prescribed position-by-position and every admissible pair is constructed. Three-gate scan 2026-12-27: 1,641 research-branch submission slugs (extremal-chain, zero-set, saturated-set, support-pattern absent); bricks index (1,136 bricks, 288 on this track, generated 2026-12-11; extremal chain, zero set, saturated set, support pattern absent); all 5,205 track PR titles (324 open, 1,738 merged; extremal chain, zero set, saturated set, support pattern absent).",
+  "prior_art": [
+    {
+      "reference": "PR #805 and PR #1397 (merged, credited): exact joint zero/saturated digit histogram/profile census of constant-sum WOTS+C layers.",
+      "relationship": "Counts of zero and saturated digits. Here the extremal chains themselves are prescribed as sets A and B at the two deployed sums 128/133, classified iff by disjointness and the sharp inequalities 2|A| <= |B| (resp. 2|A| + 5 <= |B|) and 2|B| <= 64 + |A| (resp. 69 + |A|), with every admissible prescribed pattern constructed. No histogram census is reproved."
+    },
+    {
+      "reference": "PR #4171 (closed, unmerged): pinned WOTS+C compromised-chain support frontier, zero-digit compromise is zero-gain, full exposure iff support compromised.",
+      "relationship": "Forgery gain from compromised chain supports. Here which zero/saturated chain-set pairs a valid deployed codeword can realize at all, an attainability classification with no compromise or forgery claim."
+    },
+    {
+      "reference": "PR #3515 (closed, unmerged): exact joint zero-count and digit-sum frontier over pinned HashSig digits, sharp two-sided interval.",
+      "relationship": "One extremal count against a varying digit sum. Here both extremal sets are prescribed jointly at the fixed deployed sums, with the coupling inequality between zero and saturated counts as the obstruction."
+    },
+    {
+      "reference": "PR #5136 (open): leanSPHINCS target-sum valid encodings exact geometry, antichain, complement, sharp L1 diameter; PR #5106 (open): chain-depth dispersion frontier, deviation twice the saturated count.",
+      "relationship": "Order geometry and dispersion spectrum of valid words. Here prescribed extremal-chain pattern attainability at both schemes; no antichain, diameter or dispersion statement is reproved."
+    }
+  ],
+  "research_direction": "Deployed WOTS+C codeword structure: exact attainability of prescribed zero/saturated extremal-chain patterns at pinned sums",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate collision scan 2026-12-27: (1) 1,641 live research-branch submission slugs, extremal-chain/zero-set/saturated-set/support-pattern absent; (2) bricks index (1,136 bricks, 288 on this track, generated 2026-12-11), extremal chain, zero set, saturated set and support pattern absent; (3) all 5,205 track PR titles (324 open, 1,738 merged), extremal chain, zero set, saturated set and support pattern absent; closest are the merged zero/saturated histogram #805/#1397, the closed compromised-chain support #4171 and zero-count interval #3515, and the open geometry/dispersion #5136/#5106, all differentiated in prior_art. The sharp pattern inequalities and the residual allocation construction were derived and formalized for this submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-extremal-chain-pattern-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/wotsc-extremal-chain-pattern-exact-frontier.json --lean; locally compiled with Lean 4.36.0 (lean --trust=0 -DwarningAsError=true, exit 0) against pinned LeanVM@b813e679 Statement.LeanSphincs/Statement.LeanXmss, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide, artifact source has no import lines and no macro/syntax/notation/elab, root pp.all rendering 6,327 B."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xbC480bc18a15f4e3dBf35B923FB731222a536619",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the extremal-chain pattern attainability classification for deployed WOTS+C codewords, derived the exact sharp inequalities at both target sums, proved it in Lean via residual bounded allocation over the middle chains, and checked prior art. Prepared with AI agent assistance.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Classifies prescribed zero/saturated chain-set pairs of valid deployed WOTS+C codewords (64 chains, digits 0..3, sums 128/133). It does not claim a signing schedule, gas bound, security reduction, or attainability under additional constraints such as prescribed middle-digit positions or a second codeword."
+}
