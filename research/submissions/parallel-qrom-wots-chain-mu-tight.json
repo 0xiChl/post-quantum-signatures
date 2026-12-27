@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Multi-User Parallel-QROM (MAXDEPTH) Arbitrary-Depth WOTS+ and WOTS+C Iterative Chain Security, Suffix SM-DT-TCR, and One-Time Signature Authenticity",
+  "research_direction": "Multi-user Parallel-QROM (MAXDEPTH) arbitrary-depth WOTS+/WOTS+C chain peeling, suffix SM-DT-TCR, and one-time signature authenticity for SLH-DSA & leanXMSS",
+  "claim": "Proves `ParallelQromWotsChainTight.result` (dependencies `[]`, 0 self-definitions in the statement, baseline-only over pinned `VCVio` and `QuantumFoundations`).\n\n1. Universal No-Square-Root Parallel-QROM (`MAXDEPTH`) Reprogramming & Dependent-Event O2H Engine: For any domain `X`, finite `Omega`, distribution `mu`, base oracle `H`, family `H' : Omega -> X -> Y` with per-point disagreement rate `<= p`, and any `d`-depth `Q`-point parallel quantum procedure `x`: (a) two-sided fixed-event switching `E[Pr[H' w in E]] <= Pr[H in E] + ((8d + 4) Q p) Tr(rho)` and `Pr[H in E] <= E[Pr[H' w in E]] + ((4d + 4) Q p) Tr(rho)`; (b) dependent-event O2H for any `E : Omega -> Out -> Prop` with `max_o Pr_mu[E w o] <= q`: `E[Pr[H' w in E w]] <= (2 q + 8 d Q p) Tr(rho)` (zero square-root loss).\n2. Multi-User Arbitrary-Depth `L` `WOTS+` / `WOTS+C` Iterative Chain Indistinguishability (`MU-WOTS-Chain-UD`): Across `u` users, `p` chains per user, arbitrary chain depth `L`, and any per-user per-chain disclosed cutoff profile `cut : Fin u -> Fin p -> Fin (L + 1)` under domain-separated `adrsP`, `adrsC` (disjoint), `embS`, `embY`: real disclosed chain tables `chainEval(0 -> cut, PRF(sk))` and independent uniform tables `R` satisfy exact two-sided linear-in-`L` bounds `((8d + 4) Q / |SK| + L (8d + 4) Q / |Y|) avgTr` and `((4d + 4) Q / |SK| + L (4d + 4) Q / |Y|) avgTr` (injective `PK.seed`), exact `Q = 0` identity `real = ideal`, and `+ u(u - 1)/(2 |PK|) * T` for random independent `PK.seed` (zero `u`, `p`, `2^L`, or square-root loss).\n3. Arbitrary-Depth Pre-Cutoff Chain & Post-Cutoff Suffix `SM-DT-TCR` Authenticity: Any `(d, Q)` procedure receiving all `u * p` disclosed cutoff nodes `V(i, c)` produces `(i, c, k, y)` with `k < cut(i, c)` whose forward `WOTS+` evaluation from `k` to `L` matches the public chain endpoint with probability `<= ((8d + 4) Q / |SK| + (4L + 2 + (24L + 8) d Q + 4 L Q) / |Y|) avgTr` (injective `PK.seed`) and `+ u(u - 1)/(2 |PK|) * T` (random `PK.seed`).\n4. Incomparable Encodings & Multi-User `WOTS+` / `WOTS+C` One-Time Signature Authenticity: Proves strict incomparability for both constant-sum `WOTS+C` encodings and base-`(L + 1)` Winternitz checksum `WOTS+` encodings, and deduces the same tight multi-user distinct-valid-signature authenticity bound for any incomparable encoding `enc`.\n5. Concrete `nanoda_bin`-Safe `2^-exp` Parameter Cap: For `2^bits <= |Y|, |SK|, |PK|`, `d <= 2^ld`, `Q <= 2^lQ`, `L + 1 <= 2^lL`, `u <= 2^lu`, `exp + ld + lQ + lL + 7 <= bits`, and `exp + 2 lu <= bits`, multi-user distinct-valid-signature probability is `<= 2^-exp * T`, instantiating 256-bit `leanXMSS` (`<= 2^-141 T`), 144-bit `Hegota` `WOTS+C` (`<= 2^-54 T`), and `SLH-DSA-128s` (`<= 2^-37 T`).",
+  "novelty": "First machine-checked Parallel-QROM (`MAXDEPTH`) multi-user security proof for arbitrary-depth `L`-step `WOTS+` and `WOTS+C` iterative hash chains (FIPS 205 `SLH-DSA`, `leanXMSS`, and 144-bit `Hegota`), eliminating `2^L` hybrid blowup, user-count `u` loss, chain-count `p` loss, and O2H square-root loss simultaneously across chain undetectability, pre-cutoff inversion, post-cutoff suffix `SM-DT-TCR`, and end-to-end one-time signature authenticity.\n\nClosest prior art: `#1952` formalizes single-user sequential QROM `leanSPHINCS`; `#4811` and `#4857` analyze `r`-time `WOTS+C` combinatorics and threshold `XMSS` via compressed-oracle/sequential bounds; `#5183` proves depth-1 `MU-PRF`; `#5252` proves single-step `SM-DT-DSPR` and `SM-DT-UD`; `#5290` proves adaptive key-exposure `MU-PRF` and fixed depth-2 `PRF -> F_leaf` preimage authenticity (no iterative `L`-step chains, no disclosed intermediate cutoffs `cut(i, c)`, no post-cutoff suffix `SM-DT-TCR`, and no `WOTS+`/`WOTS+C` encoding reduction).\n\nNew proof steps: (1) Quadratic dependent-event Parallel-QROM invariant `depInv d Q p q m a` yielding `E[Pr[H' w in E w]] <= (2 q + 8 d Q p) Tr(rho)`. (2) Active-set lazy-reprogramming chain-peeling induction (`Hyb_0 -> ... -> Hyb_L`) preserving exact uniformity (`avg_hyb_unif`) and achieving factor-1 step transitions (`winFull_step_split`: planted-secret hit bounded via dependent-event O2H plus unplanted continuation via additive `parallel_avg_reprog_bounds`), giving linear-in-`L` loss instead of `2^L`. (3) Universal two-stage avoiding-fiber O2H (`twoStage_avoid_dep_bound`) simultaneously closing pre-cutoff chain inversion and post-cutoff suffix `SM-DT-TCR` (`first_chain_collision`) in `Hyb_L` with zero extra chain-length query overhead, composed with formal constant-sum `WOTS+C` and Winternitz checksum `WOTS+` incomparability theorems.",
+  "prior_art": [
+    {
+      "reference": "NIST FIPS 205 (SLH-DSA, Section 5: WOTS+) & EF Hegota 144-bit leanSPHINCS / 256-bit leanXMSS (WOTS+C)",
+      "relationship": "Specifies arbitrary-depth `WOTS+` (Winternitz checksum) and `WOTS+C` (constant-sum) tweakable hash chains with domain separation `(PK.seed, ADRS)`. This PR proves tight Parallel-QROM (MAXDEPTH) multi-user chain UD and OTS authenticity for both."
+    },
+    {
+      "reference": "Hulsing & Kudinov (ASIACRYPT 2022 / ePrint 2022/1061) & Bernstein et al. (CCS 2019, SPHINCS+)",
+      "relationship": "Establishes sequential-QROM multi-target security for `WOTS+` chains via `PRF`, `SM-DT-UD`, and `SM-DT-TCR`. This PR lifts the full `L`-step chain peeling and suffix `SM-DT-TCR` proof to Parallel-QROM (MAXDEPTH) with linear-in-`L`, square-root-free bounds."
+    },
+    {
+      "reference": "Ambainis, Hamburg & Unruh (CRYPTO 2019 / ePrint 2018/904) & Chung, Guo, Liu & Qian (FOCS 2020 / ePrint 2020/1305)",
+      "relationship": "Establishes O2H and parallel QROM bounds. This PR develops a quadratic dependent-event O2H invariant and two-stage avoiding-fiber decomposition yielding linear-in-`dQ` bounds without `u`, `p`, or `2^L` blowup."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #1952, #4811, #4857, #5183, #5252, and #5290",
+      "relationship": "Cover sequential leanSPHINCS (#1952), r-time WOTS+C / threshold XMSS (#4811, #4857), depth-1 MU-PRF (#5183), single-step SM-DT-DSPR/UD (#5252), and depth-2 adaptive-exposure leaf preimage (#5290). This PR proves arbitrary-depth `L`-step `WOTS+`/`WOTS+C` chain peeling, suffix `SM-DT-TCR`, and full OTS authenticity."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 & lean-crypto-foundations/QuantumFoundations@5ecbeec2",
+      "relationship": "Imported unchanged: parallel quantum oracle runtime, Kraus decompositions, query and charge bounds."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+        "title": "Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the `WOTS+` iterative tweakable hash-chain construction (`PRF` + `w - 1` `F` steps + Winternitz checksum). This PR proves tight Parallel-QROM (MAXDEPTH) multi-user chain UD and OTS authenticity for arbitrary chain length `L`.",
+        "priority_evidence": "NIST FIPS 205 (2024), Section 5."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/1061",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hulsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Analyzes sequential-QROM multi-target security for `WOTS+` / `SLH-DSA` tweakable hashes; lifted here to Parallel-QROM (MAXDEPTH) with linear-in-`L` chain peeling, suffix `SM-DT-TCR`, and `WOTS+C` constant-sum encodings.",
+        "priority_evidence": "ASIACRYPT 2022 / IACR ePrint 2022/1061."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/904",
+        "title": "Quantum security proofs using semi-classical oracles",
+        "authors": [
+          "Andris Ambainis",
+          "Mike Hamburg",
+          "Dominique Unruh"
+        ],
+        "relationship": "Provides O2H foundations; extended here to a quadratic dependent-event Parallel-QROM invariant and two-stage avoiding-fiber decomposition without square-root loss.",
+        "priority_evidence": "CRYPTO 2019 / IACR ePrint 2018/904."
+      }
+    ],
+    "discovery_basis": "On 2026-12-27 we surveyed MuncleUscles/post-quantum-signatures and pq-theory (open, merged, and closed PRs matching WOTS+, WOTS+C, iterative chain peeling, suffix SM-DT-TCR, MAXDEPTH, SLH-DSA, leanXMSS). No Parallel-QROM (MAXDEPTH) multi-user arbitrary-depth WOTS+/WOTS+C chain peeling and one-time signature authenticity theorem with linear-in-L no-square-root bounds exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-wots-chain-mu-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-wots-chain-mu-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `6b478c2d20c820d3b25774d814b2614286d96ac60cab5a125c8c6b5f0e50b5ff`, `statement_hash` `6b7d4b40e5ee110e86a48c13e710e01bd1457802b6cade1bbbd036567dee234f` (28945 B), source 242478 B, bundle 247398 B, `leanexport` 248.73 MB / 4,579,035 interned nodes, `IntakeProbe` `truncated: false, fallen: 0`, kernels: leanchecker 41.64s, leanchecker-paranoid 49.21s, lean4lean 50.45s, nanoda_bin 12.74s, con-leche 32.95s, con-ron 42.21s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromWotsChainTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models tweakable hash evaluations as a quantum random oracle (QROM) rather than a concrete permutation or compression function such as SHAKE256, SHA-256, or Poseidon2. Proves static multi-user one-time signature authenticity for arbitrary fixed per-user message tuples `msg : Fin u -> Msg` (corresponding to arbitrary disclosed cutoff profiles `cut(i, c) = enc (msg i) c`); adaptive chosen-message signing queries and outer Merkle-tree / hypertree multi-layer collision bounds compose on top of this `WOTS+`/`WOTS+C` chain theorem. The universal concrete cap `<= 2^-exp * T` uses a 7-bit constant overhead (`exp + ld + lQ + lL + 7 <= bits`) covering all `L >= 0`, `d >= 0`, `Q >= 0` uniformly."
+}
