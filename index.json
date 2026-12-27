@@ -14,19 +14,25 @@
       "verification": "verified",
       "title": "leanSPHINCS FORS signer: in-place tile compaction and cut-packed forest openings",
       "targets": "Sphincs.KeyGenerationAndSigning.ExpandedKey Sphincs.Index Sphincs.ForsLeafIndex Sphincs.forsTreeHeight Sphincs.forsTreeCount HashSig.Digest Sphincs.ForsTreeOpening Sphincs.KeyGenerationAndSigning.forsTreeOpen LeanVM.Semantics.KeccakState",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "260",
+      "awardBudget": "325",
+      "initialPaid": "260",
+      "impactReserve": "65",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-4145-7be0e5180b1e-50a80ed3fb3d"
       ],
       "report": "reports/pr-5285-43bdad65ad38-cdbcc10c2831.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52155625005",
-      "updatedAt": "2026-12-27T19:44:32.345Z",
+      "updatedAt": "2026-12-27T19:44:44.465Z",
       "commentId": 8117876748,
       "githubAuthorId": 39459650,
       "prCreatedAt": "2026-12-27T10:16:55Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-27T19:44:44.465Z"
     },
     {
       "id": "pr-5283-2336b8d5adb6-aa2f3dd67d60",
