@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exactly which additional node answers reconstruct a second leanSPHINCS merkleLevelsFrom table?",
+  "claim": "Given an old native level table and a new request with arbitrary starting height, leaf list and depth, an explicit lookup reconstructs old node arguments and results directly from adjacent rows. Replay through this lookup returns the entire new native level table iff the fallback agrees at each new node input absent from the old table. More generally, a set of additional answers determines the second table for all deterministic node implementations consistent with the first table iff it contains every such miss.",
+  "novelty": "An old table records outputs but no separate call transcript. Matching height or index alone does not justify reuse, and a changed leaf need not keep changing ancestors. I recover the exact payload from the lower row, checking both the index and the bytes before reading the upper row. The reverse implication derives agreement on calls from equality of entire native outputs, using each level to re-establish the actual next requests. Varying a single omitted answer then proves that every miss is indispensable even to an alternative reconstruction procedure given the entire previous table.",
+  "research_direction": "leanSPHINCS differential replay and reuse of cached node computations",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4290",
+      "relationship": "Direct partial-cache replay and saved-path reuse for one EthLib leaf update. Here the old archive is a native leanSPHINCS level table, the new tree can be wholly different, and arbitrary extra evidence is sufficient exactly when it covers every miss."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4274",
+      "relationship": "General partial replay for multiproof walks with traces. Our starting evidence is only the returned rows. The proof reconstructs calls from equality of native level arrays and proves a converse against every compatible deterministic function."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4651",
+      "relationship": "Breadth-first log and widths for one run. Here equal returned tables characterize agreement at every actual call, and comparing two tables gives a minimal replay set."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4145",
+      "relationship": "Already handles arbitrary starting heights and index windows. Here keys include actual ordered child bytes, with exact sufficiency and necessity across two complete executions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4579",
+      "relationship": "Splice by level at a checkpoint. Reuse here can stop and restart across individual nodes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2855",
+      "relationship": "Reuses a prefix of levels at shared initial data. The new leaf lists, depths, widths and starting heights may differ."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4717",
+      "relationship": "Arbitrary sound partial caches for a single HashSig.buildTree node under leaf and join quotas. Here no call trace is needed and all rows must be recoverable."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/600",
+      "relationship": "Minimal permutation-input support for leanSPHINCS verification batches. This compares entire level tables from key generation, with answers reconstructed from a different native execution."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "merkleLevelsFrom in key generation and signing",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Used both for the supplied table and the new request. Replay itself calls the same function.",
+        "priority_evidence": "Public revision b813e6792f81be77b6b6bef8baae539a0426fe48 pinned in the track policy."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean",
+        "title": "Ordered node payload",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "The cache keys use the same two-child serialization as the pinned evaluator.",
+        "priority_evidence": "Public revision b813e6792f81be77b6b6bef8baae539a0426fe48 pinned in the track policy."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation and public research related to leanSPHINCS differential replay and reuse of cached node computations. No priority is claimed for the underlying mathematical tools. The prior-art search is limited by public indexing and terminology."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-minimal-merkletable-replay.json",
+    "reproduce": "Run pnp check research/submissions/leansphincs-minimal-merkletable-replay.json --lean with the pinned policy. Select TableReuse.minimal."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6"
+    },
+    "contributions": "AI-assisted research with OpenAI Codex. Codex drafted the theorem and proof. Separate Codex sessions performed technical reproduction and a prior-art assessment."
+  },
+  "limitations": "The node interface is deterministic (Id), with the same function used for both runs. The necessity quantifier is over all such functions, not an algebraic lower bound for one fixed implementation. The target is the full level table, not the root alone. Lookup is defined by a scan and no wall-time or asymptotic speedup is claimed."
+}
