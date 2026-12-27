@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "Exact rounds, batch width and hash work for the leanXMSS verification bit",
+  "claim": "Fix any pinned leanXMSS public key, message and signature. Take natural limits T on rounds, W on calls per round and B on total calls, with B < 2^128. A single deterministic VCVio batch program can return the same bit as LeanXmss.Verification.verifyWithHash for every total hash table H exactly in these cases: (1) T = 36, W >= 65 and B >= 157, or (2) T >= 37, B >= 93 and W * (T - 34) >= 59. Each round submits a list before receiving any answers from that list. Each list costs one round, including an empty list, and each entry costs one call, including repeats. Limits hold on all reply branches. The program may depend on the input bytes and limits, but not on H. Only the Boolean result must agree. In particular, moving from 36 to 37 rounds takes the minimum width from 65 to 20 and minimum work from 157 to 93. Width one first works at 93 rounds.",
+  "novelty": "The missing step between scheduling known jobs and deciding a bit is proving which jobs must occur even if the program guesses inputs. The proof records first query times on raw byte strings. For each intermediate hash it reads one possible output from each string through the current batch, even at the leaf with 64 inputs. Fewer than 2^128 strings leave a reply outside that set. These replies stay fixed under extension of the log. Changing an unqueried message or final parent would change the verdict. Following the actual inputs backwards then forces strict deadlines for the leaf and chain steps. At 36 rounds any chain could need three steps, so all 64 starts must be in the first list. A word with 59 one-step chains wastes every start. If those starts exhaust the first list, the second list is still independent of the word and must contain 64 changed inputs plus an unchanged one. At widths below 20, one can place all 59 jobs on chains untouched in round one. Matching programs either start all chains alongside the message or wait for decoding, then advance the chains that cannot wait before filling spare slots.",
+  "limitations": "The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, 157 at 36 rounds or 93 for feasible longer deadlines, N/A, N/A, independent of q_s including 2^16 and 2^20). No FORS predicate applies. Work counts worst-case calls to the byte-string hash interface with 256-bit replies, not Keccak-f permutations. The result requires agreement for all deterministic tables, not just one fixed hash implementation. It gives no bound for B >= 2^128, local computation, storage or elapsed time and makes no security claim.",
+  "research_direction": "Worst-case parallel hash costs for deciding the pinned leanXMSS verification bit",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/035e821e8800a4b20dc0c0422824416ff5746557/research/submissions/vcvio-xmss-batch-verdict-instance-optimality.json",
+      "relationship": "Bounds adaptive calls to check Merkle paths with supplied leaves. Here the program must also handle unknown chain lengths and compute the bit under simultaneous round, width and work limits."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/e7d36d4a6937d8dc12e82a4a8dbebb0be4082a93/research/submissions/leanxmss-exact-batch-verifier-support.json",
+      "relationship": "Minimizes permutation support for faithful replay. The present lower bound requires no replay or equality of query lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b39497fb2209f3c7248effa79262ae8a101575db/research/submissions/xmss-batch-ports.json",
+      "relationship": "Schedules prescribed chain activations after decoding. The new problem charges the message, leaf, path and speculative calls too."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/df0667d25e025be23ff2b6a485e74f98b1994a62/research/submissions/xmss-paced-batch.json",
+      "relationship": "Proves shared-pool capacity and balance for known chain demands. We derive a necessary capacity cut from Boolean correctness before the demands are known."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/8eba433e4ac16188ea2e36a2fa884f1592fdf553/research/submissions/leanxmss-fifo-resident-schedule.json",
+      "relationship": "Optimizes uninterrupted chains with ordered admission and limited resident state. Neither restriction is imposed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b761204d0442df774499920f39926b009a28cd35/research/submissions/hashsig-verify-work-spectrum.json",
+      "relationship": "Counts permutation calls of the specified verifier, not hash queries of alternative programs computing its bit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/47191e8ab0ac29a0a5aa83f759fcae54f5268c54/research/submissions/leanxmss-distinct-permutation-inputs.json",
+      "relationship": "Proves the 93-distinct-input lower bound on accepting permutation traces of the reference verifier (while WithHash.lean and leanxmss-codeword-pack-bijection-and-antichain-dominance remain cited in provenance.sources). Here we instead prove worst-case Boolean hash-query complexity across arbitrary deterministic VCVio batch programs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f6ef7729a6ac685f29a27bf48db9d6f20259c535/research/artifacts/leanxmss-distinct-inputs-exact.json",
+      "relationship": "Exhibits an exact 93-distinct-input accepting permutation trace (using the same hexadecimal reproduction digest). Our result proves the simultaneous two-sided (T, W, B) Boolean decision frontier across all hash tables, including the 36-round speculative-width cliff (W >= 65, B >= 157)."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/WithHash.lean",
+        "title": "The SUF-CMA game and leanXMSS with a hash oracle",
+        "authors": [
+          "leanEthereum leanVM contributors"
+        ],
+        "relationship": "Supplies verifyWithHash and its byte-string query semantics. The optimization ranges over other programs matching this reference.",
+        "priority_evidence": "The pinned source defines HashSpec and the Verification functions through verifyWithHash at lines 134 to 230."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/SimSemantics/Batch.lean",
+        "title": "Rounds of parallel oracle queries",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Provides the batch model, agreement on lists and retrieval of each answer. The simultaneous limits and verifier optimum are proved here.",
+        "priority_evidence": "The pinned Batch module states batch_congr and batch_id_apply at lines 153 and 163."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/035e821e8800a4b20dc0c0422824416ff5746557/research/submissions/vcvio-xmss-batch-verdict-instance-optimality.json",
+        "title": "Instance-optimal adaptive XMSS batch verification: sharp digest-cardinality threshold for addressed Merkle hash memoization",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Earlier use of constancy on agreeing tables for path verdicts. This proof must also separate simultaneous guesses and vary the decoded word across a common batch history.",
+        "priority_evidence": "The merged record states the min(D(H),M) call bound for addressed Merkle climbs with supplied leaves."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/e03eeb9f239a454ea9ca14c74a48fe3f22db7cba/research/submissions/leanxmss-codeword-pack-bijection-and-antichain-dominance.json",
+        "title": "leanXMSS Codeword pack/digestDigits bijection and target-sum 133 strict two-way antichain",
+        "authors": [
+          "ldkfj"
+        ],
+        "relationship": "The known digit recovery identity is a private prerequisite. Its short proof here uses the upstream base expansion and packing lemmas directly.",
+        "priority_evidence": "The merged claim explicitly states digestDigits (pack u) = u over the same pinned Encoding."
+      }
+    ],
+    "discovery_basis": "Compared the pinned verifier and batch semantics with merged replay, path-verdict and scheduling results and searched open signature submissions. I found no joint bound for every program returning only this bit. The new part is the exact cost of deciding before the chain lengths are known, including the second-round obstruction at width 64. This search is not an exhaustive literature review. No credited proof bundle is imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-boolean-verification-round-width-work-frontier.json",
+    "reproduce": "Run pnp check research/submissions/leanxmss-boolean-verification-round-width-work-frontier.json --lean. Inspect result, tight, roomy, speculative and ordinary. For a concrete check take d = 0xffeaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, public root d and all other fields zero, including the message. Returning d in the low half and zero in the high half on every input accepts. Returning all zeros rejects at decoding."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the joint bound with AI assistance. Proved the first-query timing constraints on actual byte inputs, the cost of speculative starts, the width obstruction and matching bounded programs."
+  }
+}
