@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanXMSS split trees recover every signing path and minimize digest storage for any full-block cache count",
+  "claim": "XmssSplit.result fixes the pinned Statement.LeanXmss implementation with any deterministic Keccak state map in Id, any parameter and seed, and any split h+t=logLifetime=32. At each of the 2^t block indices the lower builder starts with reference leaves, pairs adjacent cells with their absolute node indices and stops at height h. The upper builder starts from the computed roots. Its root equals treeNode at (32,0). For every LeafIndex, appending checked sibling reads first from the selected lower block and then from the upper rows succeeds and returns List.ofFn of the upstream treePath in order.\n\nFix 1 ≤ c ≤ 2^t complete lower blocks kept alongside the full upper tree. Every lower block has the same count, including its own root. Counting each occurrence of a digest, the resident size R satisfies R + c + 1 = 2(c·2^h + 2^t). Among all nonnegative splits a+d=32 with c ≤ 2^d, this size is minimal exactly when 2^t ≤ c·2^(h+1) and c·2^h ≤ 2^(t+1). The two inequalities allow ties and cover endpoints. For c=4 the unique optimal split is 15/17 with 524,283 entries, saving 131,072 entries over 16/16. For c=2 those two splits tie.",
+  "novelty": "The missing step between a subtree count and an implementable layout is a value-preserving construction whose own retained vectors can be priced. A paired-row invariant carries the absolute address and the pinned digest at every position. It proves that the lower roots form the actual upper input, and that flipping the low bit stays in a paired row. A proof by induction on the remaining rows works for every accumulator and recovers the ordered upstream treePath across the split. I count cells in these same rows and prove that the two neighboring comparisons characterize all global minima, including when a neighbor lacks enough blocks. This connects a cache decision for arbitrary c to a concrete traversal. I claim neither the discarded-parent arithmetic of #2252 nor the general principle of balancing powers of two.",
+  "limitations": "This is a full-tree model of the pinned leanVM scheme, with deterministic evaluation. The lower root is stored twice, once in its block and once in the upper tree. The representative block in the cost formula is justified by the uniform size theorem for every block. A query needs its lower block resident or rebuilt. The result does not optimize request order, replacement, sharing, arbitrary node sets or sparse activation. Logical entries exclude allocation overhead and transient workspace. There is no change to signature bytes or verification gas. This proof does not certify Rust, the distinct Poseidon parameters in leanSig, an end-to-end speedup or a security claim. The numerical examples are direct substitutions.",
+  "research_direction": "Exact resident digest costs for split caches that preserve all signing paths of the pinned leanXMSS tree.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2252",
+      "relationship": "Counts the extra parents discarded by the padded leanSig bottom builder, including its general height law. I take this observation as prior work. I construct the retained rows and optimize the storage of complete cached blocks against a different, pinned implementation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/519",
+      "relationship": "Models the original leanSig tree, preparation window and path for valid epochs. My proof concerns a full upper tree built from early-stopped blocks across every split. I make no new prepared-window correctness claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1145",
+      "relationship": "Compares Rust key generation, a fixed level-10 cache and paths with pinned leanXMSS. I vary both the split and number of stored blocks and prove an exact criterion for minimizing their joint size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4576",
+      "relationship": "Uses a single traversal to retain precisely the sibling addresses needed for a given batch. Here the cache stores whole regions, including unused siblings, with no request batch as input."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5023",
+      "relationship": "Proves shifted-subtree identities for the pinned treeNode. The row proof here computes parents from adjacent cells at their absolute indices and proves all reads at the chosen split give the original treePath."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/576",
+      "relationship": "Minimizes signing work with a fixed budget for individually placed cached nodes. The design variable here is a single split for a fixed count of complete lower trees. The objective is retained digest entries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1333",
+      "relationship": "Balances sums of powers of two for hypertree signing work. It already gives closely related balancing arithmetic, especially at power-of-two weights. The result here uses arbitrary positive integer weights, includes the feasibility boundary and charges the actual rows of a constructed one-tree layout."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3319",
+      "relationship": "Proves generic EthLib root and path composition in tiles with monadic effects. The contribution here concerns ordered row lookups in a concrete deterministic leanXMSS implementation, and the optimal number of digest slots for storing complete blocks."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2252",
+        "authors": [
+          "misaka-eth"
+        ],
+        "title": "Exact node-hash law of leanSig's top-bottom Merkle trees: bottom tree 2^16+15, full keygen 2^32+2^20-1",
+        "relationship": "Counts the extra parents discarded by the padded leanSig bottom builder, including its general height law. I take this observation as prior work. I construct the retained rows and optimize the storage of complete cached blocks against a different, pinned implementation.",
+        "priority_evidence": "Public PR #2252, revision 69ab45099869bdbe047adb50ba0d827160f66f1a."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1145",
+        "authors": [
+          "busrolana1212"
+        ],
+        "title": "leanXMSS Rust key_gen, Merkle tree and cache, and sign path are the pinned Lean ones (formal)",
+        "relationship": "Compares Rust key generation, a fixed level-10 cache and paths with pinned leanXMSS. I vary both the split and number of stored blocks and prove an exact criterion for minimizing their joint size.",
+        "priority_evidence": "Public PR #1145, revision 4965a788c797e4ad590d21147c2a730dc85216a2."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1333",
+        "authors": [
+          "badidoyoclipper"
+        ],
+        "title": "Split-height hypertree exact signing frontier: balanced heights minimise signing hashes, top height prices keygen, signature nodes invariant (formal)",
+        "relationship": "Balances sums of powers of two for hypertree signing work. It already gives closely related balancing arithmetic, especially at power-of-two weights. The result here uses arbitrary positive integer weights, includes the feasibility boundary and charges the actual rows of a constructed one-tree layout.",
+        "priority_evidence": "Public PR #1333, revision c0c091c149fda0c5518672afb737cf11f4a699ac."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3319",
+        "authors": [
+          "kirilaa"
+        ],
+        "title": "Compute addressed EthLib Merkle roots and paths in tiles with exact monadic effects",
+        "relationship": "Proves generic EthLib root and path composition in tiles with monadic effects. The contribution here concerns ordered row lookups in a concrete deterministic leanXMSS implementation, and the optimal number of digest slots for storing complete blocks.",
+        "priority_evidence": "Public PR #3319, revision 85106c1bded63881b6d04df3176cba036f074e49."
+      }
+    ],
+    "discovery_basis": "See also #2287 on height-offset root composition and #338 on signing scratch at a fixed cut. I compared the public padded-construction count and earlier correctness work with the research branch, open submissions and credited records. I found no matching construction with this full-block storage criterion. The design is motivated by leanEthereum/leanSig at c08a3bae, src/symmetric/tweak_hash_tree.rs. All theorem code here is independently written over leanEthereum/leanVM at b813e679, formal/Statement/LeanXmss.lean. I use no earlier proof artifact as a Lean dependency."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-cache-split.json",
+    "reproduce": "Run pnp check research/submissions/xmss-cache-split.json --lean with the pinned Signatures Policy v7 checkout. Inspect XmssSplit.result and the parent, upper_eq, write_spec and optimal proofs."
+  },
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "JoshMelton with OpenAI Codex assistance for the original Lean construction, path and storage proofs, verification, numerical checks and prior-work comparison. Upstream definitions and earlier results are credited in the sources."
+  }
+}
