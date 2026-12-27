@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact capped inclusion-exclusion count for trade vectors below the headroom threshold (formal)",
+  "claim": "PROVED IN THIS SUBMISSION: The exact capped inclusion-exclusion count for trade vectors below the headroom threshold. CappedTradeCount.result proves: for n Winternitz chains, digit word a, leaked chain i and leak s <= (a i).val, with h_j = chainLength - 1 - (a j).val the headroom of chain j and K_S = sum_{j in S} (h_j + 1), the trade count tradeCount a i s (the number of forgeable digit vectors b with (a i).val <= (b i).val + s, (a j).val <= (b j).val for j != i, and sum b <= sum a) equals sum_{S subset of {j != i}, K_S <= s} (-1)^|S| * C(s - K_S + n, n) as an integer equation. Under full headroom (h_j >= s for all j != i) only S = empty survives and this recovers credited PR #2255's C(s+n, n); below threshold the correction terms give the exact deficit. Instances (Python-verified, stated in prose): deployed shape n = 64, all a_j = 3 (zero headroom) gives 2, 3, 4 for s = 1, 2, 3, against C(s+64, 64) = 65, 2145, 47905; all-zero a (full headroom) recovers 65, 2145, 47905 exactly. This answers the stated gap in credited PR #2255, whose limitations say verbatim: 'below that threshold it proves strict deficit from C(s+n,n) but not the capped inclusion-exclusion count.' Context (WOTS+C codes): this is an exact forgery count for a leaked Winternitz chain under partial headroom; it counts forgeable digit vectors, not signature forgery cost, hash-chain preimage work, or verifier cost.",
+  "novelty": "No prior merged or open PR proves the exact capped count below the threshold. Credited PR #2255 proves tradeCount a i s = C(s+n, n) iff every other chain has headroom at least s, and strict deficit otherwise, and states verbatim in its limitations that 'below that threshold it proves strict deficit from C(s+n,n) but not the capped inclusion-exclusion count' — this submission proves exactly that missing count, with the subset-sum formula above. Credited PR #1300 proves Bonferroni bounds on a constant-sum layer with UNIFORM caps (lay b v S, the exact-sum layer, with the truncation bracket); it does not prove this count, and no parameter substitution into #1300's tr yields it: tr is a uniform-cap alternating sum over a single index, while this count sums over subsets S with heterogeneous K_S and a slack variable, and the +n in its binomial comes from the hockey-stick collapse over the leaked-chain drop, a step absent from #1300. The object is different (trade vectors, #2255's set, reached through #2255's encode/decode bijection, which is not in #1300 at all), not a parameter generalisation of #1300: A-P10's heterogeneous case was N(D; caps), the same object as #1300's lay with b replaced by cap_i, and it died on #1300; this submission's object is not #1300's layer. The machinery is new: decode under a cap hypothesis instead of #2255's full-headroom hypothesis, a one-induction inclusion-exclusion over the capped coordinates with a shift bijection, and the hockey-stick collapse.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#2255 (merged, credited, trade-vector-headroom-census)",
+      "relationship": "Supplies the stated gap this submission fills: its limitations say verbatim 'below that threshold it proves strict deficit from C(s+n,n) but not the capped inclusion-exclusion count.' #2255 proves tradeCount a i s = C(s+n, n) iff every other chain has headroom at least s, and strict deficit otherwise, over the same trade vectors (its trade/tradeCount, restated in-namespace here) and the same pinned Statement.HashSignatures roots. This submission proves the exact capped count #2255 leaves open, with new machinery (cap-hypothesis decode, subset inclusion-exclusion, hockey-stick collapse); #2255's census is prior art only and its inequality is not used in the proof."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#1300 (merged, credited +150, wots-c-layer-inclusion-exclusion-bonferroni)",
+      "relationship": "The Bonferroni bounds record on WOTS+C constant-sum layers: #1300 proves lay b v S (words of length v over digits < b with digit sum exactly S) equals its truncated inclusion-exclusion sum tr, with a sharp Bonferroni bracket. It does NOT prove this submission's count: #1300's object is an exact-sum layer with uniform caps, while this submission counts trade vectors cumulatively (sum <= s over the leaked-chain drop) with heterogeneous caps h_j and a slack variable; no parameter substitution into #1300's tr yields the subset-sum formula, whose +n binomial comes from the hockey-stick collapse over the drop, a step absent from #1300. Cited to state the distinction explicitly (the A-P6/A-P10 lesson: #1300 killed both)."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#1537 (merged, credited, wots-plus-intermediate-chain-value-leakage-frontier)",
+      "relationship": "Protocol consumer: #1537 is the WOTS+ intermediate chain-value leakage frontier (s steps early drops the digit sum by at most min(s, 15-C%16), checksum-digit leaks grow it by at most 1/16/256). The exact forgery count proved here is the census behind that frontier for a leaked chain under partial headroom: where #2255 gives only a strict-deficit inequality below threshold, this submission gives the exact number of forgeable digit vectors. A different object (leakage frontier bounds, not an exact census); cited as the protocol consumer."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3102 (merged, credited +900, exact WOTS+C codeword antipode frontier)",
+      "relationship": "Precedent for anchoring at the pinned Statement targets: #3102 proves its law with conjuncts reaching Statement.LeanSphincs / Statement.LeanXmss, the same INTAKE_TARGET pattern this submission uses with Statement.HashSignatures (HashSig.WinternitzDigit, HashSig.chainLength in the root). A different object (antipode frontier: fixed-point dichotomy, distance spectrum, midpoint parity); cited as the Statement-anchoring precedent."
+    }
+  ],
+  "research_direction": "Exact capped inclusion-exclusion count for leaked Winternitz trade vectors",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2255",
+        "title": "Exact trade-vector census for a leaked Winternitz chain: C(s+n,n) forgeable digit vectors iff every other chain has headroom s (formal)",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "Supplies the stated gap this submission fills: its limitations say verbatim 'below that threshold it proves strict deficit from C(s+n,n) but not the capped inclusion-exclusion count.' This submission proves exactly that missing capped count over the same trade vectors and the same Statement.HashSignatures roots; #2255's inequality is prior art only and is not used in the proof.",
+        "priority_evidence": "Credited PR #2255, merged Dec 16, 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1300",
+        "title": "Exact inclusion-exclusion capacity of WOTS+C constant-sum layers with sharp Bonferroni truncation bracket (formal)",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "The Bonferroni bounds record on WOTS+C constant-sum layers (uniform caps, exact sum). It does not prove this submission's count (cumulative trade-vector count, heterogeneous caps, slack variable, hockey-stick collapse); cited to state the distinction explicitly, since #1300 killed the A-P6 and A-P10 candidates on Dec 26.",
+        "priority_evidence": "Credited PR #1300, merged Dec 14, 2026, +150 research points."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1537",
+        "title": "WOTS+ intermediate chain-value leakage frontier: s steps early drops the digit sum by at most min(s, 15-C%16), checksum-digit leaks grow it by at most 1/16/256 (formal)",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "Protocol consumer: the WOTS+ leakage frontier. The exact forgery count proved here is the census behind that frontier for a leaked chain under partial headroom.",
+        "priority_evidence": "Credited PR #1537, merged Dec 15, 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3102",
+        "title": "Exact WOTS+C codeword antipode frontier: fixed-point dichotomy, distance spectrum, midpoint parity",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "Precedent for anchoring at the pinned Statement targets, the same INTAKE_TARGET pattern this submission uses with Statement.HashSignatures. A different object (antipode frontier); cited as the Statement-anchoring precedent.",
+        "priority_evidence": "Credited PR #3102, merged Dec 20, 2026, +900 research points."
+      }
+    ],
+    "discovery_basis": "Dec 26 rework scout (rank PQS 3, A-P7): credited PR #2255's limitations state verbatim 'below that threshold it proves strict deficit from C(s+n,n) but not the capped inclusion-exclusion count.' #1300 and #2255 submissions and artifacts read live from the research branch Dec 26 ~14:23 WIB and the distinction verified by content (uniform-cap exact-sum layer vs cumulative heterogeneous-cap trade-vector count with slack variable and hockey-stick collapse), not by titles. Python math check first (math_check.py): 5,163 checks, 0 failures (formula vs brute force exhaustive n <= 4, brute/DP at n = 5, 6, 7, 8, 64, #2255 reproduction including C(s+64,64) = 65, 2145, 47905, headroom/deficit checks, deployed-shape instances). Crowding re-verified live Dec 26 ~14:23 WIB by content: only #2255 (gap source) and #1300 (bounds record) are on point; slug trade-vector-capped-count-below-threshold verified free (404 on research). Checked locally with Lean 4.36.0 + pinned Mathlib fc4f59e5 (axioms propext, Classical.choice, Quot.sound only; no sorry, no native_decide; compiles clean at 2M heartbeats, the verifier's limit; local statement-closure diagnostic: root statement constants include HashSig.chainLength and HashSig.WinternitzDigit, BUNDLE = 2 candidate-namespace constants (tradeCount, capOf), precedented by credited #2255, pp.all statement 2,159 B, well under the 32,768 B canonical limit). Pin re-verified live Dec 26 ~14:23 WIB: da044c0f7b80e61da5d03305fd5391083ab82a94, not rolled; research head 1ab487d7611cd84f4ad7b759792a453218f32225 (re-verify at pipeline time)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/trade-vector-capped-count-below-threshold.json",
+    "reproduce": "Hosted verification: pnp preflight PR_NUMBER --wait (Open-Mathematics-Check, 6-checker Lean 4.36.0). Local format check: pnp check research/submissions/trade-vector-capped-count-below-threshold.json. Local kernel check: Lean 4.36.0 + Mathlib fc4f59e5 on the artifact source passes at 2M heartbeats with axioms propext, Classical.choice, Quot.sound only; no sorry, no native_decide. Python model check: math_check.py, 5,163 checks, 0 fails."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): Dec 26 rework scout finding the stated gap in credited PR #2255 (rank PQS 3, A-P7); live read of #1300 and #2255 submissions and artifacts and verification of the distinction by content; live crowding re-verification by content; Python math check establishing the capped subset-sum formula numerically before the Lean proof (5,163 checks, 0 fails, including deployed-shape n = 64 instances); Lean proof of the exact capped inclusion-exclusion count, with the root reaching the pinned Statement.HashSignatures definitions (BUNDLE = 2, precedented by credited #2255).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x9480bb0Dc7aAe5b13B239132105083481eE94f8C"
+  },
+  "limitations": "Winternitz digits 0..3 only (chainLength 4, the pinned Statement value): it counts forgeable digit vectors for a single leaked chain at a fixed digit word, and it does not bound signature forgery cost beyond the exact count, hash-chain preimage work, or verifier cost, and it is not a signature-format change. Multi-chain leaks, other digit caps and other chain counts are not classified here, and the count is exact only for the stated trade predicate (digit-sum non-increase plus per-chain lower bounds). The instance numbers are Python-verified and stated in prose only, not as Lean decide theorems. The root is stated over the pinned Statement.HashSignatures definitions; the count law is proved once for the pinned chain length."
+}
