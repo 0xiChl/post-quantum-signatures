@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "VCVio birthday hrange minimality is load-bearing: every logged outcome collides above default-range price (formal)",
       "targets": "OracleSpec.Range OracleComp.IsTotalQueryBound OracleSpec.QueryLog MonadAttach.support PFunctor.FreeM.instMonadAttach OracleSpec.toPFunctor WriterT.run WriterT.instMonadOfEmptyCollectionOfAppend PFunctor.FreeM.instMonad OracleSpec.Domain",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5149-face70910537-ebe5c9a8798a.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52064010234",
-      "updatedAt": "2026-12-27T08:14:21.607Z",
+      "updatedAt": "2026-12-27T08:14:29.551Z",
       "commentId": 8103525920,
       "githubAuthorId": 346366625,
       "prCreatedAt": "2026-12-26T21:19:12Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T08:14:29.551Z"
     },
     {
       "id": "pr-5143-b8e690c0c0a1-bb23aab892d4",
