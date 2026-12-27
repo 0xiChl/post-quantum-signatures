@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio coordinate-fork finders: exact error 1-1/(1+sum_j (k_j-1)/(N_j-k_j+1)), l(k-1)/(N+(l-1)(k-1)) for coordFinder, and exact contract (formal)",
+  "claim": "BlockErr.result, over pinned VCVio@de1c84d6. Setting (VCVio/CryptoFoundations/CoordinateFork/BlockFinder.lean and Finder.lean; contract in Rewinding/Finder.lean): the coordinate-wise finder of Fenzi-Moghaddas-Nguyen (Figure 11), which collects the challenge sets that coordinate-wise special soundness turns into a witness. blockFinder k draws a challenge c in the product of alphabets S j and asks the acceptance oracle; on acceptance it collects k j - 1 more accepted values at every coordinate j. coordFinder k is the case of one alphabet S and one threshold k. IsFinder good find kappa T asks: every output is good; for every acceptance table rho, acceptRate rho <= kappa + (1 - kappa) p, p the success probability; at most T oracle calls in expectation. Pinned: isFinder_blockFinder at kappa = sum_j (k j - 1)/|S j|, T = 1 + sum_j (k j - 1); isFinder_coordFinder at kappa = l(k-1)/N, T = 1 + l(k-1) (l coordinates, N = |S|).\nPut a_j = k j - 1, N_j = |S j|, sigma = sum_j a_j/(N_j - a_j), kappa* = 1 - 1/(1 + sigma) (in ENNReal with natural subtraction: kappa* = 1 when some a_j >= N_j).\n(1) For every k and kappa: the success field holds for every table iff kappa* <= kappa.\n(2) If k j <= N_j for all j: IsFinder (block special sound and accepting) (blockFinder k) kappa T iff kappa* <= kappa and 1 + sum_j a_j <= T.\n(3) kappa* <= sum_j a_j/N_j (the pinned error) and kappa* <= thresholdError S k = 1 - prod_j (1 - a_j/N_j).\n(4) If k <= N: IsFinder (coordinate-wise k-special sound and accepting) (coordFinder k) kappa T iff l(k-1)/(N + (l-1)(k-1)) <= kappa and 1 + l(k-1) <= T.\n(5) For l, k >= 2 and every N: l(k-1)/(N + (l-1)(k-1)) < l(k-1)/N.\nReading. The pinned errors are union bounds over the coordinates; the exact ones are smaller, and below 1 whenever every k j <= N_j. At l = 8, k = 2, N = 8 the pinned error is 1 (no guarantee) and the exact error 8/15. (2) and (4) list every contract these finders meet.\nHow. Upper bound: an accepted challenge that is not good has a coordinate j whose column holds at most a_j accepted values, so at least N_j - a_j rejected ones. The map (c, x) -> (c with coordinate j set to x, c j) is a bijection of challenge-value pairs; counting with it, (N_j - a_j) #{accepted, column j short} <= a_j #{rejected}. Summing over j: #accepted - #good <= sigma #rejected, which is the success field at kappa*. Floor: the slab-union table (accept iff some coordinate j takes one of a_j fixed values) attains it: its challenges with exactly one coordinate in the slab are accepted and not good, a_j/(N_j - a_j) #rejected of them for each j. Cost: the all-accepting table, by the pinned law of the finder.",
+  "novelty": "The gap is named by credited #5157 (another wallet, 475 points: the floor l(k-1)/(N+(l-1)(k-1)) for coordFinder by the slab-union table), limitations: 'Improved floor only; exact kappa and slab-union extremality over all tables are not proved.', and by credited #4881 (another wallet, 225: the exact cost and the floor (k-1)/N): 'The kappa floor (k-1)/N does not close the gap to the upstream error l*(k-1)/N for l > 1'.\nNew: the matching upper bound for every table, sharper than the pinned public theorems isFinder_blockFinder and isFinder_coordFinder (for coordFinder strictly when l, k >= 2: (5)), so the exact error; both directions with an alphabet and a threshold per coordinate; the exact set of (kappa, T) of each contract.\nNot new: for one alphabet and one threshold the floor is the theorem of #5157 (proved here again for every threshold vector, with its own proof) and the cost is #4881's; the slab-union table is the extremal table of #4335 (225; tree finders) and #5157. The finder's law and loop cost are pinned. Shared code lines: 2 with #5157, 0 with #4881, 1 with #4335, all generic.\nThe pinned docstring of isFinder_coordFinder says the threshold finder 'has the smaller error'; for the exact error the order turns: kappa* <= thresholdError (3), for another output shape (a star of 1 + l(k-1) challenges, not a tree of k^l leaves).\nUpstream main (f245a817, read 27 Dec 2026) still states the union-bound errors; 26 upstream branch heads on the subject state no sharper one.\nTrack screen, 27 Dec 2026 10:39 UTC, 22 terms (pinned names and words): 4,127 index verdicts in every status, 1,670 merged records, 305 record files of 307 open heads (to #5287). On these finders: credited #5157, #4881, #4335, #5062, #5090, #4584, #4019; #5267 (open, no verdict as of 27 Dec 2026; another wallet; one coordinate, table distributions; 'multi-coordinate ell>1 envelope is not claimed'); #5195, #5223 and #5264 (open, no verdict as of 27 Dec 2026): other statements.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/CoordinateFork/BlockFinder.lean",
+      "relationship": "Pinned upstream: blockFinder, runFinder_blockFinder and isFinder_blockFinder, the contract at kappa = sum_j (k j - 1)/|S j|, whose success field is the union bound CoordinateWise.div_card_filter_le_affine_pi over the coordinates. Parts (1) and (2) give the exact error and the exact contract of this finder; (3) places the pinned error above it. The law of the finder (BlockOperational.lean: prEvent_isSome_blockForkOp, lintegral_cost_blockForkOpAt) is used as it is. 7 and 9 shared code lines (notation, instances)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/CoordinateFork/Finder.lean",
+      "relationship": "Pinned upstream: coordFinder (Figure 11 of Fenzi-Moghaddas-Nguyen) and isFinder_coordFinder at kappa = l(k-1)/N, whose docstring compares it with the threshold finder ('has the smaller error'). Parts (4) and (5): the exact error l(k-1)/(N+(l-1)(k-1)), strictly smaller for l, k >= 2, and the exact contract."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/Rewinding/Finder.lean",
+      "relationship": "Pinned upstream: the finder contract IsFinder (sound, success, cost fields), acceptRate, runFinder and thresholdError (Attema-Cramer-Kohl), used as they are. Part (3) compares the exact error with thresholdError."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5157",
+      "relationship": "Credited (475, another wallet): for coordFinder with l >= 2 and 2 <= k <= N, every contract has kappa >= l(k-1)/(N+(l-1)(k-1)), by the slab-union table; its limitations name exact kappa as open (quoted in the novelty field). This entry proves the matching upper bound, and both directions for every alphabet and threshold vector; its floor is proved again here, not imported. 2 shared code lines (generic tactic lines)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4881",
+      "relationship": "Credited (225, another wallet): the exact cost 1 + l min(k-1, N-1) of coordFinder on the all-accepting table, so T >= 1 + l(k-1) when k <= N, and the floor kappa >= (k-1)/N; its limitations leave the gap to l(k-1)/N open. The cost half of (2) and (4) is that cost, here for every threshold vector. 0 shared code lines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4335",
+      "relationship": "Credited (225, another wallet): thresholdError is optimal for black-box tree finders with injective siblings, by the slab-union table; with credited #5062 (225: exact cost prod k i of thresholdFinder). Another contract and output shape (trees); the same extremal table. (3) compares the two errors. 1 and 0 shared code lines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5267",
+      "relationship": "Open, no verdict as of 27 Dec 2026, another wallet: for one coordinate and every distribution of tables, the range of forkSuccOf at a given acceptRatio, both ends attained; its limitations exclude more than one coordinate. This entry is for single tables (the contract's form) and every number of coordinates; it states nothing on distributions. 0 shared code lines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5090",
+      "relationship": "Credited #5090 (475: the extractor's oracle-query cost bridge, bound 1 + l(k-1)), #4584 (150: when forkSuccOf drops, equals acceptRatio or vanishes) and #4019 (150: centre uniqueness), other wallets: the other credited records on the coordinate fork; none bounds the finder's error from above. #5195, #5223 and #5264 (open, no verdict as of 27 Dec 2026): adversary success extremes, block-step support, threshold-attempt weight. 1, 1, 0 shared code lines; 0 with the open ones."
+    }
+  ],
+  "research_direction": "Exact knowledge error and cost of the pinned VCVio coordinate-wise finders (Fenzi-Moghaddas-Nguyen Figure 11) for special soundness",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/CoordinateFork/BlockFinder.lean",
+        "title": "VCVio CryptoFoundations/CoordinateFork/BlockFinder.lean, Finder.lean, BlockOperational.lean and Rewinding/Finder.lean at the Policy v7 pin de1c84d6",
+        "authors": [
+          "aryaethn",
+          "Devon Tuma",
+          "Quang Dao"
+        ],
+        "relationship": "Define the finders, their law and the finder contract, and prove the contract at the union-bound errors. This entry computes the exact error and the exact contract; the counting argument, the floor for every threshold vector and the comparisons were worked out here.",
+        "priority_evidence": "Present in Verified-zkEVM/VCVio at the pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2023/846",
+        "title": "Lattice-Based Polynomial Commitments: Towards Asymptotic and Concrete Efficiency",
+        "authors": [
+          "Fenzi, Moghaddas and Nguyen (cited so in the pinned VCVio files)"
+        ],
+        "relationship": "Figure 11 and Lemma 7.1, as cited in the pinned files: the coordinate-wise extractor whose error the pinned files bound by a union bound. The paper was not read here; no text or proof is taken from it.",
+        "priority_evidence": "IACR ePrint 2023/846 (as cited in the pinned files)."
+      }
+    ],
+    "discovery_basis": "Read the limitations of the credited records on the coordinate fork: #5157 names exact kappa as open, #4881 the gap to l(k-1)/N. Read the pinned proof of the success field: div_card_filter_le_affine_pi charges the short columns of each coordinate to all |S j| values of the column. In a short column of coordinate j at most a_j values are accepted, so at least |S j| - a_j are rejected: charging to the rejected ones gives sigma. Checked the guess by brute force (not formal, not evidence) over all acceptance tables of small product alphabets with mixed thresholds, 12 cases: the least kappa that every table allows equals kappa* in each. Then the slab-union table of #4335 and #5157 for the floor at every threshold vector. Checked upstream main (f245a817) and 26 branch heads on the subject (27 Dec 2026: no sharper error; main adds a multi-round block finder whose round error is the union bound), and searched the track as the novelty field says."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-coordinate-fork-finders-exact-error-and-cost.json",
+    "reproduce": "pnp check research/submissions/vcvio-coordinate-fork-finders-exact-error-and-cost.json --lean, or pnp preflight PR_NUMBER --wait, on the track's pinned Policy v7 verifier (image ba418ed1). Selected theorem BlockErr.result; imports VCVio.CryptoFoundations.CoordinateFork.Finder; no dependencies. A local run of scripts/verify_full_lean.py (pnp da044c0f, policy 1a1c83a6) on the exact artifact bytes (sha256 c8de78d6e0a2b1d05a5a2cf62c14e5467d807a7dc519f3261f03cc7aa0134753, 42,247 bytes) passed on 27 Dec 2026: no sorry, axioms propext, Classical.choice, Quot.sound; rendered statement 20,752 bytes; intake probe at the default budget: 0 of 5 parts closed."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Stated, proved and checked by an AI coding agent (Claude Code; the Lean proof by model claude-fable-5-2, this record by model claude-opus-5-5) working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the target, the statements, the proofs, the prior-art search and the local verifier run. The finders, their law, the contract, the threshold error and the union-bound errors are by the VCVio authors; the one-alphabet floor and the slab-union table were first stated on this track by the authors of #5157 and #4335."
+  },
+  "limitations": "Single tables: the contract quantifies over acceptance tables one at a time, and so does this result. A form for distributions of tables (forkSuccOf, acceptRatio of CoordinateFork.lean, used by the extraction lemma) is not stated or proved here; open #5267 has the one-coordinate envelope for distributions.\n(2) and (4) need k j <= |S j|: above an alphabet the success field holds only for kappa >= 1 (by (1)) and the cost is not computed.\nNothing is proved about an interactive prover, the frozen-rerun transfer (Rewinding.ResetPolicy.finder_bounds), a concrete scheme or a parameter set. Upstream main (not pinned) composes the round error blockError over rounds in a multi-round block finder (BlockTreeFinder.lean); the sharper round error here is not carried into that composition.\nNo other finder is bounded: a finder with another strategy or output shape may have a smaller error; (3) compares numbers only, and its comparison with thresholdError is not shown strict.\nThe one-alphabet floor and cost are proved again here, not imported (no dependency).\nThe helper theorems of the artifact (thin_le, accept_card_le, slab_exists, floor, cost_all, le_threshold) are used by the selected theorem; their own statements are not part of it.\nNot an attack: the guarantee of an extractor is computed exactly."
+}
