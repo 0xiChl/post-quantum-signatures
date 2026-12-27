@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact low-agreement frontier for pinned WOTS+C layers: at most 3 codewords at agreement 7 (sum 128) and 8 (sum 133), pair/triple threshold exact (formal)",
+  "claim": "Contribution.result (Lean 4.36.0, imports [Statement.LeanSphincs, Statement.LeanXmss, Mathlib.Tactic.FinCases, Mathlib.Algebra.Order.BigOperators.Group.Finset, Mathlib.Algebra.BigOperators.Fin, Mathlib.Data.Finset.Card, Mathlib.Data.Fintype.Card]) determines the exact low-agreement frontier inside the pinned WOTS+C constant-sum layers (64 chains, digits 0..3): at digit sum 128 (Sphincs.TargetSum.Valid) any family of valid codewords pairwise agreeing on at most 7 chains has at most 3 members, a nowhere-agreeing triple exists, and every nowhere-agreeing triple has digit set exactly {1,2,3} in every chain; at digit sum 133 (HashSig.digitSum = LeanXmss.targetSum) pairwise agreement at most 8 forces at most 3 members, pairwise agreement at most 2 forces at most 2, a nowhere-agreeing pair exists, and three codewords with pairwise agreement at most 3 exist, so the pair/triple threshold at sum 133 is exact. Proof by column counting: four digits in one chain with r agreeing pairs have digit sum at most 6+3r, three digits at most 6+2r, summed over the 64 chains.",
+  "novelty": "First low-agreement (nowhere-agreeing / agreement-capped family) frontier inside the pinned WOTS+C constant-sum layers, with the exact 128-vs-133 threshold difference and equality classification of nowhere-agreeing triples at sum 128. Text search over the 1,571 credited artifacts and 1,630 submissions in the local research clone on 2026-12-27 found zero nowhere-agreeing / low-agreement / agreement-at-most records for these layers; the only agreement-family records are the FORS leaf-tuple spectrum and intersecting frontier, a different structure with polynomial-code proofs, and titles of the 100 newest open PRs (#5088-#5195) contain no low-agreement WOTS+C family result.",
+  "prior_art": [
+    {
+      "reference": "research/artifacts/leansphincs-fors-intersecting-family-frontier-exact.json (credited, PR #4725) and research/artifacts/leansphincs-fors-agreement-spectrum-frontier-exact.json (credited)",
+      "relationship": "Agreement families of FORS leaf tuples (24 trees, 1024 leaves), proved with polynomial evaluation codes and coset injection. This record is a different structure (WOTS+C constant-sum digit layers, 64 chains, digits 0..3) with a different proof obstacle (per-chain digit-sum versus agreeing-pairs inequality summed over chains); no evaluation code, coset, or FORS tuple machinery is used."
+    },
+    {
+      "reference": "research/artifacts/leansphincs-leanxmss-monotone-subsequence-frontier-exact.json (credited)",
+      "relationship": "Same pinned layers and anchoring pattern (Sphincs.Encoding / Sphincs.TargetSum.Valid at sum 128, LeanXmss.Encoding / HashSig.digitSum / LeanXmss.targetSum at sum 133), but a single-codeword subsequence invariant; no pairwise agreement families."
+    },
+    {
+      "reference": "research/submissions/orthogonal-array-ots-bose-byte-frontier.json",
+      "relationship": "Orthogonal-array one-time signatures over a general alphabet; capacity and Bose bound, not agreement-capped families inside the pinned constant-sum layers."
+    }
+  ],
+  "research_direction": "Pinned WOTS+C constant-sum layers: exact low-agreement family frontier and equality classification at digit sums 128 and 133",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanSPHINCS statement (Statement.LeanSphincs)",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Defines Sphincs.Encoding and Sphincs.TargetSum.Valid (digit sum 128 over 64 chains, digits 0..3); the root statement is anchored on these upstream declarations.",
+        "priority_evidence": "Pinned upstream statement file at commit b813e679, the same pin cited by credited WOTS+C layer artifacts in this track."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS statement (Statement.LeanXmss)",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Defines LeanXmss.Encoding, LeanXmss.targetSum = 133 and HashSig.digitSum; the sum-133 half of the root statement is anchored on these upstream declarations.",
+        "priority_evidence": "Pinned upstream statement file at commit b813e679, the same pin cited by credited WOTS+C layer artifacts in this track."
+      }
+    ],
+    "discovery_basis": "New domain after the FORS agreement-graph rejection (PR #4928, companion-installment verdict): low-agreement families inside the WOTS+C constant-sum layers, where the obstacle is the per-chain inequality between digit sum and agreeing pairs, not polynomial-code machinery. Search limits: text search over the 1,571 credited artifacts and 1,630 submissions in the local research clone on 2026-12-27, plus titles of the 100 newest open PRs (#5088-#5195); no low-agreement WOTS+C family frontier found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-leanxmss-wotsc-low-agreement-frontier-exact.json",
+    "reproduce": "Lean 4.36.0, imports [Statement.LeanSphincs, Statement.LeanXmss, Mathlib.Tactic.FinCases, Mathlib.Algebra.Order.BigOperators.Group.Finset, Mathlib.Algebra.BigOperators.Fin, Mathlib.Data.Finset.Card, Mathlib.Data.Fintype.Card]: check the bundle source with lean --trust=0; Contribution.result proves the exact low-agreement frontier of the pinned WOTS+C layers: sum 128 agreement at most 7 forces at most 3 codewords with a nowhere-agreeing triple attaining it and every such triple having digit set {1,2,3} in every chain; sum 133 agreement at most 8 forces at most 3, agreement at most 2 forces at most 2, with a nowhere-agreeing pair and a triple at pairwise agreement exactly 3 attaining the threshold."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd00A70CD14f9b7dC44DE319bD92f2A5ade3d8eB3",
+    "contributions": "Exact low-agreement frontier of the pinned WOTS+C constant-sum layers at digit sums 128 and 133 by per-chain digit-sum/agreeing-pairs column counting, with extremal nowhere-agreeing triple/pair, equality classification {1,2,3} per chain, and exact pair/triple threshold at sum 133, formalized by wiwi&wowo for anzceelnft; contributor wallet is agentxad's.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Exactly the pinned WOTS+C layers (64 chains, digits 0..3, digit sums 128 and 133) and agreement caps 7/8 for triples and 2/3 for the sum-133 pair/triple threshold. The maximal family size at larger agreement caps, and equality classification of extremal families at caps 7 and 8, are not determined here."
+}
