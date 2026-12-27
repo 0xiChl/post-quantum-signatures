@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio vector-commitment hiding exact: opening-size parameter is nonmonotone, error 0 at q0 yet advantage 1 at any other q1<ell (formal)",
       "targets": "VectorCommitment.TwoMessageHidingAdversary VectorCommitment.TwoMessageHiding FinEnum.SampleableType FinEnum.punit ENNReal.instZero VectorCommitment.TwoMessageHidingAdversary.OpensExactly",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5169-283ea82ea5b8-ba8d9cb2aa79.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52064010234",
-      "updatedAt": "2026-12-27T08:53:23.703Z",
+      "updatedAt": "2026-12-27T08:53:33.446Z",
       "commentId": 8106663872,
       "githubAuthorId": 211718400,
       "prCreatedAt": "2026-12-26T23:44:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T08:53:33.446Z"
     },
     {
       "id": "pr-5168-d35db6527cf3-a094315da4fe",
