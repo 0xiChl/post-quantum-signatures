@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio counted ROM unforgeability run exact frontier: projection iff with counter at most qh, any initial counter, and sharp hash budget",
+  "claim": "Over the pinned VCVio declarations SignatureAlg.forgerCountingRomImpl, SignatureAlg.taggedUnforgeableExperiment and SignatureAlg.UnforgeableAdversary.RomQueryBound (VCVio@de1c84d6, module VCVio.CryptoFoundations.SignatureAlg.RomQueryCount), the selected theorem Contribution.rom_forgerCount_exact_frontier gives the exact frontier of counting a ROM forger's own hash queries. For every signature scheme in the random oracle model and every adversary whose hash queries are bounded by qh on every path for every public key (the hash component of RomQueryBound), from every initial cache: an outcome (b, cache') of the ordinary ROM unforgeability experiment is reachable if and only if some outcome (b, cache', n) of the counted tagged run projects to it with counter n at most qh, so charging the adversary's own hash queries, cache hits included, loses no outcome and never exceeds the budget; the same bound holds from any initial counter value c, every counted outcome having counter at most c + qh; and the budget is sharp, since for every q some scheme and adversary meet RomQueryBound q 0 but, when q is positive, no smaller hash budget q - 1. This is the accounting a ROM unforgeability reduction needs when it programs the random oracle or guesses a forger query position: the adversary's hash traffic is priced separately from key-generation, signing and verification traffic, exactly, with no outcome lost by counting. The pinned module proves the projection equality and the counter bound from zero separately; it states no joint projection frontier, no initial-counter form, and no sharpness.",
+  "novelty": "Searched on 2026-12-27 GitHub PR titles and bodies in MuncleUscles/post-quantum-signatures: IsForgerHashQuery, map_run_forgerCountingRomImpl and forgerCount_le_of_mem_support_run have zero hits; forgerCountingRomImpl and taggedUnforgeableExperiment have one hit, closed #4527, the SUF-CMA counted-run counter bound only, a different statement with no projection iff, initial-counter form or sharpness. The live bricks index (generated 2026-12-27T06:04:59Z, 6299 bricks) contains forgerCountingRomImpl, taggedUnforgeableExperiment, IsForgerHashQuery and IsHashQuery zero times. The local ledger has no such slug. Merged #3162 prices whole-experiment ROM work K+qh+qs*S+V including honest traffic and gives no counted run. This is a new family, distinct from the live coordinate-fork and block-children claims and from the rejected block-fork, reservoir, Fischlin, discrete-log, noisy-learning, sigma, det-vector, iden-scheme, aggregate, same-message, euf-nma and gpv families.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/RomQueryCount.lean",
+      "relationship": "Pinned upstream module: defines the forger-counting ROM implementation and tagged experiment, proves the projection equality and the counter bound from initial counter zero separately. It states no joint projection frontier, initial-counter bound, or budget sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4527",
+      "relationship": "Closed neighbouring claim: SUF-CMA counted-run counter at most qh only. Different experiment and statement; no EUF projection iff, initial-counter generalization, or sharpness."
+    }
+  ],
+  "research_direction": "Exact counted random-oracle unforgeability run frontier: projection, initial-counter bound and sharp forger hash budget",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/RomQueryCount.lean",
+        "title": "VCVio ROM forger query counting pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned specification; the root theorem is stated directly over its forgerCountingRomImpl, taggedUnforgeableExperiment and RomQueryBound declarations, imported in the artifact.",
+        "priority_evidence": "Pinned commit de1c84d6 predates this submission; track policy read on 2026-12-27."
+      }
+    ],
+    "discovery_basis": "Audited on 2026-12-27: GitHub PR title+body search IsForgerHashQuery, map_run_forgerCountingRomImpl, forgerCount_le_of_mem_support_run total 0, forgerCountingRomImpl and taggedUnforgeableExperiment only closed #4527 SUF counter bound; live bricks index generated 2026-12-27T06:04:59Z with those symbols zero occurrences; local ledger with no such slug."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rom-forger-count-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/rom-forger-count-exact-frontier.json --lean with the track-pinned tools (Policy v7). Selected theorem Contribution.rom_forgerCount_exact_frontier, imports [VCVio.CryptoFoundations.SignatureAlg.RomQueryCount]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned VCVio module; axioms propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after the three-way dedup search, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: exact reachable-outcome and counter characterization of the counted EUF-CMA ROM run for every scheme, adversary and initial cache, plus uniform sharpness of the hash budget. It does not by itself improve any unforgeability bound. Merit risk is medium-high: the statement composes the pinned projection equality and counter bound into a joint frontier with an initial-counter generalization and a sharpness witness, disclosed as such; the neighbouring SUF counter bound #4527 closed unmerged."
+}
