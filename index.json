@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio addressed Merkle ancestor-congruence frontier: rekeyed opening queries and root",
       "targets": "BinaryTree.Skeleton BinaryTree.SkeletonInternalIndex BinaryTree.SkeletonLeafIndex BinaryTree.SkeletonLeafIndex.depth BinaryTree.SkeletonInternalIndex.IsAncestorOf AddressedMerkleTree.NodeQuery AddressedMerkleTree.NodeQuery.address",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5247-9758acd834a5-3c5fae867317.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52106025968",
-      "updatedAt": "2026-12-27T16:01:56.976Z",
+      "updatedAt": "2026-12-27T16:02:04.119Z",
       "commentId": 8114543523,
       "githubAuthorId": 280390123,
       "prCreatedAt": "2026-12-27T07:05:41Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T16:02:04.119Z"
     },
     {
       "id": "pr-5253-1c11cc53b1b4-a8fc32cd6d02",
