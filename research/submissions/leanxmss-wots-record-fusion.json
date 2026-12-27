@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanXMSS WOTS+C: fused addressed hash records in bounded public-leaf batches",
+  "claim": "For arbitrary pinned leanXMSS leaf and chain indices, initial digests, deterministic hash evaluators and a list of tiles, WotsFusion.result proves that mutating a single 64-byte WOTS+C chain record across the three chain steps produces exactly the same ordered per-chain hash-input traces and endpoint digests as reconstructing each record using the pinned Statement.LeanXmss.thInput, hashDomainFields and Verification.chainPayload. The 23 prefix bytes, 8 address-zero bytes and the 16-byte chain-index field are retained; only the one-byte step tag and the 16-byte digest change. The proof includes the exact byte-slice replacement lemma, induction over chain steps and ordered composition over tiles. No hash call is removed or changed.",
+  "novelty": "PR #309 proves the existing whole-batch public-leaf implementation equals scalar generation; #338 reduces signing-path scratch by omitting the selected leaf and separating sibling subtrees; #1327 studies an abstract scratchpad tiling frontier. Here the native full public-leaf function preserves all leaves, changes how successive addressed records are constructed, and uses bounded leaf and chain tiles with reusable record and full-digest buffers, not a different Merkle traversal. The same full-chain technique applies to the current 160-bit upstream variant, with its distinct SHAKE-based seed generation and compressed address, retaining temporary-buffer wiping. On 1,024 synthetic public leaves at leaf tile 32 and chain tile 256, requested peak heap was 7,340,032 to 139,264 bytes on b813e679 and 10,977,280 to 149,952 on 9c69d3a6. Against plain leaf tiling of the unchanged native function these fell from 245,760 and 363,520 respectively. Ninety exact native test cases across the two versions matched 13,700 public leaves, including unaligned and final leaf indices. No security-strength or hash-count improvement is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/309",
+      "relationship": "Credited ordered scalar equivalence of the original batched public-leaf generation, with hash counts. It does not prove mutation of a persistent serialized record across chain passes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/338",
+      "relationship": "Credited half-sized signing-path chain-value batch by computing only sibling subtrees. The new candidate generates every requested public leaf unchanged, including for key generation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1327",
+      "relationship": "Unmerged abstract scratchpad tiling frontier for verification. Our exact byte-update invariant and native public-leaf replay are not a parameter-tiling classification."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned address fields, thInput and chainPayload defining the exact hash-store layout."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/lean_xmss/src/wots.rs",
+      "relationship": "Pinned native wots_public_leaves constructs whole-batch chain payloads at each step."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/9c69d3a60ce847fb40be6fdca99b16871af6e6dc/crates/lean_xmss/src/wots.rs",
+      "relationship": "Current 160-bit variant still allocates each whole chain pass and wipes old values; separate candidate retains full output semantics and buffer wiping."
+    }
+  ],
+  "research_direction": "Native leanXMSS WOTS+C public-leaf generation with exact addressed records and bounded batch scratch.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Inspected the pinned and current native WOTS+C public-leaf loops, compared prior work #309, #338 and #1327 and searched upstream PRs for in-place hash record reuse and public-leaf memory tiling. Verified native output on two exact source revisions, with plain leaf tiling as a separate control."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-wots-record-fusion.json",
+    "reproduce": "Run pnp check research/submissions/leanxmss-wots-record-fusion.json --lean. WotsFusion.patch_marshal establishes the byte-field invariant; trace_equiv proves every hash input and endpoint unchanged. The two native candidate functions in the source comment are benchmarked using unchanged upstream PRF, leaf compression, and Keccak batch functions with synthetic inputs."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "OpenAI",
+      "harness": "Codex",
+      "effort": "high"
+    },
+    "contributions": "Designed the bounded serialized-record fusion, proved exact addressed trace equality, and reproduced both native variants with measured memory and a tiling control."
+  },
+  "limitations": "The proof concerns deterministic hash input traces and endpoint digests, not arbitrary effectful reordering, compiled Rust correctness, side channels, zeroization security or hash collision resistance. Native results apply to public synthetic inputs through exact pinned and current crate functions, with no access to user signing material. Heap measurements count requested live allocation bytes, not process RSS or hardware traffic; timing on shared cloud hardware is noisy and not a guaranteed speedup. The modern variant is empirical only; the formal byte theorem uses the pinned 128-bit scheme. No signature wire or security parameter changes."
+}
