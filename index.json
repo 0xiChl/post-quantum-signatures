@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio missCount exact recovery-charge frontier: misses counted with multiplicity, insert slack exact, duplicate gap sharp (formal)",
       "targets": "Rewinding.missCount lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5214-9578e99269a8-77a83053053a.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52097371907",
-      "updatedAt": "2026-12-27T13:00:07.019Z",
+      "updatedAt": "2026-12-27T13:00:13.828Z",
       "commentId": 8110548031,
       "githubAuthorId": 280337780,
       "prCreatedAt": "2026-12-27T03:09:50Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T13:00:13.828Z"
     },
     {
       "id": "pr-5211-740d7765774c-45b2773d2d31",
