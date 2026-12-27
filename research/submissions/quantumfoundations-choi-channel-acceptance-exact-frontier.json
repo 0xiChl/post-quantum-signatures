@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned QuantumFoundations Choi channel exact: TP iff partial trace delta, CPTP iff Choi PSD plus delta (formal)",
+  "claim": "Exact channel acceptance frontier for the pinned QuantumFoundations Choi matrix (QuantumFoundations@5ecbeec2, Quantum.MatrixMap.choi, MatrixMap.IsCP, MatrixMap.IsTP) in Lean 4.36.0. For every finite input/output register and every matrix map Phi, with no further hypotheses: (1) the output trace is exactly sum over input entries rho a a' times the output partial trace of the Choi matrix, sum_b choi Phi (b,a) (b,a'); (2) Phi is trace preserving if and only if that Choi partial trace is the Kronecker delta, sum_b choi Phi (b,a) (b,a') = if a = a' then 1 else 0 for all a, a', so trace loss or gain is exactly a partial-trace defect; (3) Phi is a CPTP channel (completely positive and trace preserving) if and only if its Choi matrix is positive semidefinite and the same partial-trace delta law holds, a single-matrix acceptance test for the QROM verifier channel; (4) the Choi matrix is Hermitian if and only if Phi preserves conjugate transpose on every input. Normative basis: pinned choi definition choi Phi (b,a) (b',a') = Phi (single a a' 1) b b' and isCP_iff_posSemidef_choi; upstream states CP iff Choi PSD and Kraus trace criteria for Kraus sums, but no partial-trace TP/CPTP classification, no Choi trace formula, and no Hermitian-Choi dagger criterion.",
+  "novelty": "Uncovered Choi direction, by fresh three-gate search 2026-12-27: 1684 research submission slugs (choi only inside choice-alias slugs, channel-acceptance/cptp/partial-trace-choi zero), 5312 PR titles+bodies open+merged+closed (MatrixMap.choi, choi_channel_exact, Choi channel, isCP_iff_posSemidef_choi, choi partial trace all zero), and code/PR search (same terms all zero). Upstream proves isCP_iff_posSemidef_choi and Kraus-sum TP criteria; the partial-trace delta classification of TP/CPTP, the Choi trace formula and the Hermitian-Choi criterion are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap/Kraus.lean",
+      "relationship": "Pinned upstream Quantum.MatrixMap.choi/ofChoi, apply_eq_sum_choi, isCP_iff_posSemidef_choi, Kraus-sum TP/TNI criteria. No Choi partial-trace TP delta law, no joint CPTP single-matrix test, no trace formula, no Hermitian-Choi dagger criterion."
+    },
+    {
+      "reference": "post-quantum-signatures PR #5271 (closed) and PR #5137 (open)",
+      "relationship": "Stinespring frontier and local-instrument partial-trace law mentioning Kraus operators. Different family: dilation existence and reduced-state commutation, not the Choi matrix acceptance classification."
+    },
+    {
+      "reference": "post-quantum-signatures credited QuantumFoundations relabelOut/recheck/cpmap-dual and in-judging purification/measureProj/DSubInstrument/basisMatrix/prTrue_Q",
+      "relationship": "Instrument, measurement, relabelling and acceptance-probability families. This result is the Choi-matrix channel family: a single PSD-plus-partial-trace test deciding CPTP, distinct from branch/instrument acceptance."
+    }
+  ],
+  "research_direction": "QuantumFoundations Choi matrix: exact CPTP channel acceptance test for QROM verifier channels",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap/Kraus.lean",
+        "title": "QuantumFoundations MatrixMap Kraus (pinned)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned anchor module supplying Quantum.MatrixMap.choi, IsCP/IsTP and isCP_iff_posSemidef_choi, whose partial-trace acceptance classification is proved here.",
+        "priority_evidence": "Policy v7 pin QuantumFoundations@5ecbeec2; Kraus.lean compared byte-identical to the pinned commit on 2026-12-27."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-27: 1684 research submission slugs, 5312 PR titles+bodies open+merged+closed and code search zero for MatrixMap.choi/Choi channel acceptance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-choi-channel-acceptance-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quantumfoundations-choi-channel-acceptance-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact Choi trace/TP/CPTP/Hermitian acceptance classification for pinned MatrixMap.choi in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Finite registers and matrix maps as in the pinned module; exact Choi acceptance classification only, no concrete signature scheme bound. No milestone claimed."
+}
