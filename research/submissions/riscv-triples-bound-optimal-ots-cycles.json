@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Program-logic triples for RV64IM code bound the cycles of the OptimalOTS machine and carry its runs through HALT and one HASH call",
+  "claim": "OptimalOTS counts the cycles of a RISC-V verifier with `OptimalOTS.Riscv.execute`. The library riscv-zkvm, from which it takes the machine, has a program logic with rules for instructions, sequences, branches and loops. Its general triple `cpsNBranchWithin n entry cr P exits` says: from `entry` with P, and with the instructions `cr` in place, the library's `stepN` reaches one of `exits` with its postcondition in at most n steps. `execute` is another function, with its own rules for ECALL, a list of admitted instructions, fuel and costs. `Rv64TripleCycles.rv64_triple_cycles` leads from the first to the second, for riscv-zkvm@b878729f and OptimalOTS@8b140a99.\n\nGiven are such a triple in which every instruction of `cr` is admitted by OptimalOTS and none is ECALL, a frame R that does not mention the pc, and a state s that is at `entry`, has the instructions of `cr` in its code memory and satisfies P with R. Then there are k <= n and a state t such that:\n(1) t is s after k steps, has the code memory of s and is at an exit, with the postcondition of this exit and R;\n(2) each of the k steps fetches an instruction of `cr`. Nothing is assumed about the rest of the program, admitted or not;\n(3) for every fuel f, `execute (k+f) s` is `execute f t` with k cycles added. An outcome `none` stays `none`;\n(4) if s has an ECALL at the pc of t, then for every fuel f: if x5 = 0 and x10 is 0 or 1 in t, `execute (k+1+f) s` returns the verdict x10 = 1 with k+1 cycles, without a query to the oracle. If x5 is the hash call with valid arguments, `execute (k+1+f) s` makes this query, adds k and the block cost, and goes on with fuel f from the state that OptimalOTS defines after the answer (`writeHash`).\nThe cycle count is exact in k. The triple gives only the bound k <= n, so n is an upper bound up to the exit, and n+1 with the verdict.\nP with R is asked of s, and the postcondition is given for t, with the code memory cut down to `cr`. This matters only for assertions about code, and it lets the exit of one triple be the entry of the next with the same `cr`.\n\n`cpsTripleWithin` and `cpsBranchWithin` are turned into the general form by lemmas of the library. A dependent submission has to use `rv64_triple_cycles` itself in its proof. The hinted machine of OptimalOTS runs the same `execute`.",
+  "novelty": "New is the step from the library's program logic to the OptimalOTS cycle count. I found no theorem in riscv-zkvm, OptimalOTS or this ledger that takes a triple of this logic to `execute`; the OptimalOTS sources do not mention the logic.\nA triple does not say it directly: it speaks about `stepN` and gives only the state at the exit, but `execute` stops with `none` at an instruction that is not admitted, treats ECALL by its own rules, and is asked in a program that has more code than the triple requires. The proof applies the triple to the state whose code memory has the required instructions only. There every step must fetch one of them, so all are admitted and none is ECALL. A step uses the code memory only to fetch, so the same steps are made in the whole program.\nNearest results:\n#4922 (same contributor, closed at the intake check because one conclusion was closed by rfl; a revised version is a separate submission, riscv-fast-interpreter-exact) starts from an executed run of the library's fast interpreter and relates it to `execute`, if the instructions that ran are admitted and none is ECALL. It has no triples, no exits with assertions and no HASH. Here the start is a proof in the program logic, for all states with a precondition, with a bound on the steps.\n#4943 (closed at the proof check) proves that one step of the fast interpreter simulates the library's step on both backends. No runs, no cycles.\n#3235 (credited) splits the fuel of `execute` in two. No instruction and no program logic.\n#4268 (credited) compares the decisions of a submission with those of the verifier that it implements.\n#3542 (credited) gives the public words in memory after loading. It can supply a precondition; a local test uses it so.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/riscv-zkvm/blob/b878729f3e58629819283635240d021b5f6c21ac/RiscvZkvm/Rv64/Logic/CPSSpec.lean",
+      "relationship": "Defines the triples `cpsTripleWithin`, `cpsBranchWithin` and `cpsNBranchWithin` over `stepN`, with the lemmas that turn the first two into the third."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/RiscvMachine.lean",
+      "relationship": "Defines `execute`, the admitted instructions, the rules for HALT and HASH and the cycle costs. Does not mention the program logic."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4922",
+      "relationship": "Closed at the intake check, same contributor; a revised version is a separate submission. The fast interpreter against the model, and the cycles of an executed run without ECALL. No triples. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4943",
+      "relationship": "Closed at the proof check. One step of the fast interpreter simulates the library's step on both backends. No cycles and no triples."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3235",
+      "relationship": "Credited. Running `execute` with a sum of two fuels equals running one part and resuming."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4268",
+      "relationship": "Credited. For a submission that implements its verifier, the decisions of the machine are those of the verifier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3542",
+      "relationship": "Credited. The public words in memory after loading. Used in a local test outside the bundle to give a precondition. Not a dependency."
+    }
+  ],
+  "limitations": "A triple gives only k <= n. The result is a cycle bound and not an exact count, unless k is known in another way.\nThe instructions of `cr` must all be admitted and none may be ECALL, also those that the run does not reach. A triple whose required code has an ECALL is not covered; the ECALL at the exit is handled by (4).\n(4) is about one ECALL. After a HASH answer the run goes on from the new state, where the theorem can be applied again; a rule for loops through HASH is not given. An ECALL with other values of x5, x10 or invalid arguments is not described.\nNothing is said about runs that do not satisfy the precondition, about termination without a triple, or about lower bounds on cycles.\nNo verifier, no certificate and no better cycle bound for OptimalOTS is given, and no security statement. The triples themselves have to be proved with the library.\nOnly the machine model of the library as OptimalOTS uses it. The decoder, ELF loading and the ZisK prover are outside.",
+  "research_direction": "Program logic for RV64IM verifiers: from triples to the cycle count of the OptimalOTS machine",
+  "attribution": {
+    "contributions": "AI-assisted. Claude Opus 5.6 in Claude Code selected the target, searched prior work, designed the statement, wrote the Lean proof, ran the checks and drafted this record, at the direction of the contributor. The machine and the program logic are by the riscv-zkvm contributors. `execute` and its costs are by the OptimalOTS contributors. The private lemma `execute_open`, which unfolds the definition of `execute` once (25 lines), is the same in #4922 and in its revised version riscv-fast-interpreter-exact, by the same contributor. It is not counted as new.",
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-6",
+      "harness": "Claude Code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/riscv-triples-bound-optimal-ots-cycles.json",
+    "reproduce": "Run pnp check research/submissions/riscv-triples-bound-optimal-ots-cycles.json --lean with the pinned post-quantum-signatures configuration. The declaration is Rv64TripleCycles.rv64_triple_cycles."
+  },
+  "dependencies": [],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/riscv-zkvm/blob/b878729f3e58629819283635240d021b5f6c21ac/RiscvZkvm/Rv64/Logic/CPSSpec.lean",
+        "title": "riscv-zkvm: specifications in continuation-passing style",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Imported; the theorem starts from its triples.",
+        "priority_evidence": "Pinned commit b878729f3e58629819283635240d021b5f6c21ac."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/RiscvMachine.lean",
+        "title": "OptimalOTS: RV64IM machine with cycle costs",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Imported; the theorem ends in its `execute`.",
+        "priority_evidence": "Pinned commit 8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c."
+      }
+    ],
+    "discovery_basis": "Compared what the library proves about RV64IM code with what OptimalOTS measures, looked for a theorem that leads from one to the other, found none, and proved it."
+  }
+}
