@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio vector-commitment hiding opening-capacity exact frontier: above-capacity vacuity, sharp adversary existence, simulator-existence failure (formal)",
       "targets": "VectorCommitment.TwoMessageHiding ENNReal.instZero VectorCommitment.HidingSimulator VectorCommitment.SimulationHidingWith VectorCommitment.SimulationHiding FinEnum.SampleableType FinEnum.punit VectorCommitment.TwoMessageHidingAdversary",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5315-648d8acfea8e-163fd7c93873.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52164985684",
-      "updatedAt": "2026-12-27T23:21:24.888Z",
+      "updatedAt": "2026-12-27T23:21:32.667Z",
       "commentId": 8120608465,
       "githubAuthorId": 211718400,
       "prCreatedAt": "2026-12-27T12:43:23Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T23:21:32.667Z"
     },
     {
       "id": "pr-5313-ac1aaac343ab-8f089cf789fb",
