@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio synchronized signatures: same-message SUF win extracts two distinct valid signatures at one epoch (formal)",
+  "claim": "Contribution.result proves the same-message reuse extraction for synchronized (epoch-indexed) signature schemes SyncSignatureAlg, the SY-UF-CMA shape of ePrint 2025/055: for every adversary adv, every reachable experiment outcome out in the support of alg.interaction adv that is strongly valid (alg.strongValid out = true), if the signing history at the forgery epoch recorded a successful answer sig to the forgery message msg, and every signature the signer can return under a generated key verifies (support correctness at keygen-reachable key pairs), then the recorded signature and the forgery signature are two distinct valid signatures on msg at that epoch: alg.verify pk epoch msg sig = true, alg.verify pk epoch msg forgerySig = true and sig != forgerySig (imports [VCVio.CryptoFoundations.SyncSignatureAlg.Unforgeability]).",
+  "novelty": "Upstream proves the signing oracle preserves successful-history invariants (runWithSigningOracle_preserves_successfulHistorySatisfies) and defines strong validity/freshness, and closed work prices the SUF/EUF advantage gap as a same-message mass; neither extracts, from a reachable strongly valid outcome, the pair of distinct verifying signatures at one epoch that a one-time-key reuse argument consumes, under signer support correctness at generated keys. This is that extraction as a single theorem. Three-gate search 2026-12-27: research-branch submissions tree (1663 slugs) has no same-message-reuse-extraction slug (nearest sync-suf-euf-malleability-gap, vcvio-sync-signature-suf-euf-gap-exact); GitHub PR search in MuncleUscles/post-quantum-signatures for runWithSigningOracle_preserves and synchronized same-message extraction returned 0, strongValid with history returned only closed #3220/#2304/#4754 advantage-gap frontiers; SyncSignatureAlg returned open #5256 (leanXMSS as synchronized scheme) and #5179 (burned-epoch guessing), both disclosed; local specs contain no sync slug.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 synchronized signature unforgeability (SyncSignatureAlg.Unforgeability)",
+      "relationship": "Pinned upstream declarations used as root anchors: SyncSignatureAlg, UnforgeableAdversary, interaction, ExperimentResult, strongValid, strongFresh, History and runWithSigningOracle_preserves_successfulHistorySatisfies with successfulHistorySatisfies_empty. Upstream states the invariant preservation generically; the same-message two-valid-signatures extraction under signer support correctness is derived here."
+    },
+    {
+      "reference": "Synchronized-signature SUF/EUF gap frontiers (closed PRs #2304, #3220, #4754)",
+      "relationship": "Closed work characterizes the SUF-minus-EUF advantage gap as same-epoch same-message mass. Here no advantage is computed: a reachable strongly valid outcome is turned into two distinct verifying signatures at one epoch, the witness a reuse extraction consumes."
+    },
+    {
+      "reference": "leanXMSS as VCVio synchronized signature scheme (open PR #5256)",
+      "relationship": "Open work instantiates leanXMSS as a SyncSignatureAlg with correctness and SY-SUF-CMA. Here the statement is scheme-generic over SyncSignatureAlg and supplies the same-message reuse pair such an instantiation's SUF argument can consume; no XMSS instantiation is claimed."
+    },
+    {
+      "reference": "VCVio SyncSignatureAlg burned-epoch guessing spectrum (open PR #5179)",
+      "relationship": "Open work prices guessing a burned epoch. Here the epoch is the forgery's own recorded epoch and the conclusion is a distinct-valid-signature pair, not a guessing probability."
+    }
+  ],
+  "research_direction": "Synchronized hash-based signatures (SY-UF-CMA), same-message strong forgery and one-time epoch reuse extraction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Upstream proves the signing oracle preserves successful-history invariants (runWithSigningOracle_preserves_successfulHistorySatisfies) and defines strong validity/freshness, and closed work prices the SUF/EUF advantage gap as a same-message mass; neither extracts, from a reachable strongly valid outcome, the pair of distinct verifying signatures at one epoch that a one-time-key reuse argument consumes, under signer support correctness at generated keys. This is that extraction as a single theorem. Three-gate search 2026-12-27: research-branch submissions tree (1663 slugs) has no same-message-reuse-extraction slug (nearest sync-suf-euf-malleability-gap, vcvio-sync-signature-suf-euf-gap-exact); GitHub PR search in MuncleUscles/post-quantum-signatures for runWithSigningOracle_preserves and synchronized same-message extraction returned 0, strongValid with history returned only closed #3220/#2304/#4754 advantage-gap frontiers; SyncSignatureAlg returned open #5256 (leanXMSS as synchronized scheme) and #5179 (burned-epoch guessing), both disclosed; local specs contain no sync slug."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-sync-suf-same-message-reuse-extraction.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-sync-suf-same-message-reuse-extraction.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the same-message SUF reuse extraction for SyncSignatureAlg by composing runWithSigningOracle_preserves_successfulHistorySatisfies instantiated at verification with strongValid/strongFresh on a reachable interaction outcome; no self-defined declarations in the root; no sorry/native_decide/bv_decide/simpa, no bare simp and no scoped notation."
+  },
+  "limitations": "Support-level statement: it assumes signer support correctness at generated keys (every returnable signature verifies), which probabilistic completeness with positive error does not by itself supply, and it covers only the same-message case where the epoch history recorded a successful answer; a same-message win after a failed first request, and any advantage bound, still need the scheme-specific argument. Turning the extracted pair into a hardness contradiction needs the one-time encoding extraction for the scheme at hand."
+}
