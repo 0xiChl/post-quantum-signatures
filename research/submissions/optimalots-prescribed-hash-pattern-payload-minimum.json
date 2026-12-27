@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "kind": "lemma",
+  "problem": "post-quantum-signatures",
+  "title": "Minimum disclosure for prescribed hash sets in whole-word OptimalOTS DAGs",
+  "research_direction": "OptimalOTS whole-word DAGs: signature size at a fixed set of verifier hash nodes per index",
+  "claim": "Fix a whole-word OptimalOTS graph within the key generation budget. Let H and T be exactly its hashes and sources. At each valid index prescribe a set P of hash nodes containing the root, a signature cap b <= 5504 bits and a verification cap c in compressions. Walk backwards from the root, stopping at hashes outside P. Let D be the nodes reached excluding those stops. For each h in H outside P, let U(h) be the distinct nodes in D with parent h. Write bits(S) for the sum of node lengths in S. Set L = bits(D intersect T) + sum over h in H outside P of min(256, bits(U(h))). Set C = 1 + sum of nodeCost over P. Pattern.result proves that a Scheme on this graph can evaluate exactly the prescribed hashes during reconstruction and meet both caps at every index if and only if P is contained in D, 128 + L <= b and C <= c at every index. When feasible, disclose the sources in D. For each hash h outside P, disclose U(h) if it costs less than 256 bits and h otherwise. This family attains the minimum signature length 128 + L and verification cost C at each index.",
+  "novelty": "Fixing the hashes leaves freedom to move disclosures across deterministic nodes. Pruning a cut while preserving every evaluated node can miss the minimum. For example, let 0 be a source, 1 hash 0, and 2 hash 1. Node 3 selects the low half of 1. Nodes 4 and 5 separately select the low half of 2. Node 6 concatenates [0,3,3,4,5] and root 7 hashes 6. For P = {7}, disclosing {6} costs 640 payload bits and admits no legal proper subset. The minimum is 512 bits at {0,2,3}. Node 3 costs once, while 4 and 5 together tie the cost of hash 2. For P = {1,7}, the minimum falls to 384 bits at {0,2}. To handle shared inputs, the proof maximizes the size of a node set containing P but no sources or excluded hashes. Every parent outside the set must be covered within the original payload budget. In this cover, replacing a concatenation by its distinct parents never costs more. At maximality, if an excluded hash is not paid for, each of its users in D must be paid for and have that hash as its only parent. This makes the charges disjoint, so the local minima add up to a global lower bound.",
+  "limitations": "The graph and prescribed hash sets are fixed. The theorem concerns Scheme.verifyCost for valid indices and matching payload lengths. It gives no new compression record and does not prove that changing cuts preserves arbitrary payloads, oracle inputs or security. In the pinned one-time model the profile at the minimum is (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = ((128 + L)/8 <= 688, C compressions, unmodeled, at most 2^20 index compressions, 1). The signing budget is model context, not a new signing bound. Neither q_s = 2^16 nor q_s = 2^20 applies. No FORS or FORS+C predicate is used.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Dag.lean",
+      "relationship": "Defines the root walk, disclosure length and Scheme obligations. The result uses the verifier cost at lines 241-257 without changing the signature format."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/WholeWords.lean",
+      "relationship": "Lines 25-35 restrict deterministic nodes to fixed words, concatenations and direct hash halves. This restriction makes the independent choices possible."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7569b490f70f99b4e8fc715ba60d2c18813a8c80/research/artifacts/optimalots-split-cut-frontier.json",
+      "relationship": "CutFrontier.exact_frontier reduces joint budgets to a network with mandatory evaluations. It allows extra hashes and does not give a sum formula for an exact hash set."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7569b490f70f99b4e8fc715ba60d2c18813a8c80/research/artifacts/optimalots-cut-price-frontier.json",
+      "relationship": "CutPrices.result minimizes a weighted sum over legal cuts. Here the verifier must evaluate specified hashes and no others, even if a different set would cost less."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7569b490f70f99b4e8fc715ba60d2c18813a8c80/research/artifacts/optimalots-signature-size-source-floor-exact-frontier.json",
+      "relationship": "Bounds a given cut by its visited sources. The new minimum also accounts for hashes or their users, and uses a walk determined by P alone."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7569b490f70f99b4e8fc715ba60d2c18813a8c80/research/artifacts/wholewords-word-aligned.json",
+      "relationship": "Proves word alignment and a 42-word payload ceiling. It does not determine how many words a prescribed hash set requires."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7569b490f70f99b4e8fc715ba60d2c18813a8c80/research/artifacts/ots-whole-word-conditional-code.json",
+      "relationship": "Counts distinct word functions for recovery with side information. The native verifier instead reads complete node values and charges separate nodes even when their words agree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7569b490f70f99b4e8fc715ba60d2c18813a8c80/research/artifacts/optimalots-whole-word-93.json",
+      "relationship": "Proves a worst-case compression lower bound under security. The present result tests prescribed reconstruction choices against the signature cap before any security analysis."
+    }
+  ],
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-prescribed-hash-pattern-payload-minimum.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-prescribed-hash-pattern-payload-minimum.json --lean with the pinned Policy v7 verifier and Lean 4.36.0. The bundle selects Pattern.result."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The contribution is the exact payload formula for prescribed reconstruction hashes and the proof that one family of cuts attains it. The proof uses a maximal cover to derive disjoint charges from the whole-word rules. OptimalOTS supplies the graph and cost definitions. The cited cut and coding results are comparisons, not proof dependencies. No priority is claimed for general minimum cut methods."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the prescribed hash set criterion, proved the lower bound and attaining cut family in Lean 4, and verified all proof obligations with AI assistance."
+  }
+}
