@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio consistent partial Merkle tree root-presence exact frontier: absent root iff entirely absent tree, root-only sharpness (formal)",
+  "claim": "Exact root-presence frontier for pinned VCVio PartialTreeConsistent partial Merkle trees, the partial trees a Merkle extractor reconstructs from a hash oracle in hash-based signatures. For every node relation G and node encoding, a consistent partial tree has absent root label if and only if it is the entirely absent populateDown tree; consequently any present leaf forces a present root. This is sharp downward: for every G, node encoding and root label r there is a consistent root-only tree with root r and every leaf absent. Presence propagates upward through a consistent partial tree but never downward, so an extractor that recovers no root label has recovered nothing at all, while a recovered root alone certifies no leaf.",
+  "novelty": "Upstream proves a present leaf in a consistent tree yields a complete labelled path with checks, and that the entirely absent tree and resolver-reconstructed trees are consistent. It does not characterise absent-root consistent trees. Prior track items price labelled path logs, tree-log maxima and resolver lex-least choice; none proves the iff that absent root forces the entirely absent tree, with root-only sharpness showing presence never propagates downward.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio CryptoFoundations/MerkleTree/LabelledPath.lean (PartialTreeConsistent, PartialTreeConsistent.readPath, partialTreeConsistent_none, partialTreeConsistent_treeWith)",
+      "relationship": "Defines consistency, proves present-leaf labelled paths and consistency of absent/resolver trees; states no absent-root characterisation."
+    },
+    {
+      "reference": "Merged merkle-labelled-path-log and labelled-path tree-log maximum items; ordered-resolver lex-least item",
+      "relationship": "Path-log injectivity/length, tree-log maximum and resolver choice; none characterises when a consistent partial tree is entirely absent."
+    }
+  ],
+  "research_direction": "Hash-based signatures: Merkle extraction, consistent partial trees, root-presence propagation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original absent-root iff composed from the pinned PartialTreeConsistent clause by induction on the partial tree, with root-only sharpness; duplicate search recorded in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-partial-tree-consistent-root-presence-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission with --lean. Local: lean --trust=0 exit 0, no axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the cache identifiability iff via exact one-query separation masses, and prepared the formal bundle."
+  },
+  "limitations": "Consistency is the pinned PartialTreeConsistent predicate for an arbitrary node relation G; the frontier concerns presence/absence of labels, not correctness of present labels against a concrete hash function, which the labelled-path checks govern."
+}
