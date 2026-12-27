@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "SXDH exact frontier: perfect distinguisher on each side iff that side's generator is nonzero",
       "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield AddCommGroup.toAddCommMonoid XDH.Adversary HSMul.hSMul SMulZeroClass.toSMul AddZero.toZero AddZeroClass.toAddZero AddMonoid.toAddZeroClass SubNegMonoid.toAddMonoid",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5121-f06e856c78a4-af386e5b9420.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52054851721",
-      "updatedAt": "2026-12-27T06:10:16.954Z",
+      "updatedAt": "2026-12-27T06:10:23.373Z",
       "commentId": 8101949902,
       "githubAuthorId": 354909917,
       "prCreatedAt": "2026-12-26T19:56:21Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T06:10:23.373Z"
     },
     {
       "id": "pr-5119-31c833e9f25d-e681b46bc57f",
