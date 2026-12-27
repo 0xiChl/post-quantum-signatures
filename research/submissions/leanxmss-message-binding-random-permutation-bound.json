@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanXMSS message binding in leanVM's random-permutation model: one signature for two messages wins with probability at most ((q+452)(2q+905)+1)/2^128",
+  "claim": "LeanXmssMbx.result (Lean 4.36.0, Policy v7, no dependencies; leanVM b813e679's Statement.LeanXmss, Statement.RandomPermutation and Common modules imported unchanged). Message binding (BUFF MBS) of the pinned leanXMSS in the track's random-permutation model: for every q and every adversary that makes at most q calls of pi and pi^-1 on every path (QueryCostAtMost, permutationCallCost) and outputs a public key, a signature and two messages, the probability, against the lazily sampled permutation of the Keccak-f[1600] state (Statement/RandomPermutation.lean L68-L115), that the messages differ and leanXMSS's verifier Verification.verify (Statement/LeanXmss.lean L305-L317) accepts the signature for both is at most ((q + 452)(2q + 905) + 1) / 2^128, about q^2 2^-127. The two verifications run over the same permutation and their calls are the game's, not counted in q. So any message-binding break, with equal or with distinct message digests, needs about 2^62.5 Keccak calls for success 1/4; #568's attack succeeds with probability 3/4 at 2^74.\nProof: (i) a random-oracle bound for the hash-query verifier (Common/WithHash.lean L223): a lazy random oracle whose ordered log flags a fresh answer whose 128-bit truncation repeats an earlier truncation or equals the chain-value window (bytes 32-47) of an earlier input or of its own input. The flag has probability at most N(2N+1)/2^128 after N = q + 452 queries, and on an unflagged log two accepting verifications of different messages are impossible: equal digests are a message-hash collision; distinct codewords differ at some chain, and then the recovered chain ends, the leaves or the tree nodes collide, or the chain walk returns to its start, which the log order forbids. (ii) leanVM's transfer from the random-oracle game to the permutation game (Common/Signature.lean rpm_le_romB L558, sponge indifferentiability, (q + 3616)^2/2^509), with the statement's verifier equal to the hash-query one (Common/AdvBudget.lean L196).",
+  "novelty": "New:\n1. The first proved bound on full message binding of the pinned leanXMSS. #568 bounds only the equal-digest route; its limitations say \"a break with two distinct digests would need the WOTS+C chains and the Merkle path to map two codewords to one root, which this record does not bound\". This bound covers both routes in one game.\n2. The distinct-digest route priced in the game: each collision (message hash, chain step, leaf, tree node) is a pair of entries of the random oracle's own log of the run, both verifications' queries included. #2589 (rejected) located this route deterministically with collision witnesses not tied to the execution; here no collision appears in the statement.\n3. The chain-cycle case (a signature value that returns to itself along its chain), excluded by the time order of the log.\nReused: leanVM's random-oracle-to-permutation transfer (rpm_le_romB, romAdvOf, forgeryGame_cost; the proof of stronglyUnforgeable_of_romBoundAdv repeated with a quadratic bound), prEvent_run_bad_le, the hash-query verifier, its equality with the statement's and its cost bound, Common.Codec byte lemmas, all imported. The partial-table run and the logged hash step follow credited #4302, adapted.",
+  "limitations": "The bound is quadratic, from a generic count of collisions in the log; it is not tight against #568's equal-digest bound (about q^2 2^-146) or its attack, and a sharper bound for the distinct-digest route would need the time order of each collision pair. It is a property against a malicious signer (message binding), not unforgeability. Keccak-f[1600] is modelled as a random permutation; classical adversaries only. The adversary chooses the key; key binding is not covered (#558 shows leanXMSS does not bind keys). The constants 452 (hash queries of the two verifications) and 3616 (their permutation calls, in the transfer term) are worst-case counts.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean#L305-L317",
+      "relationship": "leanVM's leanXMSS verifier, imported unchanged; the game verifies with it, over the lazy permutation of Statement/RandomPermutation.lean L68-L115."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/Signature.lean#L541-L581",
+      "relationship": "leanVM's random-oracle game and its transfer to the permutation model (prob_romExperiment, rpm_le_romB), with Common/AdvBudget.lean and Common/Prob.lean, imported and used by name."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/568",
+      "relationship": "misaka-eth, credited: leanXMSS is not message-bound (birthday attack at about 2^72.5 calls) and the equal-digest route bounded; its limitations name the distinct-digest route this record covers. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2589",
+      "relationship": "filipmm, rejected: a deterministic location of the distinct-digest route with collision witnesses not tied to the execution. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4302",
+      "relationship": "misaka-eth, credited: leanSPHINCS exclusive ownership in the same random-oracle style; its partial-table run and logged hash step are adapted here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1070",
+      "relationship": "gqzy1, credited: quantum query thresholds for the two message-binding routes under an assumed search bound; no game bound. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5239",
+      "relationship": "Mojtabaa09, closed at the Lean check: a random-oracle key-and-message binding bound for the other 160-bit leanVM Spec, not the pinned Statement.LeanXmss. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/558",
+      "relationship": "misaka-eth, credited: leanXMSS does not bind keys; this record bounds messages only, under one key. Not used."
+    }
+  ],
+  "research_direction": "Security bounds for the pinned leanXMSS and leanSPHINCS in leanVM's random-permutation model beyond SUF-CMA: message binding and non-repudiation",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/568",
+        "title": "leanXMSS is not message-bound",
+        "authors": [
+          "misaka-eth"
+        ],
+        "relationship": "Its limitations name the distinct-digest route of message binding as unbounded.",
+        "priority_evidence": "Credited on the research branch before this contribution."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/Signature.lean",
+        "title": "Common.Signature and Common.AdvBudget",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Supplies the random-oracle game and its transfer to the permutation model.",
+        "priority_evidence": "Policy v7 pins leanVM b813e679 before this contribution."
+      }
+    ],
+    "discovery_basis": "PR titles and bodies of every state up to #5333 and the credited records were searched on 2026-12-27 for message binding, two messages, distinct digests and non-repudiation: no record or open PR bounds full message binding of the pinned leanXMSS."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-message-binding-random-permutation-bound.json",
+    "reproduce": "Run pnp check research/submissions/leanxmss-message-binding-random-permutation-bound.json --lean on the pinned Policy v7 verifier. The selected theorem is LeanXmssMbx.result; its parts are romBound, rom_eq, bad_le, romGame_cost, win_bad, det and game_eq."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Claude Opus agents working for the submitter designed the game, the logged random oracle and the case analysis and proved the theorem in Lean."
+  }
+}
