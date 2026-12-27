@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact positivity frontier of pinned salted Merkle extraction error bound (formal)",
       "targets": "Preorder.toLT PartialOrder.toPreorder ENNReal.instPartialOrder ENNReal.instZero SaltedMerkle.extractErrorBound ENNReal",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5182-b19866ec43a9-a4fe11273ead.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52071870574",
-      "updatedAt": "2026-12-27T10:09:02.593Z",
+      "updatedAt": "2026-12-27T10:09:08.410Z",
       "commentId": 8107892856,
       "githubAuthorId": 279905927,
       "prCreatedAt": "2026-12-27T00:48:10Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T10:09:08.410Z"
     },
     {
       "id": "pr-5174-3552f76c9bcb-70d52faacd18",
