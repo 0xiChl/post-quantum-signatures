@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Characterize exactly which cached EthLib XMSS proof parts preserve all ordered merges within input byte budgets",
+  "claim": "MergeBasis.result characterizes a retained subcatalogue of accepted parts. It supports every original reusable merge plan with the same ordered statements, no greater sum of input proof sizes and an accepted native merged proof iff it retains an equal batch and equal size representative of every essential part.",
+  "novelty": "Rank is statement count plus proof size. A part is essential when no plan of strictly lower ranked parts reproduces its batch within its byte budget. Descent replaces all dispensable parts simultaneously even when their original replacements were deleted. Necessity uses singleton plans and a rigidity argument: a replacement with any nondecreasing rank component forces identical ordered statements and equal byte size there, even with zero-cost empty parts.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean#L110-L119",
+      "relationship": "Requires acceptance of merged proofs for concatenated statement arrays."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2158",
+      "relationship": "Native composition and regrouping. This asks which inputs must remain available under per-plan budgets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4079",
+      "relationship": "My compiler preserves the output of a fixed tree with minimal stack space. Here a whole catalogue changes and merged bytes can change."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4726",
+      "relationship": "My dictionary reuses individual signatures. Here each item is an indivisible aggregate proof for an ordered block."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3963",
+      "relationship": "My merger synthesis changes the prover. Here the prover stays fixed and only its input parts change."
+    }
+  ],
+  "research_direction": "Cache compaction for the ordered statement concatenation required by EthLib XMSSProver.MergeSoundOn",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean#L110-L119",
+        "relationship": "Requires acceptance of merged proofs for concatenated statement arrays.",
+        "title": "EthLib XMSSProver.MergeSoundOn",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2158",
+        "relationship": "Native composition and regrouping. This asks which inputs must remain available under per-plan budgets.",
+        "title": "EthLib leanXMSS aggregator composition: batch prove-then-merge, regrouping invariance, soundness transfer, joint prover frontier",
+        "authors": [
+          "Jodians"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4079",
+        "relationship": "My compiler preserves the output of a fixed tree with minimal stack space. Here a whole catalogue changes and merged bytes can change.",
+        "title": "Byte-optimal stack compilation for ordered EthLib XMSS proof merges with exact output preservation",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4726",
+        "relationship": "My dictionary reuses individual signatures. Here each item is an indivisible aggregate proof for an ordered block.",
+        "title": "Minimum reusable XMSS reply dictionary preserving every ordered prover witness and native aggregate acceptance",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared native ordered merge semantics with composition, stack compilation, reusable signature dictionaries and merger synthesis."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merge-basis.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/merge-basis.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa developed the rank criterion, simultaneous replacement and necessity proofs, native aggregate transfer and finite checks."
+  },
+  "limitations": "Finite preverified catalogue, reusable parts, one native merge call and the MergeSoundOn assumption. Input proof bytes count per occurrence. The theorem gives a retention criterion, not an efficient selection algorithm. It need not preserve proof bytes, output size, latency or peak memory. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
