@@ -21,13 +21,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-5263-5432ca924885-4872697d65bc",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-2246-b6fa7ad3f97b-912c0e2e7ee3",
+            "points": "62",
+            "reason_excerpt": "The downstream proof uses #2246's results in its proof body, in both the lower and the upper bound. The lower bound uses leaves_mem, firstBlock and its byte lemmas (with #623's layers_mem, spot_injective and address_of_state) to count the 221 walk inputs and the 3 leaf-compression first blocks as distinct. The upper bound uses walk_gen, ots_split, sigStar and encState/blockState to show the walk part of the attaining run has at most 224 distinct inputs. The walk's 224 inputs are nearly half of the 490 total, so this is a main component and not a decorative citation. The downstream work still a",
+            "reason_hash": "1553e5c892d95e0241b15d84140c1f906579f19dbf9c2a5f4a6fcc0bb9900f06"
+          }
+        ],
+        "reason": "One eligible dependency, #2246, has verified, substantive proof-body reuse of its walk-count lemmas and attaining-signature construction in both bounds of the downstream theorem. That is more than routine infrastructure, but the downstream record adds its own new H_msg, FORS and overlap analysis, so impact is band 2. Self reuse and cross-identity reuse are treated identically, and the allocation stays within the three-band ceiling. The rest of the reserve is not spent."
+      },
       "dependencies": [
         "pr-2246-b6fa7ad3f97b-912c0e2e7ee3"
       ],
       "report": "reports/pr-5263-5432ca924885-4872697d65bc.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52131236542",
-      "updatedAt": "2026-12-27T17:25:49.025Z",
+      "updatedAt": "2026-12-27T17:25:57.042Z",
       "commentId": 8115809144,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-27T08:21:51Z",
