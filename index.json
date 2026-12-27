@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Exact 490 distinct Keccak-f inputs of a whole leanSPHINCS verification (H_msg, FORS, hypertree), attained by an involutive permutation (formal)",
       "targets": "LeanVM.Semantics.KeccakState Sphincs.PublicKeyFields HashSig.Message Sphincs.SignatureFields Sphincs.Verification.verifyFields Function.Involutive lambda IsLeast",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,7 +22,7 @@
       ],
       "report": "reports/pr-5263-5432ca924885-4872697d65bc.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52131236542",
-      "updatedAt": "2026-12-27T17:08:27.563Z",
+      "updatedAt": "2026-12-27T17:08:46.586Z",
       "commentId": 8115809144,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-27T08:21:51Z",
