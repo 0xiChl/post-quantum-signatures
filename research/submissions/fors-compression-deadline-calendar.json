@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "Exact fixed-lane admission for leanSPHINCS FORS compression deadlines",
+  "claim": "For the pinned 24-tree leanSPHINCS FORS verifier, a fixed-lane calendar with separate secret and sibling arrival times can feed four consecutive compressor blocks exactly when some four-phase lane grid passes Hall's condition. The grid assignment preserves every word release and the exact native root field at each read. At compressor start tick 19 with all words initially ready, exactly 23 tree lanes are necessary and sufficient.",
+  "novelty": "The earlier common-deadline admission theorem uses one backward anchor. The critical-path FORS result establishes staggered compressor deadlines and permits migration. The new step rounds each lane to the phase of its own latest-finishing tree. The deadline spread is shorter than a tree's 11 ticks, so rounding preserves releases and separates jobs, while all nonfinal jobs meet every phase deadline. Matching then decides feasibility over these phase grids.",
+  "limitations": "The model has unit permutation ticks, a dedicated compressor, contiguous tree execution on a single lane, and externally supplied word availability. The result counts tree lanes and gives a mathematical admission test. Hardware throughput, memory traffic, clock timing, and gas were not measured.",
+  "research_direction": "Proof-friendly resource scheduling for hash-based signature verification",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4700",
+      "relationship": "helvb proved word-release-aware lane admission for one common root deadline."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2870",
+      "relationship": "alaminvyn proved the pinned block deadlines and the earliest-finish width and migration bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/630",
+      "relationship": "Lord-Bogdanoff proved an exact block-pipelined deadline in a whole-verifier scheduling model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/602",
+      "relationship": "using-system proved pure streaming FORS compressor equivalence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3832",
+      "relationship": "kirilaa applied interval Hall to a fixed pool of XMSS reservations."
+    },
+    {
+      "reference": "https://cs.uwaterloo.ca/~alopez-o/files/AFAfMSPwJoEPT_2011.pdf",
+      "relationship": "López-Ortiz and Quimper give a general equal-duration scheduling algorithm."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "Pinned leanSPHINCS specification",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "The root theorem uses its native tree recovery, ordered serialization and FORS recovery.",
+        "priority_evidence": "Policy v7's pinned leanVM signature target."
+      }
+    ],
+    "discovery_basis": "Combine simultaneously the native compressor deadlines and arbitrary word arrivals using per-lane rounding and a matching certificate."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-compression-deadline-calendar.json",
+    "reproduce": "Check ForsCompressionDeadlineCalendar.result using the pinned Policy v7 Signatures verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Formalized the per-lane grid normalization, Hall admission test, byte-read refinement and sharp lane bound for tick 19. Prior work is credited above."
+  }
+}
