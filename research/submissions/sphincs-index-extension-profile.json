@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Which leanSPHINCS index batches can grow to prescribed middle and top key counts?",
+  "claim": "Starting from any fixed set of pinned leanSPHINCS indices with s indices, m middle keys and t top keys, an extension with N indices, M middle keys and T top keys exists exactly when t ≤ T ≤ 1024, M ≤ 256 T, N ≤ 256 M, m + (T minus t) ≤ M and s + (M minus m) ≤ N. Keys are the native pairs of treeOfIndex and leafOfIndex at layers one and two. The starting set itself must be preserved.",
+  "novelty": "A batch generator can request exact signature test coverage with a fixed corpus. Occupied counts are sufficient state even when the retained indices are very uneven. One has to extend the two occupied parent sets compatibly. I show that after picking any larger prescribed parent set, adding one representative for each fresh parent leaves every intermediate child count attainable. Applying the lifting argument twice, with native bounded-index recovery, handles arbitrary pinned leaves. Separate layer capacity bounds would miss the cost of opening new groups.",
+  "research_direction": "Exact planning for leanSPHINCS hypertree index sets",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3964",
+      "relationship": "Proves native key fibers and coordinate ranges. Our result lifts occupied sets in reverse while retaining all existing leaves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5086",
+      "relationship": "Optimizes repeated pair counts by balancing requests. The initial set here is fixed, can be irregular, and there are no duplicate leaves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4692",
+      "relationship": "Prices the two image sizes for an existing set. This solves the inverse extension question with both target sizes prescribed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4879",
+      "relationship": "Counts siblings shared by a pair. The input here is a whole retained batch."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/464",
+      "relationship": "Counts unrestricted SLH-DSA occupancy profiles without an immutable starting set. Here we impose inclusion of the entire original index set."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/559",
+      "relationship": "Realizes prescribed prefix traces under relabeling restrictions. We specify target counts only and extend a fixed subset without moving any index."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3662",
+      "relationship": "Schedules top-key disjoint rounds. We permit shared keys and hit two exact image sizes at once."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "Pinned leanSPHINCS index projections",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Uses the 8,8,10 layer geometry and native projections.",
+        "priority_evidence": "Public revision b813e6792f81be77b6b6bef8baae539a0426fe48 pinned in the track policy."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation and public research related to Exact planning for leanSPHINCS hypertree index sets. No priority is claimed for the underlying mathematical tools. The prior-art search is limited by public indexing and terminology."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sphincs-index-extension-profile.json",
+    "reproduce": "Run pnp check research/submissions/sphincs-index-extension-profile.json --lean with the pinned policy. Select KeyGrowth.extend."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6"
+    },
+    "contributions": "AI-assisted research with OpenAI Codex. Codex drafted the theorem and proof. Separate Codex sessions performed technical reproduction and a prior-art assessment."
+  },
+  "limitations": "Distinct 26-bit index sets only. No control of a real signer index distribution is assumed. No statement about key safety, key generation, or the ability to force messages to hash to particular indices. The extension is for test fixtures and coverage planning."
+}
