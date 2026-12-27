@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned QuantumFoundations CPMap dual exact: STP iff Hermitian dual defect PSD, positivity/CP/channel duality iff (formal)",
+  "claim": "Exact Schroedinger/Heisenberg duality frontier for pinned QuantumFoundations CPMap (QuantumFoundations@5ecbeec2, Quantum.dualMap, IsSTP, IsPositiveMap, IsCPMap, IsTP) in Lean 4.36.0. For every finite register index type and every linear map Phi on complex matrices, with no further hypotheses: (1) Phi is sub-trace-preserving on PSD inputs if and only if the Hermitian defect 2*1 - (dualMap Phi 1 + (dualMap Phi 1)^H) is positive semidefinite, so trace nonincrease detects exactly the Hermitian part of the dual unital defect and the skew-Hermitian part is invisible; (2) Phi is a positive map iff its trace dual is; (3) Phi is completely positive iff its trace dual is; (4) dualMap is an involution reversing composition, and Phi is a channel (completely positive and trace-preserving) iff its dual is completely positive and unital. Normative basis: QROM unforgeability arguments move adversary-register channels between the Schroedinger and Heisenberg pictures; upstream proves only one direction each (dual of positive/CP is positive/CP, TP iff dual unital) and states no sub-trace-preserving criterion, while clauses (1)-(4) give the exact two-sided classification.",
+  "novelty": "Uncovered CPMap duality direction, by fresh three-gate search 2026-12-27: 1629 credited slugs (cpmap/dual-stp zero, slug absent), bricks index 1557 (CPMap, dualMap, IsSTP, IsCPMap, IsPositiveMap, subunital all matched 0), and 5176 PR titles+bodies open+merged+closed plus code search (CPMap and dualMap code zero; nearest open #5115 Heisenberg POVM pullback, #5132 Petz recovery, #5137 local-instrument partial trace, all different statements). The two scouted candidates were rejected on this search: unitaryChannel global-phase fibre is the routine generalisation of closed #5095 identity iff scalar phase, and PartialTrace is occupied by open #5137. Upstream proves one-way dual positivity/CP and TP iff dual unital; the exact STP Hermitian-defect criterion and the two-sided positivity/CP/channel duality classification are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/CPMap.lean",
+      "relationship": "Pinned upstream dualMap, IsSTP, IsPositiveMap, IsCPMap definitions with one-way dual positivity/CP and TP iff dual unital. No STP criterion and no two-sided duality classification."
+    },
+    {
+      "reference": "post-quantum-signatures PR #5115 (open)",
+      "relationship": "Heisenberg POVM pullback through positive TP channels using dualMap. Different statement: effect pullback and Born preservation, no STP or positivity/CP duality iff."
+    },
+    {
+      "reference": "post-quantum-signatures PR #5132 (open)",
+      "relationship": "Petz recovery support frontier using the CPMap layer. Different family: recovery-map zero/trace classification, not dualMap duality."
+    },
+    {
+      "reference": "post-quantum-signatures PR #5095 (closed)",
+      "relationship": "UnitaryChannel PSD reflection, identity iff scalar phase, trace-norm invariance. Different family; its scalar-phase identity case is why the scouted global-phase fibre candidate was rejected as a routine generalisation."
+    },
+    {
+      "reference": "post-quantum-signatures PR #5137 (open)",
+      "relationship": "Local-instrument partial-trace commutation law. Different family and the reason the scouted PartialTrace candidate was rejected as occupied."
+    }
+  ],
+  "research_direction": "QuantumFoundations CPMap trace duality: exact STP/positivity/CP/channel classification for QROM register channels",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/CPMap.lean",
+        "title": "QuantumFoundations CPMap (pinned)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned anchor module supplying dualMap, dual_spec, IsSTP, IsPositiveMap, IsCPMap, IsTP and the one-way dual positivity/CP lemmas used in the proof.",
+        "priority_evidence": "Policy v7 pin QuantumFoundations@5ecbeec2; file compared byte-identical to the pinned commit on 2026-12-27."
+      },
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/ForMathlib/Analysis/Matrix/PosSemidef.lean",
+        "title": "QuantumFoundations ForMathlib PosSemidef trace pairing (pinned)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned trace-pairing characterisation of positive semidefiniteness used for the exact sub-trace-preserving Hermitian-defect criterion in clause (1).",
+        "priority_evidence": "Policy v7 pin QuantumFoundations@5ecbeec2; file compared byte-identical to the pinned commit on 2026-12-27."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-27: 1629 credited slugs via recursive research tree at tip b7836c6e, bricks index 1557 with CPMap/dualMap/IsSTP/IsCPMap/IsPositiveMap/subunital all zero, 5176 PR titles+bodies open+merged+closed and code search zero for CPMap/dualMap/IsSTP; scouted unitaryChannel phase fibre and PartialTrace candidates rejected against closed #5095 and open #5137."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-cpmap-dual-stp-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quantumfoundations-cpmap-dual-stp-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search after rejecting the scouted unitaryChannel and PartialTrace candidates against closed/open neighbours; proved the exact CPMap dual STP/positivity/CP/channel classification in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Finite register index type as in the pinned module; exact duality classification only, no concrete signature scheme bound. No milestone claimed."
+}
