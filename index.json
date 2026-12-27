@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned EthLib one-call permutation hash: exact collision/preimage advantage trichotomy (0, between, 1) and encode-injectivity necessity",
       "targets": "EthLib.Cryptography.LazyPermutation.collisionAdvantage EthLib.Cryptography.LazyPermutation.PermComp PFunctor.FreeM.instPure OracleSpec.toPFunctor OracleSpec.instHAddSum EthLib.Cryptography.LazyPermutation.PermSpec ENNReal.instOne",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5241-ea83bd16646a-660198b26d3f.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52104518618",
-      "updatedAt": "2026-12-27T15:16:40.196Z",
+      "updatedAt": "2026-12-27T15:16:47.908Z",
       "commentId": 8113701955,
       "githubAuthorId": 280220303,
       "prCreatedAt": "2026-12-27T06:18:43Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T15:16:47.908Z"
     },
     {
       "id": "pr-5240-87545c4e1774-3cd7f3995aa9",
