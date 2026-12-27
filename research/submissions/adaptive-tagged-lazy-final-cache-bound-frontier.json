@@ -1,0 +1,59 @@
+{
+  "attribution": {
+    "contributions": "Statement and Lean proof: adaptive final-cache probability bound for EthLib's tagged lazy permutation oracle (OracleComp induction, unique-answer telescoping).",
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "claim": "AdaptiveTaggedLazy.result: for a finite type A (N = FinEnum.card A), arbitrary tags fwd/inv, ANY adaptive computation oa : PermComp A alpha (coins plus forward/inverse permutation queries chosen from earlier answers), a starting tagged cache c whose untagged form is a partial bijection of size m, and a named final tagged cache d, the probability that simulating oa against unifSpec.passthrough + taggedLazyPermOracle fwd inv from c ends with final cache exactly d is at most ((N-m).descFactorial (d.length-m))^-1 in ENNReal when d extends c (d = new.reverse ++ c for some new), and exactly bounded by 0 otherwise. Adaptivity and coins cannot beat the non-adaptive transcript mass; merged #4130 shows the bound is attained by the deterministic query list, so the adaptive bound is sharp.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/adaptive-tagged-lazy-final-cache-bound-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/adaptive-tagged-lazy-final-cache-bound-frontier.json --lean against Lean 4.36.0 with the pinned EthLib/VCVio stack; theorem AdaptiveTaggedLazy.result, axioms propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Upper bound only: attainment/sharpness is the deterministic-list equality of merged #4130, not reproved here. Classical lazy permutation on a finite type with partial-bijection starting cache; no QROM/compressed-oracle bound, no signing/programming oracle, and the final cache (not the answer transcript alone) is the observed event. Tags fwd/inv are arbitrary and need not be distinct.",
+  "novelty": "Merged #4130 proves the exact transcript probability 1/(N-m)_fresh for a deterministic non-adaptive query list and states verbatim in limitations that adaptive adversaries whose next query depends on earlier answers are not modelled. This closes exactly that limitation: the same falling-factorial mass is an upper bound for every adaptive PermComp computation with coins. Mechanism is new: induction on OracleComp, coin/cached steps leave the cache unchanged, and at a fresh step at most one uniform answer (the head chronological new pair, tag included) keeps the named final cache reachable, so the factors telescope. Nearest neighbours: #4130 (non-adaptive equality), #3779 (tag provenance, support-level only, no probability bounds), #3743 (extension census, no oracle transcripts), #3305 (leanVM lazyRandomPermutation sampler, different model).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4130",
+      "relationship": "Credited exact non-adaptive tagged lazy permutation transcript probability; its limitations explicitly exclude adaptive adversaries, which this bound closes. Sharpness witness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3779",
+      "relationship": "Credited tag provenance laws of taggedLazyPermOracle; support-level only, no probability bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3743",
+      "relationship": "Credited lazy-permutation extension census; no oracle transcripts or adaptive computations."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Limitations mining of credited #4130 (adaptive case explicitly unmodelled), finisher probe 2026-12-27: upper-bound form over arbitrary upstream PermComp avoids any self-defined strategy predicate; unique-answer telescoping at fresh steps.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4130",
+        "title": "Exact non-adaptive tagged lazy permutation transcript probability",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "Credited exact non-adaptive transcript mass; limitations explicitly exclude adaptive adversaries, which this bound closes.",
+        "priority_evidence": "Limitations mining: adaptive case explicitly unmodelled in #4130; double collision over credited/open corpus plus gh closed search found no adaptive tagged final-cache record."
+      },
+      {
+        "reference": "https://doi.org/10.1145/2976749.2978413",
+        "title": "Lazy sampling / random permutation oracle literature",
+        "authors": [
+          "Bellare and Rogaway"
+        ],
+        "relationship": "Classical lazy-sampling background for permutation oracles in signature ROM reductions.",
+        "priority_evidence": "Background only; statement anchors in pinned EthLib taggedLazyPermOracle/PermComp."
+      }
+    ],
+    "mode": "formalization"
+  },
+  "research_direction": "Exact transcript probabilities and query-counting laws for lazy random permutation oracles in post-quantum signature proofs (FKP reductions).",
+  "schema_version": 3,
+  "title": "EthLib tagged lazy permutation: adaptive adversaries cannot beat 1/(N-m)_fresh for a named final tagged cache (formal)"
+}
