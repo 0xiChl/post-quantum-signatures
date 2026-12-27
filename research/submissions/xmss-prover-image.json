@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Decide exact EthLib XMSS prover output membership with a bounded suffix table",
+  "claim": "For fixed aggregate statements and any proposed sequence of entries, ProverImage.image decides whether some ragged signature matrix makes the native prover output that exact byte stream. The right side is a finite right fold with at most one candidate per target suffix per layer. It quantifies over no unknown signatures.",
+  "novelty": "The same target can have several candidate row boundaries. The proof recovers a sufficient row by projecting signatures from the proposed segment, checks it by rerunning the native single-row operation, and retains all feasible residual suffixes. Completeness includes missing rows, excess signatures and empty rows. The codec round trip lifts completeness and soundness to byte equality.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+      "relationship": "Forward zip-min length accounting does not decide the inverse image for a specified ordered byte stream."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2284",
+      "relationship": "Acceptance for supplied rows concerns verification. This result eliminates the input rows for exact prover reproduction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5200",
+      "relationship": "Locating bytes from given rows is the forward problem. Here row sizes, contents and even the number of supplied rows are unknown."
+    }
+  ],
+  "research_direction": "Reconstruction of outputs from ragged XMSS aggregate inputs",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Xmss/ClaimSet.lean",
+        "title": "EthLib.Cryptography.Xmss.ClaimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "The public EthLib source at the policy pin predates this submission.",
+        "relationship": "Uses claimSetEntries and XMSSProver.claimSet. The codec helper adapts the pinned private ClaimSet proof as previously used in #5068. The suffix table and inverse argument are new work here."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation with related open and adjudicated PR titles. The citations describe nearby work identified in that review. No claim of general priority is intended."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-prover-image.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-prover-image.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed this proof for metaremover. Local Lean checks use a subset of pinned declarations with an equivalent decoder termination proof. Full imports require hosted verification."
+  },
+  "limitations": "Inputs to the test are proposed entries. This does not parse arbitrary malformed bytes, test signature validity, count matrices or prove a runtime bound."
+}
