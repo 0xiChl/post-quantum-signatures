@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanXMSS otsSignFrom checkpoint-resume exact frontier: any budget split resumes at trial t+a, deployed 2^32 split",
       "targets": "LeanVM.Semantics.KeccakState HashSig.PublicParameter LeanXmss.LeafIndex HashSig.HashOutput HashSig.Message HashSig.Randomizer LeanXmss.ChainIndex HashSig.Digest LeanXmss.KeyGenerationAndSigning.otsSignFrom NPow.toPow Monoid.toNPow",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5173-9f44a24a38d9-5d2d26698c13.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52064010234",
-      "updatedAt": "2026-12-27T08:57:23.524Z",
+      "updatedAt": "2026-12-27T08:57:30.103Z",
       "commentId": 8107435546,
       "githubAuthorId": 280337100,
       "prCreatedAt": "2026-12-27T00:24:53Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T08:57:30.103Z"
     },
     {
       "id": "pr-5168-d35db6527cf3-a094315da4fe",
