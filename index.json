@@ -16,6 +16,23 @@
       "targets": "ENNReal.instLE DivInvMonoid.toDiv ENNReal.instDivInvMonoid AddMonoidWithOne.toNatCast AddCommMonoidWithOne.toAddMonoidWithOne ENNReal.instAddCommMonoidWithOne PFunctor.FreeM OracleSpec.toPFunctor OracleComp.instEvalDistSemantics",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "150",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "150",
+        "problem": "post-quantum-signatures",
+        "returned_points": "30",
+        "total_award_budgets": "587300",
+        "total_awarded": "584895",
+        "total_impact_points": "8575",
+        "total_initial_points": "576320",
+        "total_note_points": "17700",
+        "total_reserved_points": "2405",
+        "total_returned_points": "105640",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [
         "pr-187-bb91448efb5d-96a66907e6f6",
@@ -23,12 +40,12 @@
       ],
       "report": "reports/pr-5188-f5caeb9fd3e7-300fbea1fe54.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52090922752",
-      "updatedAt": "2026-12-27T10:42:25.770Z",
+      "updatedAt": "2026-12-27T10:42:33.397Z",
       "commentId": 8108220005,
       "githubAuthorId": 32936676,
       "prCreatedAt": "2026-12-27T01:07:08Z",
       "failureKind": "jury-rejection",
-      "needsResume": true,
+      "needsResume": false,
       "decidedAt": "2026-12-27T10:42:25.770Z"
     },
     {
