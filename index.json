@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact EthLib signing-domain frontier: a domain is the domain type spliced with the first 28 fork-data-root bytes (formal)",
       "targets": "EthLib.Consensus.Config EthLib.Consensus.DomainType EthLib.Consensus.Version EthLib.Consensus.Root EthLib.Consensus.Domain EthLib.Serialization.Ssz.Err EthLib.Consensus.computeDomain EthLib.Consensus.computeForkDataRoot lambda thm",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5088-0a19b5dd2504-1fc8d984ca87.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52050041932",
-      "updatedAt": "2026-12-27T03:42:43.891Z",
+      "updatedAt": "2026-12-27T03:42:50.257Z",
       "commentId": 8098048279,
       "githubAuthorId": 280389953,
       "prCreatedAt": "2026-12-26T16:40:12Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T03:42:50.257Z"
     },
     {
       "id": "pr-5087-0b385130cf39-328ca8d050f6",
