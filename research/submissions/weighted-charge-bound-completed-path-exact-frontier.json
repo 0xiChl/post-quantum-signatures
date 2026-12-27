@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio weighted charge bound exact frontier: completed-path bound iff structural bound exactly when every oracle answer type is inhabited (formal)",
+  "claim": "Exact frontier between the pinned VCVio weighted-budget notions for oracle programs, the budget layer transferring signing- and hash-oracle query costs in signature reductions. The structural prefix charge bound IsChargeBound always implies the completed-path bound WorstCaseCostBound. The converse holds for every program, weight function w and budget W if and only if every oracle answer type of the spec is inhabited. If some query has an empty answer type, that single query at unit weight and budget 0 separates the notions: it has no completed path, so its completed-path bound is vacuous, while the structural bound still charges the query. Completed-path accounting therefore certifies a weighted budget exactly when no oracle in the spec can fail to answer; a never-answering oracle is invisible to completed paths but not to the structural budget that handler transfer consumes.",
+  "novelty": "Upstream QueryBound/Weighted proves structural-to-completed-path implication and per-kind/predicate weighted budgets, and its module doc notes the converse needs every reachable query to have an answer, but states no exact characterization. Prior track items price unit/zero completed-path versus structural bounds; none proves the iff over all programs, weights and budgets against inhabitedness of every answer type, with the empty-answer single-query separation at unit weight and budget 0.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio OracleComp/QueryTracking/QueryBound/Weighted.lean (isChargeBound_of_per_kind, isChargeBound_simulateQ, worstCaseCostBound_of_isChargeBound)",
+      "relationship": "Defines weighted budgets through handlers and proves structural implies completed-path; states no converse frontier."
+    },
+    {
+      "reference": "Closed PR #4772 completed-path versus structural query-budget frontier (unit/zero cost models)",
+      "relationship": "Prices unit/zero models only; does not characterize arbitrary weights and budgets against answer-type inhabitedness."
+    }
+  ],
+  "research_direction": "Post-quantum signatures: weighted oracle query budgets, signing/hash oracle cost transfer in reductions",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact-frontier analysis of the pinned weighted budget layer: induction on programs extending prefix charges to completed paths under inhabited answer types, and the empty-answer query separation; duplicate search recorded in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/weighted-charge-bound-completed-path-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission with --lean. Local: lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the weighted charge-bound completed-path exact frontier, verified locally with lean --trust=0."
+  },
+  "limitations": "Stated for natural-number weights and Type-0 oracle specs; signed or canonically ordered general cost types are not characterized."
+}
