@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned QuantumFoundations DSubInstrument lossless exact: sequencing and coarse-graining preserve losslessness iff, fail extreme (formal)",
       "targets": "Quantum.DSubInstrument Quantum.DSubInstrument.Lossless Quantum.DSubInstrument.bind Quantum.DSubInstrument.map Quantum.DSubInstrument.fail lambda IsEmpty",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5306-e41a2ceb420b-2542a6f26669.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52164985684",
-      "updatedAt": "2026-12-27T22:25:38.782Z",
+      "updatedAt": "2026-12-27T22:25:45.176Z",
       "commentId": 8119537035,
       "githubAuthorId": 280230258,
       "prCreatedAt": "2026-12-27T11:45:40Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T22:25:45.176Z"
     },
     {
       "id": "pr-5305-15113c3d12fd-e5d32fd098e3",
