@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio fixed-tape freshness exact frontier: honest reruns iff no stale positive-size entry, one sharp (formal)",
+  "claim": "For pinned VCVio Rewinding.FixedTape.answer (VCVio@de1c84d6), the private-randomness tape that Rewinding.fixedTape installs as a ResetPolicy so extraction reruns replay the prover's coins, a pre-populated tape with cursor c is honest for every program exactly when it has no stale entry at any positive coin size at or beyond the cursor: (forall n k, 1 <= n -> c n <= k -> w (n,k) = none) iff every ProbComp program run on the tape from (w,c) has exactly its honest output distribution. Upstream Fresh forbids stale entries at every size including 0 and proves only sufficiency; the size-zero ban is unnecessary, since Fin 1 has one value, so pre-sampled size-zero entries may be retained. Necessity is sharp at one stale entry: a single w (n,k) = some u with n >= 1 and k >= c n forces the program drawing size-n coins until that entry to output u with certainty, collapsing its support from all of Fin (n+1) to {u}, so no positive-size entry at or beyond the cursor may be pre-populated, reused across attempts, or left by an earlier phase if rerun distributions are to stay honest.",
+  "novelty": "Fresh GitHub search 2026-12-27 on post-quantum-signatures: 'tapeSpec' 0 PRs, 'faithful_add' 0, 'answer_of_fresh' 0; 'fixed tape' 9 PRs and 'private randomness' 4 PRs are unrelated families (deferred sampling, XMSS compilation, signer retries, coordinate-fork cost). Upstream FixedTape.Fresh bans stale entries at every size including 0 and run'_simulateQ_answer_of_fresh / faithful_add prove only sufficiency from the empty tape. This submission proves the exact frontier for arbitrary pre-populated tapes and cursors: positive-size freshness at or beyond the cursor is necessary and sufficient for every program's output distribution to stay honest, the size-zero ban is dropped as unnecessary, and one stale positive-size entry is the sharp obstruction, collapsing a draw-until-that-entry program's support from all of Fin (n+1) to a singleton. Nearest credited neighbours are logCounted distinct-vs-total (#5054, counting recorded extraction-log points) and coordFinder cost/kappa floors (#4881): different module, function, technique and consumer; no statement or proof is reused.",
+  "prior_art": [
+    {
+      "reference": "VCVio upstream Rewinding.FixedTape.Fresh, run'_simulateQ_answer_of_fresh, faithful_add and Rewinding.fixedTape (CryptoFoundations/Rewinding/FixedTape.lean at de1c84d6)",
+      "relationship": "Sufficiency only, from a tape fresh at every size including 0, feeding the fixedTape ResetPolicy faithful_coins field. This submission characterizes all honest pre-populated tapes exactly: necessity at every positive size, and size-zero entries shown harmless."
+    },
+    {
+      "reference": "VCVio upstream Rewinding.ResetPolicy and ResetPolicy.faithful (CryptoFoundations/Rewinding/Basic.lean at de1c84d6)",
+      "relationship": "The consumer: a reset policy's single execution must have the honest output distribution, and fixedTape is the policy freezing prover private randomness across extraction reruns. The frontier says exactly which initial tape/cursor states preserve that honesty for all programs."
+    },
+    {
+      "reference": "post-quantum-signatures credited logCounted distinct-vs-total exact frontier #5054 (this account)",
+      "relationship": "Same rewinding/extraction area, different object: counting distinct recorded points in an extraction log versus freshness of the private-randomness tape itself. No counting statement is reused."
+    },
+    {
+      "reference": "post-quantum-signatures credited coordFinder exact cost and kappa/T sharp floors #4881 and in-flight thresholdFinder #5062 / Sigma restrictChallenges #5063 (this account)",
+      "relationship": "Finder cost floors and Sigma challenge restriction. This submission is tape-state honesty; the sharp witness is one stale tape entry, not a finder cost or a challenge collision."
+    },
+    {
+      "reference": "VCVio upstream Rewinding.FixedTape.grows, frozen and commute (FixedTape.lean at de1c84d6)",
+      "relationship": "Tape entries, once sampled, persist and replay in larger tapes. That persistence is exactly why a stale positive-size entry cannot be washed out by later draws; this result quantifies the resulting distribution collapse."
+    }
+  ],
+  "research_direction": "Exact freshness frontier for honest distributions on pinned VCVio's fixed private-randomness tape.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-27: tapeSpec/faithful_add/answer_of_fresh 0 PRs on post-quantum-signatures; title-keyword searches 'fixed tape' (9, unrelated) and 'private randomness' (4, unrelated). Proof: sufficiency by induction on the program, one tape step at a time (positive-size step is a cache miss hence uniform; size-zero step is the unique Fin 1 value; reachable states stay positive-size fresh); necessity by the explicit draw-until-the-stale-entry program, whose support collapses to the stale value while its honest support is all of Fin (n+1), contradicting equality in distribution via support equality. Compiled in verifier assembled form (imports separate: VCVio.CryptoFoundations.Rewinding.FixedTape, a VCVio.lean root public import; source without imports, namespace Contribution, B_-wrapped) against real pinned VCVio@de1c84d6 (FixedTape module built from pinned source into the package build tree), lean --trust=0, axioms propext/Classical.choice/Quot.sound only, no w[i] notation, no match-splitter dependency in any auxiliary proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fixedtape-freshness-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-fixedtape-freshness-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5a429cb8f2A7565bdf61c99c5599BfA0F9C3c640",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection by fresh dedup search, derivation of the exact positive-size freshness frontier with a one-stale-entry sharp witness program, Lean formalization anchored to pinned Rewinding.FixedTape.answer with no self-defined notions in the root statement, local kernel verification against the real pinned library, and submission packaging. AI-assisted throughout."
+  },
+  "limitations": "Honesty is equality in distribution of the program output for every ProbComp program, from the given tape and cursor; nothing is claimed about the final tape/cursor state, joint distributions across reruns, or programs with ambient oracle queries beyond private coins. A fixed program that never draws a stale size, or draws it only before the stale position, may still run honestly on a tape failing the frontier condition."
+}
