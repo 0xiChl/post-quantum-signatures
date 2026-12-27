@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Multi-User Parallel-QROM (MAXDEPTH) FORS, FORS+C, and PORS+FP Merkle Tree Security, T_k Compression, and Few-Time Signature Authenticity",
+  "research_direction": "Multi-user Parallel-QROM (MAXDEPTH) k-tree height-h Merkle authenticity, subset-resilience combinatorics, and end-to-end FORS/FORS+C/PORS+FP security",
+  "claim": "Proves `ParallelQromForsMerkleTight.result` (dependencies `[]`, 0 self-definitions in the statement, baseline-only over pinned `VCVio` and `QuantumFoundations`).\n\n1. Universal No-Square-Root Parallel-QROM (`MAXDEPTH`) Engine & Slice Variable-Target Set-Hitting O2H: For any domain `X` and `d`-depth `Q`-point parallel quantum procedure `x`: (a) two-sided fixed-event reprogramming `((8d + 4) Q p) Tr(rho)` and `((4d + 4) Q p) Tr(rho)`; (b) dependent-event O2H `(2 q + 8 d Q p) Tr(rho)`; (c) slice variable-target set-hitting O2H: for any slice `isSlice`, per-query target predicate `S H q y` and extractor `cand H o` depending only on `H` outside `isSlice` with `cand H o = some q -> isSlice q` and density `<= p`, hitting `S H q (H q)` has probability `<= ((2 + 8 d Q) p) Tr(rho)` (zero square-root loss).\n2. Exact Combinatorial Covering-Density Theorems (`FORS`, `FORS+C`, `PORS+FP`, Balanced Extraction): (a) `k`-tree `FORS` covering count `<= r^k`; (b) `k`-tree zero-forced-last-tree `FORS+C` covering count `<= r^(k - 1)`; (c) exact `PORS+FP` binomial-product dominance `C(s, k) * t^k <= s^k * C(t, k)` with strict `<` whenever `2 <= k <= s < t` (equivalently `C(s, k) / C(t, k) < (s / t)^k`); (d) balanced extraction density lifting from digest space `D` to oracle range `Y`.\n3. Multi-User `k`-Tree Height-`h` Secret-Leaf Indistinguishability (`MU-FORS-Leaf-UD`): For `u` users, `k` height-`h` trees (`2^h` leaves/tree), and arbitrary revealed-leaf mask `rev`, real disclosed leaf tables and independent uniform tables satisfy two-sided bounds `((8d + 4) Q / |SK| + (8d + 4) Q / |Y|) avgTr` and `((4d + 4) Q / |SK| + (4d + 4) Q / |Y|) avgTr` (injective `PK.seed`), exact `Q = 0` equality `real = ideal`, and `+ u(u - 1)/(2 |PK|) * T` (random `PK.seed`), with zero `u`, `k`, `2^h`, `h`, or square-root loss.\n4. Multi-User Height-`h` Merkle Opening & `T_k` Root Compression Authenticity: Any `(d, Q)` procedure receiving all `u * k * 2^h` leaf entries produces a valid Merkle path and `T_k` root for any unrevealed leaf `rev i j l = false` with probability `<= ((8d + 4) Q / |SK| + (2h + 6 + (8h + 32) d Q + 4 Q) / |Y|) avgTr` (injective `PK.seed`) and `+ u(u - 1)/(2 |PK|) * T` (random `PK.seed`) — linear in `h`, zero `2^h`, `u`, `k`, or square-root loss.\n5. End-to-End Multi-User Few-Time Signature Authenticity & `nanoda_bin`-Safe `2^-exp` Parameter Cap: Combines slice subset-resilience `(2 + 8 d Q) p_cov` with Merkle/`T_k` authenticity for any domain-separated `adrsM` and balanced digest family (`FORS`, `FORS+C`, `PORS+FP`), and proves the universal coefficient cap `<= 2^-exp` whenever `exp + ld + lQ + 5 <= lcov`, `exp + ld + lQ + lh + 8 <= bits`, and `exp + 2 lu + 1 <= bits` (e.g. `SLH-DSA-128s` `<= 2^-35 T`, 144-bit `Hegota` `leanSPHINCS` `<= 2^-52 T`, `SLH-DSA-256s` `<= 2^-124 T`).",
+  "novelty": "First machine-checked Parallel-QROM (`MAXDEPTH`) multi-user security proof for complete `k`-tree height-`h` few-time signature schemes (`FORS`, `FORS+C`, and `PORS+FP` in FIPS 205 `SLH-DSA` and EF `Hegota` `leanSPHINCS`), simultaneously eliminating user-count `u`, tree-count `k`, leaf-count `2^h`, and O2H square-root losses across secret-leaf undetectability, Merkle path + `T_k` root authenticity, and message-digest subset-resilience.\n\nClosest prior art: `#1952` formalizes single-user sequential QROM `leanSPHINCS`; `#4811` and `#4857` analyze `r`-time `WOTS+C` combinatorics and threshold `XMSS`; `#5183` proves depth-1 `MU-PRF`; `#5252` proves single-step `SM-DT-DSPR` and `SM-DT-UD`; `#5290` proves adaptive key-exposure `MU-PRF` and depth-2 single-leaf preimage authenticity; `#5307` proves arbitrary-depth `WOTS+`/`WOTS+C` hash chains (no binary Merkle trees, no `T_k` root compression, no `FORS`/`FORS+C`/`PORS+FP` combinatorics, and no variable-target subset-resilience O2H).\n\nNew proof steps: (1) Universal slice variable-target set-hitting O2H (`setHit_slice_bound`) via an exact `Avoid x (X -> Y)` `mixSet` bijection coupling, giving `(2 + 8 d Q) p Tr(rho)` with zero square-root loss even when both the target slice query and target predicate depend arbitrarily on the oracle outside the slice. (2) Formal combinatorial proofs for `FORS` (`<= r^k`), `FORS+C` (`<= r^(k - 1)`), strict `PORS+FP` falling-factorial dominance `C(s, k) * t^k < s^k * C(t, k)` for `2 <= k <= s < t`, and balanced extraction. (3) Complete `h + 2`-level Merkle collision witness extraction (`first_merkle_collision`) decomposing any unrevealed-leaf opening into a leaf preimage, an internal node collision at some level `lvl < h`, or a `T_k` root-compression collision — each closed via `twoStage_avoid_dep_bound` with linear-in-`h` total cost.",
+  "prior_art": [
+    {
+      "reference": "NIST FIPS 205 (SLH-DSA, Section 8: FORS) & EF Hegota 144-bit leanSPHINCS (FORS+C / PORS+FP)",
+      "relationship": "Defines the `k`-tree height-`h` `FORS` few-time signature and its `FORS+C` / `PORS+FP` variants (`PRF -> F_leaf -> H_node^h -> T_k` with randomized `adrsM`). This PR proves tight Parallel-QROM (MAXDEPTH) multi-user authenticity for all three."
+    },
+    {
+      "reference": "Hulsing & Kudinov (ASIACRYPT 2022 / ePrint 2022/1061) & Bernstein et al. (CCS 2019, SPHINCS+)",
+      "relationship": "Establishes sequential-QROM multi-target security for `FORS` / `SLH-DSA` tweakable hashes and Merkle trees. This PR lifts the full `k`-tree height-`h` Merkle + `T_k` + subset-resilience proof to Parallel-QROM (MAXDEPTH) with linear-in-`h`, square-root-free bounds."
+    },
+    {
+      "reference": "Ambainis, Hamburg & Unruh (CRYPTO 2019 / ePrint 2018/904) & Chung, Guo, Liu & Qian (FOCS 2020 / ePrint 2020/1305)",
+      "relationship": "Establishes O2H and parallel QROM bounds. This PR develops slice variable-target set-hitting O2H (`(2 + 8 d Q) p`) and two-stage avoiding-fiber decomposition without square-root or `2^h` blowup."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #1952, #4811, #4857, #5183, #5252, #5290, and #5307",
+      "relationship": "Cover sequential leanSPHINCS (#1952), WOTS+C/threshold XMSS (#4811, #4857), MU-PRF (#5183), single-step SM-DT-DSPR/UD (#5252), depth-2 adaptive-exposure leaf preimage (#5290), and WOTS+/WOTS+C chains (#5307). This PR proves k-tree height-h Merkle + T_k authenticity, FORS/FORS+C/PORS+FP combinatorics, and end-to-end FTS security."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 & lean-crypto-foundations/QuantumFoundations@5ecbeec2",
+      "relationship": "Imported unchanged: parallel quantum oracle runtime, Kraus decompositions, query and charge bounds."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+        "title": "Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the `FORS` few-time signature (`k` binary Merkle trees of height `h` plus `T_k` root compression). This PR proves tight Parallel-QROM (MAXDEPTH) multi-user leaf UD, Merkle+`T_k` authenticity, and end-to-end FTS security.",
+        "priority_evidence": "NIST FIPS 205 (2024), Section 8."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/1061",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hulsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Analyzes sequential-QROM multi-target security for `FORS` / `SLH-DSA` tweakable hashes; lifted here to Parallel-QROM (MAXDEPTH) with linear-in-`h` Merkle/`T_k` collision extraction, `FORS+C`/`PORS+FP` combinatorics, and slice set-hitting O2H.",
+        "priority_evidence": "ASIACRYPT 2022 / IACR ePrint 2022/1061."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/904",
+        "title": "Quantum security proofs using semi-classical oracles",
+        "authors": [
+          "Andris Ambainis",
+          "Mike Hamburg",
+          "Dominique Unruh"
+        ],
+        "relationship": "Provides O2H foundations; extended here to slice variable-target set-hitting O2H and multi-level Merkle avoiding-fiber O2H without square-root loss.",
+        "priority_evidence": "CRYPTO 2019 / IACR ePrint 2018/904."
+      }
+    ],
+    "discovery_basis": "On 2026-12-27 we surveyed MuncleUscles/post-quantum-signatures and pq-theory (open, merged, and closed PRs matching FORS, FORS+C, PORS+FP, Merkle tree authenticity, T_k compression, subset resilience, MAXDEPTH, SLH-DSA, leanSPHINCS). No Parallel-QROM (MAXDEPTH) multi-user k-tree height-h FORS/FORS+C/PORS+FP Merkle + T_k + subset-resilience authenticity theorem with linear-in-h no-square-root bounds exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-fors-merkle-mu-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-fors-merkle-mu-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `ae9a4f7257084bfd1e3841eed8bf8acad622115e84433d061bf9bb02a7c2a67f`, `statement_hash` `d8d73416f4b4939f188d8e384143be4765071186575ef1b4d5090a86681d557a` (32662 B), source 247824 B, bundle 251176 B, `leanexport` 250.27 MB / 4,608,677 interned nodes, `IntakeProbe` `truncated: false, fallen: 0`, kernels: leanchecker 42.0s, leanchecker-paranoid 49.32s, lean4lean 50.26s, nanoda_bin 12.73s, con-leche 32.96s, con-ron 41.95s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromForsMerkleTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models tweakable hash evaluations as a quantum random oracle (QROM) rather than a concrete permutation or sponge such as SHAKE256, SHA-256, or Poseidon2. Proves static multi-user few-time signature authenticity for arbitrary fixed per-user revealed-leaf masks `rev : Fin u -> Fin k -> Fin (2^h) -> Bool` (representing the union of leaves disclosed across any fixed signing transcript); adaptive chosen-message signing queries and hypertree/WOTS+ authentication layers compose separately (e.g., with `#5307`). The universal `2^-exp` parameter cap uses constant overheads (`5` bits on `lcov`, `8` bits on `bits`, `1` bit on `2 lu`) covering all `h, d, Q >= 0`."
+}
