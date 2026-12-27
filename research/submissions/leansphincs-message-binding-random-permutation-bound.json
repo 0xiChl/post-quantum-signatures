@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Message binding of pinned leanSPHINCS in leanVM's random-permutation model: one signature for two messages has probability at most about 69 q^2 2^-128 (formal)",
+  "claim": "LeanSphincsMbs.result (Lean 4.36.0, Policy v7, one dependency; leanVM b813e679's Statement.LeanSphincs, Statement.RandomPermutation, the leanSPHINCS crate and the Common modules imported unchanged). Message binding (the BUFF property MBS) of the pinned leanSPHINCS in the track's random-permutation model: for every q and every adversary that makes at most q calls of pi and pi^-1 on every path (QueryCostAtMost, permutationCallCost) and outputs a public key, a signature and two messages, the probability, against the lazily sampled permutation of the Keccak-f[1600] state (Statement/RandomPermutation.lean L105-L115), that the messages differ and leanSPHINCS's verifier Verification.verify (Statement/LeanSphincs.lean L649, verifyFields at L638 on the key's and the signature's fields) accepts the one signature for both is at most ((q + 1758)(69q + 121370) + 1) / 2^128, about 69 q^2 2^-128: about 2^60 calls of Keccak-f[1600] for success 1/4. The two verifications run over the same permutation and their calls are the game's, not counted in q; 1758 is their hash calls (2 x 879).\nCredited #626 shows that leanSPHINCS is not message-bound and states as its first limitation \"An attack, not a bound: no theorem says 2^77 evaluations are needed ... and a better MBS attack is not excluded\". This answers it with a weaker bound: no adversary, however it searches, wins with more than the stated probability, so the deployed parameter set keeps at least about 60 bits of message binding in this model against classical adversaries, short of the 2^77 evaluations that #626's limitation refers to.\nProof: a random-oracle bound on the crate's hash-query copy of the verifier, which leanVM proves equal to the pinned verifier under the sponge (Sphincs/Model.lean L683), carried to the permutation model by leanVM's own transfer (Common/Signature.lean L558). On a log with no truncated-output collision, two accepting verifications of one signature agree on the digest's hypertree index and on all 24 FORS leaf positions (credited #4302's rest_back), so the two message-digest answers have equal truncations, which for different messages is such a collision.",
+  "novelty": "New:\n1. The first probability bound of any kind on message binding of leanSPHINCS, in any model. Credited #626 proves the property fails and says in its limitation (1) that no theorem bounds the cost; this record proves a bound for the pinned verifier in leanVM's random-permutation model, though weaker than #626's attack (about 2^60 against about 2^80 calls). It is the message-binding counterpart of credited #685, which bounds key binding for the same verifier in the same model.\n2. The message-binding game itself (one key, one signature, two different messages, both verifications charged to the game) as a hash-query scheme in leanVM's format, its coupling to the instrumented random oracle, and the step that a win forces a flagged log: the two verifications run over one recorded table, which holds no honest signer's entries in this game, so #4302's backward determinism applies to both runs at once and the collision is located at the message-digest calls of the run, not asserted as an unconstrained witness.\nReused, not proved again: credited #4302 supplies by name the backward determinism on a collision-free table (rest_back with its layer, tree, FORS and chain lemmas), the logged hash step with its invariant and per-step price, the digest-layout lemma trunc_of_leaves and the partial-table run; leanVM supplies, imported unchanged, the verifier, the model, the transfer rpm_le_romB, the verifier's cost lemmas and the bridge to the crate's copy. The shape of the game and of the lift is the one we used for the sister scheme in our own open, unjudged PR #5349 (leanXMSS); no Lean source is shared with it.",
+  "limitations": "The bound is not tight: it prices every collision between two recorded answers at 2^-128 and so reads as about 60 bits, while #626's attack on the same property costs about 2^80 permutation calls with a 2^44.6-byte table (2^85.4 without one), because that attack needs a collision between two values both reachable from messages under the signature's FORS opening; a bound that counted only reachable pairs might approach #626's figure, which is not proved here. Message binding is a property against a malicious signer, not unforgeability: leanVM's SUF-CMA statement and #4302's exclusive-ownership bound are untouched. The adversary chooses the key, so key substitution and key binding are not covered (#4302, #685). Keccak-f[1600] is modelled as a random permutation and adversaries are classical. 1758 and 121370 come from the worst-case 879 hash calls per verification (FORS/Certificates/VerifyCost.lean L135). One parameter set, the deployed one.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean#L638-L652",
+      "relationship": "leanVM's leanSPHINCS verifier, imported unchanged: the game verifies with it, over the lazily sampled permutation of Statement/RandomPermutation.lean L105-L115."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_sphincs/Sphincs/Model.lean#L683-L700",
+      "relationship": "leanVM's own proof that the crate's hash-query copy of the verifier, under the sponge over pi, is the pinned verifier; it carries the random-oracle bound to the statement's verifier."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/Signature.lean#L541-L581",
+      "relationship": "leanVM's random-oracle game and its transfer to the permutation model (prob_romExperiment, rpm_le_romB), with Common/AdvBudget.lean and Common/Prob.lean, imported and used by name."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/626",
+      "relationship": "acastellana, credited: leanSPHINCS binds messages only through the digest index and the FORS key, with attack costs outside the theorem. Its limitation (1) names the bound this record proves. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4302",
+      "relationship": "misaka-eth, credited: leanSPHINCS exclusive ownership against PK.seed substitution. The direct dependency of this bundle: its backward determinism, logged hash step and digest-layout lemmas are used by name."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/685",
+      "relationship": "PowerVANO, credited: leanSPHINCS key binding in the same random-permutation model, about 21(N+q)^2 2^-128 for a fresh key accepting a given signature. This record is its message-binding counterpart: one key, two messages. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/568",
+      "relationship": "misaka-eth, credited: leanXMSS is not message-bound, with matching bounds for the equal-digest route on the sister scheme. The leanSPHINCS mechanism and this bound are separate work. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5349",
+      "relationship": "Our own open, unjudged PR: the same game and transfer for leanXMSS, with its own deterministic core and no dependency. No Lean source is shared with this bundle."
+    }
+  ],
+  "research_direction": "Security bounds for the pinned leanSPHINCS and leanXMSS in leanVM's random-permutation model beyond SUF-CMA: message binding and non-repudiation",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/626",
+        "title": "leanSPHINCS binds messages only through (index, FORS key)",
+        "authors": [
+          "acastellana"
+        ],
+        "relationship": "Its first limitation states that no theorem bounds the cost of a message-binding break; this record proves such a bound.",
+        "priority_evidence": "Credited on the research branch before this contribution."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4302",
+        "title": "leanSPHINCS exclusive ownership against PK.seed substitution",
+        "authors": [
+          "misaka-eth"
+        ],
+        "relationship": "Supplies, as the direct dependency, backward determinism of accepting verifications on a collision-free table and the logged random oracle.",
+        "priority_evidence": "Credited on the research branch before this contribution."
+      }
+    ],
+    "discovery_basis": "PR titles of every state up to #5351 and the titles, claims and limitations of every credited record were searched on 2026-12-27 for message binding, MBS, two messages and non-repudiation next to leanSPHINCS: no record and no open PR bounds it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-message-binding-random-permutation-bound.json",
+    "reproduce": "Run pnp check research/submissions/leansphincs-message-binding-random-permutation-bound.json --lean on the pinned Policy v7 verifier. The selected theorem is LeanSphincsMbs.result; its parts are romBound, rom_eq, bad_le, win_bad, romGame_cost, game_eq, verify_cost and lift_cost."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4302-ba7473712b78-6b67c206931e",
+      "use": "Its backward determinism of accepting verifications on a collision-free table (rest_back, with th_back, tf_back, ff_back, tr_back, fr_back, fpk_back, ch_back, rc_back, ots_back, vl_back) is applied to the two verifications of win_bad at once, with both tables taken to be the run's own; its digest-layout lemma trunc_of_leaves turns the equal FORS leaf positions into equal truncated digest answers; its instrumented hash step, invariant Inv, collision-free log CFo, per-step price hashStep_bad_le and partial-table run runTL are the random oracle of the game.",
+      "importance": "It supplies the whole deterministic half of the proof, which is the large part: without it this bundle would have to redo the backward walk through the hypertree, the FORS trees and the WOTS+C chains of the pinned verifier."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Claude Opus agents working for the submitter designed the message-binding game, built it on credited #4302's random oracle and backward determinism, and proved the theorem in Lean."
+  }
+}
