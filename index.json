@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanXMSS stateful leaf-counter non-reuse, strict monotonicity, and 64-bit no-wrap overflow boundary",
       "targets": "EthLib.Cryptography.Xmss.XMSSLeafCounter EthLib.Base.ArithError EthLib.Cryptography.Xmss.getNextXmssLeafIndex EthLib.Cryptography.Xmss.XMSSLeafCounter.nextLeafIndex lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5074-d5ef75f845ee-1b60e5f5e0c8.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52029139104",
-      "updatedAt": "2026-12-27T02:33:53.652Z",
+      "updatedAt": "2026-12-27T02:34:01.008Z",
       "commentId": 8096677481,
       "githubAuthorId": 180000264,
       "prCreatedAt": "2026-12-26T15:32:54Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T02:34:01.008Z"
     },
     {
       "id": "pr-5075-5bd6bcd2b33e-a69590528ccf",
