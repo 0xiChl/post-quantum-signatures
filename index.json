@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "VCVio deterministic vector commitments: perfect completeness against every fixed oracle gives ROM completeness from any cache (formal)",
       "targets": "DetVectorCommitment.PerfectlyComplete OracleSpec.QueryCache OracleSpec.ofFn DFunLike.coe MeasureTheory.Measure MeasureTheory.Measure.instFunLike ProbCompRuntime.evalDist OracleSpec.instHAddSum PFunctor.FreeM.instMonad OracleSpec.toPFunctor",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5135-8d127370d385-f74c5991bdc3.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52064010234",
-      "updatedAt": "2026-12-27T07:47:07.939Z",
+      "updatedAt": "2026-12-27T07:47:15.219Z",
       "commentId": 8102675831,
       "githubAuthorId": 280393744,
       "prCreatedAt": "2026-12-26T20:34:30Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T07:47:15.219Z"
     },
     {
       "id": "pr-5138-176ce5017f5c-50febbade322",
