@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "leanSPHINCS H_msg digest exact partition: 240 FORS bits, 26 index bits, exactly 64 aliases",
       "targets": "Sphincs.MessageDigest Sphincs.ForsTreeIndex Sphincs.ForsLeafIndex Sphincs.digestForsLeaves Sphincs.Index Sphincs.digestIndex Sphincs.digestByteCount NPow.toPow Monoid.toNPow lambda ExistsUnique",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5144-e47a6642c0d6-de6e846778f1.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52064010234",
-      "updatedAt": "2026-12-27T08:10:14.588Z",
+      "updatedAt": "2026-12-27T08:10:21.069Z",
       "commentId": 8103421976,
       "githubAuthorId": 280396766,
       "prCreatedAt": "2026-12-26T21:12:57Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T08:10:21.069Z"
     },
     {
       "id": "pr-5143-b8e690c0c0a1-bb23aab892d4",
