@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned OptimalOTS DAG evaluated-support cost frontier: card bound, hash-node cost iff, reconstruction positivity exact",
       "targets": "OptimalOTS.Dag.Graph OptimalOTS.Dag.Graph.size OptimalOTS.Dag.Graph.evaluated OptimalOTS.Dag.Graph.root SetLike.instMembership OptimalOTS.Dag.NodeKind.parents OptimalOTS.Dag.Graph.len OptimalOTS.Dag.Graph.kind OptimalOTS.Dag.Graph.nodeCost",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5123-0587206f6d05-971e18417ac4.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52054851721",
-      "updatedAt": "2026-12-27T06:27:49.171Z",
+      "updatedAt": "2026-12-27T06:27:58.515Z",
       "commentId": 8102030919,
       "githubAuthorId": 280390123,
       "prCreatedAt": "2026-12-26T19:59:15Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T06:27:58.515Z"
     },
     {
       "id": "pr-5125-3210a3a876fa-c731b9e5954e",
