@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Compute minimum cumulative output bytes for ordered binary EthLib XMSS claim-set merges",
+  "claim": "Volume.result computes the exact minimum sum of internal output lengths over ordered full binary plans on any nonempty list of ByteArrays. A native plan realizes the minimum. Every competing plan produces exactly the same bytes as a single native claim-set merge on the original array, with at least that cumulative volume.",
+  "novelty": "The executable split recurrence uses only input lengths and ranges over all proper contiguous splits. An invariant identifies both the exact native output and the charge at each node. Structural lower bounds and a separate fuel induction on minimizing splits prove attainability without assuming balanced inputs or positive proof lengths.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean#L105-L111",
+      "relationship": "Defines the native ordered concatenation used at every merge node."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+      "relationship": "Single-merge accounting provides context for the per-node charge. Here the entire tree varies."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4079",
+      "relationship": "My earlier compiler minimizes peak stack space for a fixed tree. This changes the tree and sums output bytes over all nodes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2267",
+      "relationship": "Related alphabetic tree optimization for geometric Merkle demand. Here weights are arbitrary native byte lengths and the output is preserved exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3161",
+      "relationship": "Bounds final size under a growth assumption. Here every internal result contributes to the objective."
+    }
+  ],
+  "research_direction": "Resource accounting for the native claim-set prover requirement that a merge joins the proof lists in order",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean#L105-L111",
+        "relationship": "Defines the native ordered concatenation used at every merge node.",
+        "title": "EthLib XMSSProver.claimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+        "relationship": "Single-merge accounting provides context for the per-node charge. Here the entire tree varies.",
+        "title": "leanXMSS claim-set prover and merge have exact 1620-byte accounting: zip-min truncation, per-occurrence cost, no merge deduplication",
+        "authors": [
+          "ujfbeohmtahl"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4079",
+        "relationship": "My earlier compiler minimizes peak stack space for a fixed tree. This changes the tree and sums output bytes over all nodes.",
+        "title": "Byte-optimal stack compilation for ordered EthLib XMSS proof merges with exact output preservation",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2267",
+        "relationship": "Related alphabetic tree optimization for geometric Merkle demand. Here weights are arbitrary native byte lengths and the output is preserved exactly.",
+        "title": "Exact alphabetic Merkle auth-path optimum under geometric leaf demand: comb unique optimum, first-split penalty, balanced gap (formal)",
+        "authors": [
+          "Rowan1421409"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Applied the classical alphabetic binary tree split recurrence to native claim-set proof outputs after comparing single-call, final-size and fixed-stack results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merge-volume.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/merge-volume.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the recurrence and native plan semantics, proved the exact output and optimum and checked independent finite enumerations."
+  },
+  "limitations": "Binary merge calls only, fixed input order, one occurrence per leaf, no sharing across nodes. Counts logical output bytes at all internal nodes including the root. No physical allocation, latency, peak storage, or proof validity claim. The reference recurrence recomputes subproblems. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
