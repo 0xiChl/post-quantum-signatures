@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio vector-commitment completeness exact frontier: fixed-oracle, empty-cache ROM and arbitrary-cache ROM completeness coincide (formal)",
+  "claim": "Exact model frontier for vector-commitment completeness in pinned VCVio, the Merkle vector-commitment layer underlying hash-based signatures and hash-based SNARGs. For every vector commitment, perfect completeness against every fixed oracle function (VectorCommitment.PerfectlyCompleteForAll) holds if and only if the honest completeness experiment accepts with probability one in the lazy random-oracle model started from the empty cache; and empty-cache ROM completeness holds if and only if ROM completeness holds from every pre-existing answer cache. A pre-populated cache can therefore neither rescue an incomplete scheme nor break a complete one: cache state is exactly irrelevant to honest completeness, and the empty-cache experiment already prices every fixed oracle function, which is the bridge needed to state completeness and ROM position-binding/hiding security in one model. Both sides are inhabited at the smallest shape.",
+  "novelty": "Upstream proves the forward transfer from completeness against every fixed function to ROM acceptance from any cache, but does not prove the converse or the cache-irrelevance equivalence. No prior track result shows that empty-cache ROM completeness already forces completeness against every fixed oracle function, nor that arbitrary-cache and empty-cache ROM completeness coincide; nearest items price vector-commitment hiding thresholds and opening-size behaviour, and deterministic-scheme completeness, none addressing the general scheme's ROM-versus-fixed-oracle completeness equivalence.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio CryptoFoundations/VectorCommitment/Completeness.lean (completenessExp, PerfectlyCompleteForAll) and OracleComp/QueryTracking/RandomOracle/Simulation.lean (ProbCompRuntime.rom, exists_agreesWithFn_mem_support_simulateQ_unifFwdAnswerImpl_iff)",
+      "relationship": "Defines the honest experiment and fixed-function completeness and characterises lazy-ROM support via cache-agreeing fixed functions; states no completeness equivalence."
+    },
+    {
+      "reference": "Merged vcvio-vector-commitment-hiding-threshold-exact-frontier; open deterministic vector-commitment ROM completeness item",
+      "relationship": "Hiding threshold and deterministic-scheme forward transfer; neither proves the general scheme's empty-cache/arbitrary-cache/fixed-oracle equivalence or its converse."
+    }
+  ],
+  "research_direction": "Hash-based signatures: Merkle vector commitments, random-oracle completeness model transfer",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact model-equivalence frontier composed from the pinned completeness definitions and lazy-ROM support characterisation; duplicate search recorded in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vc-rom-completeness-cache-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission with --lean. Local: lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the fixed-oracle/empty-cache/arbitrary-cache completeness equivalence via the lazy-ROM support characterisation, exhibited both inhabited sides, and prepared the formal bundle."
+  },
+  "limitations": "The equivalence is about honest completeness only; it does not reprove position binding, hiding, or any full signature security composition, and the inhabited-side witnesses are at the smallest shape."
+}
