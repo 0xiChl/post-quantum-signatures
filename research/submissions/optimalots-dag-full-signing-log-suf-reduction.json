@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "OptimalOTS DAG strong unforgeability with the full signing query log at factor two",
+  "claim": "Fix any OptimalOTS DAG scheme S, state type Z and two oracle programs. After key generation, choose takes the public key and returns a message m and state z. The signer signs m. Given z, the optional signature and the complete ordered signing query log with answers, forge outputs a message-signature pair. Let W be the probability that S.verify accepts this pair and it differs from the signed pair. After signing failure any accepted pair wins. All phases share one classical random oracle. Assume natural pathwise compression bounds G for key generation, C for choose on every public key, F for forge on every state, reply and log, and V for verification on every key, message and signature. Set B = G + C + F + V + 2 * trials + 1 with trials = 2^20. There exists an ordinary DAG adversary A whose whole experiment costs at most B on every path and whose win probability satisfies W <= 2 * probTrue (experiment S A). If S.Secure holds, then W < B / 2^126.",
+  "novelty": "While merged optimalots-dag-operational-frontier (https://github.com/MuncleUscles/post-quantum-signatures/blob/f940d753d4df549c8ba9a54a2fd2478a672d5620/research/artifacts/optimalots-dag-operational-frontier.json) already classifies exact per-program and signLoop_cost bounds for the signer alone, our contribution is the whole-experiment security reduction when the adversary observes the complete signing oracle log. The signer samples without replacement, recording changing draw ranges and full hash answers even for rejected nonces, and a fresh search alone does not account for exhaustion. With K trials and k left, a public scan stops early with probability 1/(K+k) or stops on a hit, keeping only rejections. The real reply supplies the successful nonce, which determines the missing draw, and one repeated query restores the hash answer. On exhaustion the client runs first on none, then the ordinary request differs from the output message, charging F only once. For the proof only, fill missing entries of the chosen message row after the adaptive choice. With g valid nonces, d = 2^128 - K and H the sum of hit payoffs, the real signing continuation has value Y satisfying K*H <= (d+K*g)*Y. A second induction gives K times the logged payoff <= (K+k) times the ordinary payoff at each live prefix, yielding a factor-2 whole-experiment bound with no simulation hypothesis or additive failure term.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Dag.lean",
+      "relationship": "Defines the signer, verifier, ordinary experiment and Secure. The ordinary adversary receives only the optional signature after signing."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/LoggingOracle/Core.lean",
+      "relationship": "Provides withQueryLog and its bind and query laws. Here the log is an input to the second adversary stage."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/Presampling.lean",
+      "relationship": "Preserves output laws under fresh presampling and discarded prefixes. These laws justify filling the row and ignoring the extra signing reply."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b024d537af7cdf2df335dace999925155b674c7a/research/artifacts/coin-leakage-suf-cma.json",
+      "relationship": "The fresh-search and accepted-coin swap idea comes from this artifact. Its random-permutation bound assumes a coin simulator and pays additive simulation error."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7aa2b071e64853a8ecca5a3057e93c8fa68326e7/research/submissions/retry-signer-coins-perfectly-simulatable.json",
+      "relationship": "Samples rejected prefixes exactly for independent draws with a fixed public predicate. Here each draw removes a nonce and the log includes oracle answers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/c943bcd4180fae3c18e66c986599e45d14f10b57/research/submissions/optimalots-dag-grinding-single-trial-suf-transfer.json",
+      "relationship": "Bounds ordinary grinding by a single trial and a no-sign game. This comparison starts with log access and ends in one ordinary experiment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/fa0788ee57b103917624b0c1b0c2d668b2ef78eb/research/submissions/optimalots-warm-cache-signature-variation.json",
+      "relationship": "Studies tests of the optional signature from a prefilled cache, not adaptive oracle computations on the signing log."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f0633f95cf82fe25e4b8a9d62ebaa665ff7cdfcb/research/submissions/optimalots-dag-to-oraclealgorithm-bridge.json",
+      "relationship": "Transfers ordinary security to bit-string signatures and bounds signing failure. Here the format stays fixed and the information changes."
+    }
+  ],
+  "research_direction": "Strong unforgeability of one-time DAG signatures under signing-log disclosure",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The cited coin-leakage work suggests fresh search and swapping. The counter-based stopping rule, weighted comparison and exhaustion argument are specific to this reduction. The search covered the pinned signer and oracle libraries, related merged submissions through a9da50f45808 and open track titles, not all literature. No external proof was ported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-dag-full-signing-log-suf-reduction.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-dag-full-signing-log-suf-reduction.json --lean with the pinned Policy v7 image and inspect result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the stopping reduction and formalized the log reconstruction, cost accounting and probability bounds with AI assistance."
+  },
+  "limitations": "One key and one request in the classical random-oracle model. No proof of S.Secure, exact simulation, optimality, quantum security or security for a concrete hash. Profile (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (<=688 packed excluding the log, <=V, N/A, <=2^20, 1), counting compressions. Neither q_s = 2^16 nor 2^20 applies. No FORS predicate. Direct evaluation of OptimalOTS/Dag.lean witnesses the four cost premises: a constant zero 256-bit node, its hash as root, all cuts empty, Unit state, a fixed request for 0 and constant output (1,0,[]). Then (G,C,F,V) = (1,0,0,2) and B = 2097156. By hand, the empty payload reconstructs the root and the distinct message gives a fresh index input, so W = 2^115 / 2^128 = 1/8192. This example is not a secure scheme or part of the theorem."
+}
