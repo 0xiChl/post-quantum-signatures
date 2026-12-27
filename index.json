@@ -14,18 +14,19 @@
       "verification": "verified",
       "title": "Exact extent frontier of the RV64IM memory-access predicates: two zone tops and no others, and the input zone is not disjoint",
       "targets": "RiscvZkvm.Rv64.INPUT_MEM_START RiscvZkvm.Rv64.INPUT_MEM_END RiscvZkvm.Rv64.MEM_START RiscvZkvm.Rv64.MEM_END RiscvZkvm.Rv64.isValidMemAddr RiscvZkvm.Rv64.RAM_MEM_END",
-      "status": "provisional",
+      "status": "expired",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-4941-773016db29cd-ae0ab76d59de.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52055028018",
-      "updatedAt": "2026-12-27T06:55:35.265Z",
+      "updatedAt": "2026-12-27T06:55:42.826Z",
       "commentId": 8083489590,
       "mergeFailedAt": "2026-12-27T05:22:49.767Z",
       "githubAuthorId": 19184636,
       "prCreatedAt": "2026-12-26T03:26:06Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false
     },
     {
       "id": "pr-5129-30652d859b26-b181ac0c3bcb",
