@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "#1129's threshold SUF-CMA factor n - |C| is necessary: weak keys meet its hypotheses, t - 1 corruptions, |C| requests win w.p. 1 - (1 - 2^-k)^(n-|C|) (formal)",
       "targets": "Common.SufCma.Scheme ENNReal.instLE OracleSpec.QueryLog OracleSpec.ofFn OracleSpec.Domain OracleSpec.Range Common.SufCma.Scheme.winningCondition NPow.toPow Monoid.toNPow Common.QueryCostAtMost Common.PermutationQuery",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-5454-92558f703fe7-36fa4624eaca.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52304788145",
-      "updatedAt": "2026-12-28T14:54:48.400Z",
+      "updatedAt": "2026-12-28T14:54:58.018Z",
       "commentId": 8136723638,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-28T02:23:03Z",
