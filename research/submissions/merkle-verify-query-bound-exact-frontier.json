@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio inductive Merkle verification exact hash-query frontier: query-bounded by n iff leaf depth at most n",
+  "claim": "Over the pinned VCVio declarations InductiveMerkleTree.verifyProof, InductiveMerkleTree.getPutativeRoot and InductiveMerkleTree.spec (VCVio@de1c84d6, module VCVio.CryptoFoundations.MerkleTree.Inductive.QueryBound), the selected theorem Contribution.merkleVerify_queryBound_exact_frontier gives the exact hash-query frontier for verifying an inductive Merkle opening, the authentication-path check inside hash-based signatures. For every leaf index, leaf value, claimed root, authentication proof and budget n, the verifier program is totally query-bounded by n (IsTotalQueryBound) if and only if the leaf depth is at most n. Sufficiency is the pinned verifyProof_isTotalQueryBound. Necessity is new: by induction on the leaf index, each level of the opening forces one unavoidable hash query, peeled with IsTotalQueryBound.of_bind_query_prefix, so no budget below the leaf depth can verify the opening in this oracle model. The pinned module proves the depth upper bound only and states no necessity or frontier. Hence the verification hash floor for a leaf at depth d is exactly d queries, with cache hits and the final equality test charging nothing extra.",
+  "novelty": "Searched on 2026-12-28 GitHub PR titles and bodies in MuncleUscles/post-quantum-signatures: verifyProof_isTotalQueryBound, getPutativeRoot_isTotalQueryBound, InductiveMerkleTree.verifyProof and merkleVerify_queryBound all have zero hits. The live bricks index (generated 2026-12-28T01:28:01Z, 6633 bricks) contains those symbols zero times; neighbouring exact query-bound bricks are the PerfectMerkleTree authPathM frontier (#4744), verifyOpeningClaims (#4201) and query-log recheck (#5191), different programs and statements, disclosed in prior_art. The local ledger of 709 slugs has no such slug. This is a new family, distinct from the live perfect-merkle-root, counted-cost-map and sync-signing-kernel claims, the credited rom-forger-count, stateful-fiat-shamir and qrom-checked-read claims, and the rejected block-fork, coordinate-fork, reservoir, Fischlin, discrete-log, noisy-learning, sigma, det-vector, iden-scheme, aggregate, same-message and euf-nma families.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Inductive/QueryBound.lean",
+      "relationship": "Pinned upstream module: proves verifyProof is totally query-bounded by the leaf depth. It states no converse: no necessity of the depth budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4744",
+      "relationship": "Credited neighbouring exact query-bound frontier for PerfectMerkleTree.authPathM with repeated-query charges. Different program (addressed perfect tree traversal) and different statement; no inductive verifyProof depth frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4201",
+      "relationship": "Credited neighbouring exact query-bound frontier for verifyOpeningClaims in multi-extractability. Different program and statement; no single-opening depth frontier."
+    }
+  ],
+  "research_direction": "Exact hash-query frontier for inductive Merkle opening verification in hash-based signatures",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Inductive/QueryBound.lean",
+        "title": "VCVio inductive Merkle tree query bounds pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned specification; the root theorem is stated directly over its verifyProof and spec declarations, imported in the artifact.",
+        "priority_evidence": "Pinned commit de1c84d6 predates this submission; track policy read on 2026-12-28."
+      }
+    ],
+    "discovery_basis": "Audited on 2026-12-28: GitHub PR title+body search verifyProof_isTotalQueryBound, getPutativeRoot_isTotalQueryBound, InductiveMerkleTree.verifyProof all total 0; bricks index generated 2026-12-28T01:28:01Z contains those symbols 0 times, neighbours #4744/#4201/#5191 are different programs; local ledger 709 slugs with no such slug."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-verify-query-bound-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/merkle-verify-query-bound-exact-frontier.json --lean with the track-pinned tools (Policy v7). Selected theorem Contribution.merkleVerify_queryBound_exact_frontier, imports [VCVio.CryptoFoundations.MerkleTree.Inductive.QueryBound]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned VCVio module; axioms propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after the three-way dedup search, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: exact total hash-query budget of the pinned inductive Merkle verifier as a function of leaf depth, in the oracle model where each node hash is one query and the final equality test is pure. It does not bound batched or cached verification across openings, where shared ancestors can be charged once. Merit risk is medium-high and disclosed: sufficiency is the pinned depth bound and the new content is necessity by peeling one forced query per level; neighbouring exact query-bound frontiers for other programs are already credited in this track."
+}
