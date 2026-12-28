@@ -14,13 +14,15 @@
       "verification": "verified",
       "title": "Salted hash-then-sign (#867): its linear N·T·2^-256 hashing term is tight up to a factor of about 3 in its own random-permutation game (formal)",
       "targets": "Common.SufCma.Scheme LeanVM.Protocol.Digest256 Common.QueryCostAtMost Common.PermutationQuery LeanVM.Semantics.KeccakState Common.RandomPermutationOracles Common.SufCma.Scheme.generateKeys Common.permutationCallCost",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-867-fc1c88671cec-200096e7047f"
+      ],
       "report": "reports/pr-5400-05de86141f36-a9d418c34153.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52207529672",
-      "updatedAt": "2026-12-28T06:58:46.902Z",
+      "updatedAt": "2026-12-28T06:58:57.056Z",
       "commentId": 8130316098,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-27T20:54:43Z",
