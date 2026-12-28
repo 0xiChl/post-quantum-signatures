@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact whole-scheme leanSPHINCS signer correctness: every successful signWithExpandedKey output is accepted by verifyFields (formal)",
+  "claim": "Contribution.result is stated over pinned leanVM@b813e679 objects (imports Statement.LeanSphincs and Statement.LeanXmss), zero custom definitions in the root statement: for every permutation function pi : LeanVM.Semantics.KeccakState -> Id LeanVM.Semantics.KeccakState, every key : Sphincs.KeyGenerationAndSigning.ExpandedKey, every message : HashSig.Message and every sig : Sphincs.SignatureFields, if Sphincs.KeyGenerationAndSigning.signWithExpandedKey pi key message = some sig then Sphincs.Verification.verifyFields pi (Sphincs.KeyGenerationAndSigning.keygenInternal pi key).1 message sig = true. No hypothesis beyond signer success: the statement quantifies over all pi (no permutation, collision or randomness assumption), all expanded keys (including SK.prf, which the signer uses for the randomizer) and all messages, and covers the whole fields-level scheme: verifier digest and index recomputation, FORS opening recovery over all 24 height-10 trees to the signer FORS key, WOTS+C chain recovery and authentication-path folding at all three hypertree layers, and equality of the recovered top root with the keygenInternal public-key root.",
+  "novelty": "Duplication scan 2026-12-28 of MuncleUscles/post-quantum-signatures: newest 700 PR titles (#4775-5474) scanned by keyword (signWithExpandedKey: 0 hits; verifyFields: 0; verifyLayers: 0; keygenInternal: 0; whole-scheme: 0; signer correctness: 0; correctness: 6, nearest leanXMSS VCVio correctness #5256). No record states whole-scheme leanSPHINCS signer-to-verifier correctness. Nearest: signLayer honest recovery (#4686, one layer: otsLeaf returns the public leaf and treeFold reaches the returned root, no FORS, digest recomputation or top-root identification), forsTreeRecover exact split (#5005) and treeFold exact split (#5010) (split classifications, not honest recovery), signer digest-instance frontier (#5053, determinism under a fixed index/leaves, not verifier acceptance), layer-acceptance patterns (#5432, which layer patterns verifyLayers accepts, not that the signer output is accepted), secretPrfKey-blind frontier (#5316, keygen/FORS ignore SK.prf). FORS ancestor counting/address separation (#5371, rejected routine), codeword (#4438/#4659), codec (#4161), hypertree key space (#4920) and digest partition (#5144) surfaces are not revisited.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4686",
+      "relationship": "Distinct one-layer record: pinned leanSPHINCS signLayer honest verifier recovery exact (otsLeaf returns the public leaf, treeFold reaches the returned root). This assembles all three layers with honest FORS recovery, verifier digest/index recomputation and top-root equals public-key-root into whole verifyFields acceptance of every successful signWithExpandedKey output."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5256",
+      "relationship": "Distinct scheme and model: leanXMSS as a VCVio synchronized signature scheme, correctness and SY-SUF-CMA. This is leanSPHINCS at fields level in the identity monad, quantified over every permutation function pi, every expanded key and every message, with no probabilistic or synchronized-scheme wrapper."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5005",
+      "relationship": "Distinct forsTreeRecover exact-split classification. This proves the honest FORS opening built by forsOpen recovers the signer FORS key tree by tree (secret leaf hash plus authentication path fold to each tree root, then forsRoots), as the FORS component of whole-scheme correctness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5010",
+      "relationship": "Distinct treeFold exact-split classification. This uses honest authentication paths: folding the recovered WOTS+C public leaf up the signer path at each of the three hypertree layers reaches exactly the root the layer above signs, and at the top layer the public-key root."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5053",
+      "relationship": "Distinct signer digest-instance frontier (signer behaviour under a fixed digest index and FORS leaves). This proves the verifier recomputes the same digest and index from the signature randomizer and accepts: signWithExpandedKey success implies verifyFields true, for all pi, keys and messages."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5432",
+      "relationship": "Distinct exact layer-acceptance patterns of pinned leanSPHINCS verifyLayers. This is the complementary honest direction: the specific layer signatures the signer produces (bottom signing the FORS key, middle and top signing the root below) are accepted and reach the public-key root."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact whole-scheme leanSPHINCS signer correctness at fields level",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792/formal/Statement",
+        "title": "leanVM Statement: LeanSphincs, LeanXmss and HashSignatures (pinned b813e679)",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Defines signWithExpandedKey, verifyFields, keygenInternal, forsOpen/forsRecover, signLayer, otsSign/otsLeaf, treeFold and verifyLayers whose composition is the statement; the track pins LeanVM@b813e679.",
+        "priority_evidence": "Checked 2026-12-28 against the pinned Statement sources used for local Lean verification."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "SLH-DSA background (FORS, WOTS+, hypertree, H_msg digest split) that pinned leanSPHINCS instantiates with 24 FORS trees of height 10 and three hypertree layers; the correctness statement itself is about the pinned Lean definitions.",
+        "priority_evidence": "Standard reference for the scheme structure; the statement itself is about the pinned Lean definitions."
+      }
+    ],
+    "discovery_basis": "Fresh-candidate audit 2026-12-28: the pool54 FORS addressed-ancestor candidate (#5371) was a final merit reject read as routine counting/quotient plus address separation, so this candidate moves to the central whole-system surface the newest-700 title scan shows unstated: signer-to-verifier correctness. A successful signWithExpandedKey run fixes the randomizer, digest, index and FORS instance; the verifier recomputes the same digest and index from the signature randomizer. Per FORS tree, the opening secret hashes to the signer leaf hash and its authentication path folds (generic Merkle fold over the signer levels) to the tree root, so forsRecover returns the signer FORS key. Per hypertree layer, the WOTS+C counter search succeeds only at an encoding whose chain walks split at the digits and recover the public leaf endpoints, and the signer path folds that leaf to the layer root; chaining bottom (signs the FORS key), middle and top (sign the root below) through verifyLayers reaches the top tree root, which keygenInternal publishes as the public-key root. All steps are for arbitrary pi in the identity monad, so no hash assumption is used. Duplication scan of the newest 700 track PR titles (#4775-5474) on 2026-12-28 found no signWithExpandedKey/verifyFields correctness record."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sphincs-whole-scheme-signer-correctness.json",
+    "reproduce": "pnp preflight on the PR (hosted 6-checker Lean verification of research/artifacts/sphincs-whole-scheme-signer-correctness.json, theorem Contribution.result, imports Statement.LeanSphincs and Statement.LeanXmss)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan of the newest 700 track PR titles, pinned-module inspection, and authoring of the Lean whole-scheme leanSPHINCS signer correctness proof."
+  },
+  "limitations": "Scope boundary: fields-level correctness only. It does not cover byte serialization (SignatureFields.toSignature / Signature.fields codec round-trip), key expansion from a secret key (expandKey/signFields), signer success probability or counter-search exhaustion, or any security statement. Signer failure (none) is vacuous: the implication assumes a successful signWithExpandedKey output."
+}
