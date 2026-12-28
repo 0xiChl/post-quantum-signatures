@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio signature/sigma error budgets exact vacuity frontier: Complete and HVZK vacuous iff budget at least one (formal)",
       "targets": "PFunctor.FreeM.instMonad OracleSpec.toPFunctor SignatureAlg.Complete ProbCompRuntime.probComp ENNReal.instLE ENNReal.instOne Inv.inv ENNReal.instInv AddMonoidWithOne.toNatCast AddCommMonoidWithOne.toAddMonoidWithOne",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5338-189d7354b601-698a3edcb013.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52202401085",
-      "updatedAt": "2026-12-28T02:07:16.529Z",
+      "updatedAt": "2026-12-28T02:07:24.884Z",
       "commentId": 8123334307,
       "githubAuthorId": 103346279,
       "prCreatedAt": "2026-12-27T15:03:40Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T02:07:24.884Z"
     },
     {
       "id": "pr-5337-599b302bf26b-e7a4e95c9b5a",
