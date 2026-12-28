@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned QuantumFoundations QComp prTrue_Q acceptance exact: zero/one iff branch annihilation and total mass, complement and sequential zero (formal)",
+  "claim": "Exact acceptance frontier for pinned QuantumFoundations QComp/prTrue_Q (QuantumFoundations@5ecbeec2, Quantum.prTrue_Q, QComp.qbind, QComp.qpure, DensityMatrix) in Lean 4.36.0. prTrue_Q I rho is the Born acceptance probability of a Boolean quantum instrument on a density matrix. With no further hypotheses: (1) acceptance is zero if and only if the accepting branch annihilates the state, I.branch true rho = 0, so a zero acceptance probability is exactly a vanishing accepting branch, not merely a trace cancellation; (2) acceptance is one if and only if the rejecting branch annihilates the state and the total branch trace mass is one, separating certain acceptance from mere absence of rejection when mass is lost; (3) acceptance of the outcome-negated instrument plus acceptance of the original equals the total branch trace mass, so the deficit from one is exactly the lost/failure mass; (4) sequential acceptance after any first instrument is zero if and only if every continuation accepting branch annihilates the corresponding post-branch state. This classifies the exact zero/one/complement/sequential acceptance boundary of the pinned QROM instrument acceptance gate.",
+  "novelty": "Uncovered QComp/prTrue_Q direction, by fresh three-gate search 2026-12-27: 1675 research submission slugs (prtrue, qcomp, qpure, qbind all zero), 5293 PR titles+bodies open+merged+closed (prTrue_Q, prtrue_acceptance_exact, boolean instrument, qbind all zero; QComp only in closed unitaryChannel #5095 and POVM/Born #4735), and code/PR search (prTrue_Q, prtrue_acceptance_exact, QComp, QComp acceptance all zero). Upstream defines prTrue_Q and proves only an absDiff qbind bound; the zero/one/complement/sequential exact acceptance classification is new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Instrument.lean",
+      "relationship": "Pinned upstream Quantum.prTrue_Q, QComp.qbind/qpure and DensityMatrix, with only absDiff_prTrue_Q_qbind_le. No zero/one acceptance classification, no complement total-mass law, no sequential acceptance-zero iff."
+    },
+    {
+      "reference": "post-quantum-signatures PR #5095 (closed)",
+      "relationship": "unitaryChannel exact frontier mentioning QComp. Different family: unitary conjugation channel, not Boolean instrument acceptance probability."
+    },
+    {
+      "reference": "post-quantum-signatures PR #4735 (closed)",
+      "relationship": "POVM/measurement-operator/Born classification mentioning QComp. Different family: effect families, not prTrue_Q zero/one/complement/sequential acceptance."
+    },
+    {
+      "reference": "post-quantum-signatures PR #4300 (closed)",
+      "relationship": "Trace-distance distinguishing frontier over traceDist/IsEffect. Different family: optimal effect gap, not instrument branch acceptance annihilation."
+    },
+    {
+      "reference": "post-quantum-signatures PR #4946 (credited) and #5108 (credited)",
+      "relationship": "Jeffrey/Lueders update frontiers. Different family: post-measurement conditioning update, not QComp Boolean acceptance probability."
+    },
+    {
+      "reference": "post-quantum-signatures PRs #5217, #5224, #5294, #5302 (in judging) and DSubInstrument lossless reserve",
+      "relationship": "Parrott completion, blockDiagonal norm, purification image, measureProj fixed point and dependent-subinstrument losslessness. All different families from QComp prTrue_Q acceptance."
+    }
+  ],
+  "research_direction": "QuantumFoundations QComp Boolean instruments: exact acceptance probability boundary for QROM verifier gates",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Instrument.lean",
+        "title": "QuantumFoundations Instrument (pinned)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned anchor module supplying Quantum.prTrue_Q, QComp.qbind, QComp.qpure and DensityMatrix, whose exact acceptance classification is proved here.",
+        "priority_evidence": "Policy v7 pin QuantumFoundations@5ecbeec2; Instrument.lean compared byte-identical to the pinned commit on 2026-12-27."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-27: 1675 research submission slugs, 5293 PR titles+bodies open+merged+closed and code search zero for prTrue_Q/QComp acceptance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-qcomp-prtrue-acceptance-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quantumfoundations-qcomp-prtrue-acceptance-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact zero/one/complement/sequential acceptance classification for pinned QComp prTrue_Q in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Boolean QComp instruments and density matrices as in the pinned module; exact acceptance classification only, no concrete signature scheme bound. No milestone claimed."
+}
