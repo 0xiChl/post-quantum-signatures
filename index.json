@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact leanSPHINCS WOTS+C guard-band chain packing frontier: separated chains weigh 43 to 66, both sharp (formal)",
       "targets": "Sphincs.Encoding HashSig.digitSum Sphincs.chainCount Sphincs.targetSum Sphincs.ChainIndex SetLike.instMembership HashSig.chainLength lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5336-63d51fbcc5fe-6e0f1d2ab5a9.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52202401085",
-      "updatedAt": "2026-12-28T02:01:02.677Z",
+      "updatedAt": "2026-12-28T02:01:10.417Z",
       "commentId": 8123213284,
       "githubAuthorId": 352405430,
       "prCreatedAt": "2026-12-27T14:56:28Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T02:01:10.417Z"
     },
     {
       "id": "pr-5338-189d7354b601-698a3edcb013",
