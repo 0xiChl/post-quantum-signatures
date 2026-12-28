@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio seeded-fork collision-guard exact frontier: success 1-1/h inside the seeded budget, 1 at the budget edge (formal)",
       "targets": "OracleSpec.Range OracleSpec.SubSpec OracleSpec.LawfulSubSpec OracleSpec.UniformAnswerMeasure PFunctor.FreeM OracleSpec.toPFunctor OracleComp.instEvalDistSemantics OracleSpec.UniformAnswerMeasure.toAnswerMeasure PFunctor.FreeM.instMonad",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5433-15055d0c5777-f31488420c42.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52253273447",
-      "updatedAt": "2026-12-28T11:45:02.319Z",
+      "updatedAt": "2026-12-28T11:45:16.714Z",
       "commentId": 8133541272,
       "githubAuthorId": 211718400,
       "prCreatedAt": "2026-12-27T23:46:49Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T11:45:16.714Z"
     },
     {
       "id": "pr-5432-a230d6471f0c-2e1002804bbb",
