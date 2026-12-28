@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "#1129's threshold SUF-CMA factor n - |C| is necessary: weak keys meet its hypotheses, t - 1 corruptions, |C| requests win w.p. 1 - (1 - 2^-k)^(n-|C|) (formal)",
+  "claim": "Proves Tw.result in Lean 4.36.0 over the pinned Statement.SufCma (leanEthereum/leanVM@b813e679), with credited #1129 and #1568 as dependencies: the factor n - |C| of #1129's bound for t-of-n threshold signatures with static corruption of C (Thr.result), which its record says 'is not shown tight', is necessary at |C| = t - 1. Take any base scheme S, a reader mk with msgF (mk r s) = msgReq r, a request r0 and a forgery f0 on msgReq r0, and #1568's weak-key variant W = weak w S (each key flagged independently with probability 1/(w+1); a flagged key accepts every forgery). Correct S mk means: under a key generated from any seed, a signature s on any request r, read as mk r s, is accepted with probability 1 under the lazily sampled permutation. If S is correct: (1) the adversary adv, which asks each corrupted member to sign r0 and returns those signatures and f0 under every flagged member, makes no permutation call and at most |C| signing requests (Budget); (2) it wins #1129's game forgeryGame (thrScheme W n C (|C|+1)) with probability at least hit w (n - |C|) = 1 - (w/(w+1))^(n-|C|). (3) If S has #1129's hypotheses (fresh messages win, costs KG and SG, StronglyUnforgeable S N slack bits) and w + 1 = 2^k, k <= bits, then every adversary with q calls and N requests wins thrScheme W n C t with probability at most (n-|C|)((q + (n-1)KG + N SG) + slack + 2^(bits-k)) 2^-bits: #1129's theorem applied to W. Reading (arithmetic): at q = 0, N = |C| the bound is (n-|C|) 2^-k plus S's terms, and hit >= (n-|C|)/(n-|C|+2^k) (#1568, clause 1), so for n - |C| <= 2^k the bound is attained up to the factor 1 + (n-|C|)/2^k <= 2 and S's terms. Game and model: Statement/SufCma.lean lines 51-66 and 82-90, Statement/RandomPermutation.lean lines 68-77 and 113-115.",
+  "novelty": "New: (1) the first lower bound in #1129's threshold game, matching its factor n - |C|. (2) Its parts: the adversary's costs (adv_budget); correctness carried from one lazy-model run to every fixed permutation by averaging over #532's eager coupling (correct_fix); under a fixed permutation every run wins once a member outside C is flagged (run_wins: corrupted members' answers verify by correctness, flagged members' components by the flag, at least |C| + 1 distinct members appear, and no member outside C is asked on the message); the probability that one of the n - |C| uncorrupted members is flagged (flags_ge). (3) The upper bound composed in Lean, where #1568 left its comparison as prose. Unlike #1568 (N keys, one weak key wins), a lone weak key does not win once t > 1, and weak corrupted keys give nothing. Reused by name: #1129's thrScheme, genKeys, verifyAll, askedOn and theorem; #1568's weak, hit, win, Budget, tail, game_fix, flagged and clauses 4 and 6 of its theorem; #532's eager, fixedImpl and implW1.",
+  "limitations": "The scheme weak w S is artificial (its weakness is a flag in the public key); nothing is said against leanXMSS or leanSPHINCS. The match is at |C| = t - 1 only. S must be perfectly correct, with a reader mk from signing answers to forgeries; a signer that may fail is not covered. The comparison and the factor 2 are arithmetic from clauses 2 and 3 and #1568's clause 1, not one Lean clause; that #1129's additive terms (n-1)KG + N SG and slack are needed is not shown. Clause 3 needs w + 1 = 2^k and k <= bits. Classical adversaries, Keccak-f[1600] modelled as a random permutation, static corruption, as in #1129.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1129",
+      "relationship": "PowerVANO, credited: threshold SUF-CMA with loss factor n - |C|, not shown tight. Dependency; the factor is shown necessary here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1568",
+      "relationship": "brilliantnodes, credited: weak-key variant showing #532's factor N necessary. Dependency; its pattern is carried to threshold signatures."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5332",
+      "relationship": "PowerVANO, open, stopped on statement size, not judged: the weak-key pattern for #975's factor Q. Different scheme; nothing used."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/SufCma.lean#L51-L90",
+      "relationship": "The pinned SUF-CMA game and StronglyUnforgeable, imported unchanged."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/RandomPermutation.lean#L68-L115",
+      "relationship": "The pinned lazily sampled random permutation over Keccak-f[1600] states."
+    }
+  ],
+  "research_direction": "Security reductions for the pinned hash-based SUF-CMA games: matching lower bounds that show where proved losses are tight",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1129",
+        "title": "t-of-n threshold signatures keep SUF-CMA in leanVM's random-permutation game for every scheme: static corruption of C costs a factor n - |C| (formal)",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Its stated limitation (the factor n - |C| is not shown tight) is the gap closed.",
+        "priority_evidence": "Credited record threshold-signatures-suf-cma."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles and bodies of every state up to #5448 were searched on 2026-12-28 for #1129, threshold, weak key, corruption factor and tightness: no lower bound for #1129's game exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/threshold-suf-cma-corruption-factor-is-necessary-weak-keys.json",
+    "reproduce": "pnp check research/submissions/threshold-suf-cma-corruption-factor-is-necessary-weak-keys.json --lean; selected theorem Tw.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-1129-8f5576568a11-996523fc1f60",
+      "use": "thrScheme states the game; Thr.result gives clause 3; genKeys, verifyAll and askedOn enter the proof of clause 2.",
+      "importance": "Essential: the record is about this dependency's factor n - |C|."
+    },
+    {
+      "id": "pr-1568-662ab0ffbed2-dd2aac3afd4e",
+      "use": "weak, hit, win, Adv and Budget state the theorem; clauses 4 and 6 of Wk.result give clause 3's hypotheses; game_fix, tail and flagged, with #532's eager, carry clause 2 to fixed permutations.",
+      "importance": "Essential: it supplies the weak-key scheme and its proved security."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter designed the adversary and proved the bound in Lean."
+  }
+}
