@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Coordinate fork success names a common-prefix centre every branch agrees with off one coordinate",
       "targets": "OracleComp.coordForkCore SetLike.instMembership CoordinateWise.IsCoordSpecialSound lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5495-6c93aa3e8862-371ea88feb7a.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52338541783",
-      "updatedAt": "2026-12-28T18:55:33.494Z",
+      "updatedAt": "2026-12-28T18:55:41.814Z",
       "commentId": 8141553340,
       "githubAuthorId": 346231504,
       "prCreatedAt": "2026-12-28T06:16:37Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T18:55:41.814Z"
     },
     {
       "id": "pr-5489-34e96e9ba9e1-abffbefcde01",
