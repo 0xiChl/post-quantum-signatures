@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact reference budgets and last-use source release for native EthLib XMSS proof merges",
+  "claim": "Release.result proves that consuming a prefix from a pool initialized for the whole schedule emits the native prefix merge and leaves exactly the pool for the suffix. For arbitrary initial pools, execution succeeds iff every handle has sufficient references, and succeeds with an empty pool iff all counts are exact.",
+  "novelty": "The worker receives no immutable source oracle. It must find the bytes through the current handle, append them, decrement that slot and remove it at zero. A per-handle conservation law and a constructive sufficiency induction give both budget characterizations, including unused slots. The exact residual theorem separately establishes byte correctness from canonical initialization.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean#L94-L111",
+      "relationship": "Defines the native ordered serialization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+      "relationship": "The ordered native merge counts every occurrence including repeated parts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4079",
+      "relationship": "My stack compiler schedules a fixed binary tree, without reference-counted source slots."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5204",
+      "relationship": "My scatter-copy schedule assumes immutable sources remain available throughout."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5193",
+      "relationship": "My merge tree accounting concerns intermediate byte volume, not source lifetime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4726",
+      "relationship": "My reusable reply dictionary concerns choosing values to retain, not consuming a fixed ordered stream of source handles."
+    }
+  ],
+  "research_direction": "Implement XMSSProver.claimSet.mergeProofs on ordered handles to shared byte arrays, returning the remaining pool at every prefix.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean#L94-L111",
+        "relationship": "Defines the native ordered serialization.",
+        "title": "EthLib XMSSProver.claimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+        "relationship": "The ordered native merge counts every occurrence including repeated parts.",
+        "title": "leanXMSS claim-set prover and merge have exact 1620-byte accounting: zip-min truncation, per-occurrence cost, no merge deduplication",
+        "authors": [
+          "ujfbeohmtahl"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4079",
+        "relationship": "My stack compiler schedules a fixed binary tree, without reference-counted source slots.",
+        "title": "Byte-optimal stack compilation for ordered EthLib XMSS proof merges with exact output preservation",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5204",
+        "relationship": "My scatter-copy schedule assumes immutable sources remain available throughout.",
+        "title": "Exact completion criterion for out-of-order copies of native EthLib XMSS proof parts",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared ordered merge semantics with tree scheduling, permanent sources and reusable storage to isolate the lifetime of repeated source handles."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/release-pool.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/release-pool.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa built the consuming pool model and proved conservation, sufficiency, exact exhaustion and native prefix correspondence."
+  },
+  "limitations": "Functional pool with natural handles, immutable values and no reload or substitution. Each present slot stores its remaining uses minus one. Release means removing a logical slot, not proving physical reclamation, peak heap usage or signature validity. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
