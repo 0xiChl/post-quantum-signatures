@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Gentle measurement for every effect on pinned jeffreyUpdate: traceDist ≤ √(1−p) and ‖σ − √Eσ√E‖₁ ≤ √(e(4−3e)), sharp suprema (Regula–Lami–Datta formalized)",
+  "claim": "SELECTED THEOREM GentleEffect.result (Lean 4.36.0, imports [QuantumFoundations.GentleMeasurement, QuantumFoundations.QuantumBayes, Mathlib.Tactic], no dependencies). Scope: territory (3), the pinned QuantumFoundations disturbance layer for QROM signature proofs. Library gap closed: the pinned Lüders update Quantum.QuantumBayes.jeffreyUpdate has no disturbance bound; the credited #4946 and #5108 each say so verbatim ('proves no disturbance bound'). This record gives the first one, for every effect, and with it the sharp form of #4724's normalized projective bound and the general-effect case that our #4758 left open (its limitation (2)). Statement, for every finite dimension, every effect E (E ⪰ 0 and 1 − E ⪰ 0) and every density matrix σ, with K = psdSqrt E, p = Re tr(Eσ) and e = 1 − p: (0) Re tr(Kσ) ≥ p, that is √E ⪰ E tested against σ (library lemma trace_sqrt_ge). (U) traceNormH (σ − KσK) ≤ √(e(4 − 3e)) (#4758's convention, no ½). (N) Quantum.traceDist σ (jeffreyUpdate σ E) ≤ √e (#4724's convention); hence ≤ √ε whenever p ≥ 1 − ε, against #4724's √ε + ε/2. (A) Sharpness as a supremum at each e, not for each fixed effect: the pure qubit ψ = (√(1−e), √e) (indexed by Bool) with the projective effect E₀ = diag(1, 0), written out explicitly in the statement, is a density with Re tr(E₀σ) = 1 − e and attains (U) for every 0 ≤ e ≤ 1 and (N) for every 0 ≤ e < 1. Proof: one upstream trace_product_cs_bound on σ − LσL = ½((1−L)σ(1+L) + (1+L)σ(1−L)), L = uK, then (0); no fidelity or Uhlmann theorem (absent on the pin). Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Known mathematics, formalized: both bounds and their sharpness are Regula, Lami and Datta, arXiv:2501.12447 (2025), Lemma 6, for general effects; the normalized √ε form is Wilde, Quantum Information Theory, Lemma 9.4.1 (earlier constants: Winter 1999, √(8ε); Ogawa–Nagaoka 2007, 2√ε). This record does not claim a new bound or a new proof technique. What it adds on the pinned library: (i) the first disturbance bound for the pinned jeffreyUpdate, the gap that #4946 and #5108 name; (ii) the general-effect case 0 ≤ E ≤ 1 with √Eσ√E and the normalized state, which our #4758 (projectors, unnormalized) did not treat; (iii) the sharp normalized constant √ε in place of #4724's √ε + ε/2, which #4724 itself says is not claimed sharp; (iv) the library lemma Re tr(√E σ) ≥ Re tr(Eσ), proved in the eigenbasis of E. Not a premise change of #4758: psdSqrt, jeffreyUpdate, traceDist and (iv) do not occur there. The textbook proof of (N) goes through fidelity and Uhlmann's theorem, which are not available on the pin; the Lean proof uses only trace_product_cs_bound, exists_selfAdjoint_involution_trace_eq_traceNormH and (iv). Duplicate search on 2026-12-28 over all PR states through #5572, titles and bodies ('gentle measurement', 'gentle', 'jeffreyUpdate', 'psdSqrt', 'Lüders', 'Luders', 'Lueders', '4724', '4758', 'disturbance'): only #2982, #3999, #4724, #4735, #4758, #5108, #5115 and #3023 match, none on a general-effect or Lüders disturbance bound. Upstream QuantumFoundations after the pin (be1a5f39, b7537fa8, 30465c17, 810b7a7f) and its open PRs add no gentle-measurement or Lüders disturbance result.",
+  "limitations": "(1) Known result formalized: the bounds and their sharpness are Regula–Lami–Datta Lemma 6 and Wilde Lemma 9.4.1; the record adds the formal proof on the pinned declarations, not new mathematics. (2) Consumer, scoped honestly: outside their own files, no theorem in the pinned QuantumFoundations, VCVio, EthLib, leanVM or OptimalOTS libraries uses jeffreyUpdate or gentle_measurement, so no downstream signature or QROM query bound improves by itself. Its natural users are records on the same objects: #5108's Born-weighted jeffreyUpdate channel and #4946's jeffreyUpdate classification, and #4724's normalized projective law, whose upper bound (N) sharpens. (3) Sharpness is only as a supremum at each e, attained by a pure qubit against a projective effect. For a fixed non-projective effect the bounds are generally not attained (for E = c·1 the normalized distance is 0). Which effects or mixed states attain them is not classified. (4) The refined per-instance forms √((1+p)² − 4a²) and √(1 − a²/p), with a = Re tr(√Eσ), are proved inside the bundle (scaled) but are not root conjuncts, and their equality on pure states is not formalized. (5) The Regula–Lami–Datta plateau under the ε-hypothesis (worst case 2/√3 for ε ≥ 2/3 in the unnormalized form) is formalized only for projectors (#4758), not here. (6) The positivity and Hermiticity proofs of jeffreyUpdate and of the differences are quantified as hypotheses, as in #4724; the witnesses' effect and density properties are proved conjuncts.",
+  "prior_art": [
+    {
+      "reference": "B. Regula, L. Lami, N. Datta, Tight relations and equivalences between smooth relative entropies, arXiv:2501.12447 (2025), Lemma 6 ('a gentler measurement lemma')",
+      "relationship": "Source of the mathematics: for any 0 ≤ M ≤ 1 with Tr Mρ ≥ 1 − ε, ½‖ρ − √Mρ√M‖₁ ≤ √(ε(1 − 3ε/4)) for ε ≤ 2/3 (that is (U)), and ½‖ρ − ρ′‖₁ ≤ √ε for the normalized state (that is (N)), both tight. This record formalizes the general-effect case on the pinned declarations; its Lean proof route is its own."
+    },
+    {
+      "reference": "M. M. Wilde, Quantum Information Theory, 2nd ed., Lemma 9.4.1; A. Winter, IEEE Trans. Inf. Theory 45 (1999); T. Ogawa, H. Nagaoka, IEEE Trans. Inf. Theory 53 (2007)",
+      "relationship": "Gentle measurement lemma: Wilde gives the normalized √ε bound via fidelity ≥ tr(Λρ), which uses √Λ ⪰ Λ (here (0)); Winter and Ogawa–Nagaoka give the earlier unnormalized constants √(8ε) and 2√ε."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/QuantumBayes.lean, PetzRecovery.lean, GentleMeasurement.lean, TraceNorm.lean",
+      "relationship": "Pinned jeffreyUpdate, jeffreyUpdate_denominator and trace_sqrt_conj (no disturbance bound upstream); psdSqrt and psdSqrt_posSemidef; gentle_measurement (projectors, 2√ε; its header leaves the normalized state untreated) and trace_product_cs_bound, the one inequality used; traceNormH, traceDist and exists_selfAdjoint_involution_trace_eq_traceNormH. Earlier record on the same lemma, besides #4724 and #4758: closed #2982 (subnormalized projective frontier e ≤ ‖ρ − PρP‖₁ ≤ 2√e)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4758",
+      "relationship": "Ours, credited: projective unnormalized case √(e(4−3e)) with its qubit witness. Its limitation (2) names the general-effect case and the normalized state, both treated here. The single Cauchy–Schwarz template and the 2×2 trace-norm lemma (traceNormH_fin_two, here re-indexed by Bool) are reused, copied rather than imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4724",
+      "relationship": "Credited (0x507Cb7): normalized projective state PρP/p with 1 − p ≤ traceDist ≤ √ε + ε/2. Its limitation says the upper bound is not claimed sharp; (N) gives the sharp √ε for every effect, in the same traceDist convention."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4946",
+      "relationship": "Credited (0x6510d6): jeffreyUpdate zero-or-density dichotomy and repeat Born law. Its limitation: 'It proves no disturbance bound'. (N) is that bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5108",
+      "relationship": "Credited (0x507Cb7): POVM total Lüders channel built from jeffreyUpdate. Its limitation: 'it proves no disturbance bound'. (U) and (N) bound the disturbance of each branch."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4260",
+      "relationship": "Credited (inescz-cyber): hard Fuchs–van de Graaf direction for a pure target only. It does not give the fidelity route for mixed σ, which is why the Cauchy–Schwarz route is used here."
+    }
+  ],
+  "research_direction": "Exact constants of QuantumFoundations disturbance bounds used for signature QROM arguments",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/QuantumBayes.lean",
+        "title": "QuantumFoundations QuantumBayes.lean: Lüders update jeffreyUpdate",
+        "authors": [
+          "Bas Spitters"
+        ],
+        "relationship": "Object whose disturbance is bounded here; with PetzRecovery.lean, GentleMeasurement.lean and TraceNorm.lean, the source of every declaration in the statement.",
+        "priority_evidence": "QuantumFoundations commit 5ecbeec2 (pinned in Policy v7). Upstream main after the pin changes GentleMeasurement.lean only in DecidableEq plumbing (b7537fa8) and does not touch QuantumBayes.lean or PetzRecovery.lean."
+      }
+    ],
+    "discovery_basis": "Harvest scout of our own and others' credited limitations (#4758(2), #4724, #4946, #5108). Checked numerically before building: 57,314 random cases (d ≤ 6, random effects including projective ones, all ranks) gave no violation of (0), (U) or (N) (maximum excess 9e-15), and the qubit witness attained both bounds; an independent review re-derived the proof and repeated the check on 120,000 cases."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gentle-measurement-tight-every-effect.json",
+    "reproduce": "Run the pinned full Lean verifier (Policy v7 image ba418ed1) on research/artifacts/gentle-measurement-tight-every-effect.json, root GentleEffect.result, imports [QuantumFoundations.GentleMeasurement, QuantumFoundations.QuantumBayes, Mathlib.Tactic], no dependencies. #print axioms gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted (Claude, Anthropic) gap analysis, Lean formalization and verification; human-directed submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
