@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Threshold attempt success plateaus at G/N: exact rerun and total-work law (formal)",
+  "claim": "ThresholdRerun.result prices the pinned VCVio threshold attempt ProbComp.thresholdDraws exactly. For a pool list l with G accepting positions among N, the probability of collecting k accepting challenges is 1 when k=0, exactly G/N for every 1<=k<=G (a plateau in k: the first draw decides, success does not decay with the threshold), and 0 when k>G, with the cliff between k=G and k=G+1 and zero/one frontiers classified. Every outcome collects either 0 or min k G accepting values and inspects at most N values. Complete reruns are geometric with failure mass (N-G)/N: expected attempts N/G (series and tail series exact), and total expected inspected weight per success is sandwiched between W/G and kW/G, combining the exact success probability with the upstream expected-weight bound; expected inspected count per attempt is at most k. Append, reversal, mapping and accepting-filter pool laws are included.",
+  "novelty": "Merged #5264 proves the exact expected weight of one threshold attempt and states in its limitations that it does not bound the success probability or expected number of complete reruns of a threshold finder. This bundle closes exactly that gap for the pinned thresholdDraws: exact success probability G/N with plateau and zero regime, support dichotomy, geometric rerun series N/G and total-work sandwich W/G to kW/G. Upstream VCVio defines thresholdDraws/thresholdWeight and bounds expected weight, but states no success-probability law. Live search 2026-12-28: thresholdDraws success, threshold attempt reruns and success probability threshold attempt have no relevant hits; thresholdWeight only #5264.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5264",
+      "relationship": "Exact expected weight of one attempt; limitations leave success probability and reruns unpriced, priced here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4629",
+      "relationship": "Draw-until exhaustion trichotomy; no threshold success or rerun law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3879",
+      "relationship": "Signer-retry pricing for a different object; no thresholdDraws plateau law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5267",
+      "relationship": "Extractor fork success range; different mechanism from threshold reruns."
+    }
+  ],
+  "research_direction": "Rewinding threshold finders: exact success probability, rerun count and total inspected weight.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5264",
+        "title": "Rewinding threshold-attempt expected weight exact in all regimes: k times average up to the accepting count, saturated formula and equality frontier beyond",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Exact expected weight of one attempt; limitations leave success probability and reruns unpriced, priced here.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4629",
+        "title": "Closed drawWeight exhaustion trichotomy for the plain draw-until loop",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Draw-until exhaustion trichotomy; no threshold success or rerun law.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3879",
+        "title": "Signer-retry frontier: error 1/2 prices retry from (1/2)^t to 1/2, broken keys floor it (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Signer-retry pricing for a different object; no thresholdDraws plateau law.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5267",
+        "title": "One-coordinate CoordinateFork coupling envelope: fork success range at fixed acceptRatio, both endpoints attained, strict gain over upstream bound (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Extractor fork success range; different mechanism from threshold reruns.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Limitations-first: merged #5264 names success probability and expected complete reruns of a threshold finder as not bounded; the plateau law and rerun budget are the independent addition."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/threshold-attempt-rerun-law.json",
+    "reproduce": "Lean 4.36.0, imports as listed; theorem ThresholdRerun.result in the artifact source compiles against the pinned VCVio/Mathlib stack, no sorry."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt. The expected-weight law and upstream threshold attempt are the cited precedents; the exact success probability, support dichotomy and rerun budget are new formalization, and no theorem of another record is imported."
+  },
+  "limitations": "Independent complete reruns of the same fixed pool and acceptance predicate; the geometric series prices rerun count under that independence. No knowledge-error, interactive-prover, hash or concrete signature parameter claim is made, and correlated attempts or a changing pool are not modelled."
+}
