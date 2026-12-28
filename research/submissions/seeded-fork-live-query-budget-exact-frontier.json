@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio seeded-fork live-query budget exact frontier: replay spends at most qb i - 1 live queries, expected count likewise (formal)",
+  "claim": "Exact live-query budget frontier of the pinned VCVio seeded fork (OracleComp.seededForkWithSeedValue, the deterministic core of the Bellare-Neven forking operation behind Fiat-Shamir extraction). The pinned per-index bound isPerIndexQueryBound_seededForkWithSeedValue allows qb i live queries at the fork oracle i, and the pinned expected bound expectedQueryCount_seededForkWithSeedValue_le allows expected unit-cost live-query count qb i. Both are loose by exactly one query: the first seeded run is query-free, the replay seed already contains the fork-slot answer at position s, so the replay spends at most qb i - (s+1) <= qb i - 1 live queries, all at oracle i, and zero when the collision guard fires. Hence for every fixed seed covering qb and every replacement value, seededForkWithSeedValue respects the per-index budget Function.update 0 i (qb i - 1), and averaged over generateSeed and the fresh fork answer its expected live-query count is at most qb i - 1.",
+  "novelty": "Upstream SeededFork proves the qb i per-index bound, the qb i expected bound and the total expected work bound seededForkExpectedQueryWork_le, but never observes that the fork slot itself is seeded, so one unit of the replay allowance is unspendable. The merged seeded-fork success decomposition and the in-flight collision-guard calibration concern success probabilities, not live-query budgets; no merged or open work sharpens the fork replay budget. This closes the budget gap consumed by fork runtime accounting in Fiat-Shamir reductions.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio CryptoFoundations/SeededFork.lean (seededForkWithSeedValue, isPerIndexQueryBound_seededForkWithSeedValue, expectedQueryCount_seededForkWithSeedValue_le, seededForkExpectedQueryWork_le).",
+      "relationship": "Upstream bounds are qb i in both per-index and expected form; the qb i - 1 sharpening and its guard/replay obstacle are not stated."
+    },
+    {
+      "reference": "Merged seeded-fork-success-decomposition-exact-frontier and open seeded-fork-collision-guard-exact-frontier.",
+      "relationship": "Success-probability decomposition and collision-guard calibration; neither bounds live queries of the replay."
+    }
+  ],
+  "research_direction": "Fiat-Shamir / Bellare-Neven forking: exact live-query budget of the seeded-fork replay.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search 2026-12-28: research tree 1748 submissions / 1689 artifacts (seeded-fork slugs only success-decomposition, bound-sharp success probability, sphincs-seeded-fallback; no live-query budget slug), PR search expectedQueryCount_seededFork (0), isPerIndexQueryBound_seededFork (0), seededForkWithSeedValue (only closed #4163 support dichotomy, distinguished)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/seeded-fork-live-query-budget-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports ['VCVio.CryptoFoundations.SeededFork'] (already credited module), lean --trust=0 exit 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the exact seeded-fork collision-guard frontier over the pinned VCVio forking operation, and prepared the formal bundle."
+  },
+  "limitations": "The sharpening is exactly one live query, the seeded fork slot; it improves the replay/expected budget terms of fork runtime accounting and does not change the forking success-probability bound."
+}
