@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Multi-User Parallel-QROM (MAXDEPTH) d-Layer Hypertree Security, End-to-End SLH-DSA and XMSS^MT Composition, and Concrete Parameter Margins",
+  "research_direction": "Multi-user Parallel-QROM (MAXDEPTH) d-layer hypertree uniformity and authenticity, and end-to-end SLH-DSA / XMSS^MT composition with concrete parameter margins",
+  "claim": "Proves `ParallelQromHypertreeTight.result` (dependencies `[]`, 0 self-definitions in the statement, baseline-only over pinned `VCVio` and `QuantumFoundations`).\n\n1. Full `dL`-Layer Multi-User Hypertree Uniformity (`HT-UD`, `dL >= 1`): For `u` users, `dL` layers of height-`h` binary Merkle trees over `p`-chain length-`L` `WOTS+`/`WOTS+C` leaves (`2^h` leaves/tree, arbitrary tree-index graph `childTree` and disclosed-leaf mask `active`), any `d`-depth `Q`-point parallel quantum procedure satisfies two-sided bounds between real `PRF`-seeded disclosed hypertree tables and independent uniform tables: `((8d + 4) Q / |SK| + dL * L * (8d + 4) Q / |Y|) avgTr` and `((4d + 4) Q / |SK| + dL * L * (4d + 4) Q / |Y|) avgTr` (injective `PK.seed`), exact `Q = 0` equality `real = ideal`, and `+ u(u - 1)/(2 |PK|) * T` (random `PK.seed`) — linear in `dL * L`, with zero `u`, `|TIdx|`, `2^h`, `h`, `p`, or square-root loss.\n2. Full `dL`-Layer Multi-User Hypertree Authenticity (`HT-AUTH`): For any extractor `out` independent of the hypertree address domain `adrs : ((AP + AC) + (AT + AN)) -> ADRS`, producing a `dL`-layer chain of `WOTS+`/`WOTS+C` + height-`h` Merkle openings matching the top root on any inactive or fresh bottom-layer leaf `(active i 0 tr0 lf0 = false \\/ mBot != botMsg i tr0 lf0)` has probability `<= ((8d + 4) Q / |SK| + dL * (L * ((16d + 4) Q + 2 p) + (h + 1 + L) * (2 + 8 d Q)) / |Y|) avgTr` (injective `PK.seed`) and `+ u(u - 1)/(2 |PK|) * T` (random `PK.seed`) — linear in `dL`, `L`, `h`, `p`, and `d Q`, with zero `u`, `|TIdx|`, `2^h`, or square-root loss.\n3. End-to-End `SLH-DSA` / `XMSS^MT` `H_msg` + Hypertree Composition: For any domain-separated message hash `adrsM` disjoint from `adrs`, arbitrary digest/index extractor `extract : Y -> (Fin dL -> Fin (2^h)) * D`, validity predicate `validD`, and bad-leaf/FTS-covering predicate `badLeaf` with per-user density `<= p_bad`, full end-to-end opening probability is bounded by `((2 + 8 d Q) p_bad + authC d Q) avgTr` (injective `PK.seed`) and `+ u(u - 1)/(2 |PK|) * T` (random `PK.seed`).\n4. Universal Symbolic & Concrete `2^-exp` Parameter Margin: Proves total security coefficient `<= 2^-exp` whenever `exp + ld + lQ + 6 <= min(lbad, bits)`, `exp + ld + lQ + ldL + lL + 9 <= bits`, `exp + ld + lQ + ldL + lh + 8 <= bits`, `exp + ldL + lL + lp + 5 <= bits`, and `exp + 2 lu + 1 <= bits`, instantiating directly to FIPS 205 `SLH-DSA-128s`/`128f`/`192s`/`256s`, 144-bit `Hegota` `leanSPHINCS`, and `XMSS^MT`.",
+  "novelty": "First machine-checked Parallel-QROM (`MAXDEPTH`) multi-user security proof for a complete `dL`-layer Merkle + `WOTS+`/`WOTS+C` hypertree and end-to-end `SLH-DSA` / `XMSS^MT` composition (`H_msg -> FTS/leaf -> dL-layer hypertree`), simultaneously eliminating user-count `u`, tree-count `|TIdx|`, leaf-count `2^h`, and O2H square-root losses across all `dL` layers.\n\nClosest prior art: `#1952` formalizes single-user sequential QROM `leanSPHINCS`; `#4811` and `#4857` study `r`-time `WOTS+C` and threshold `XMSS`; `#5183` proves depth-1 `MU-PRF`; `#5252` proves single-step `SM-DT-DSPR`/`UD`; `#5290` proves depth-2 leaf preimage; `#5307` proves isolated `WOTS+`/`WOTS+C` chains (no Merkle trees, no multi-layer hypertree, no `H_msg` composition); `#5341` proves `k`-tree `FORS`/`FORS+C`/`PORS+FP` few-time signatures (single-level trees, no multi-layer `dL`-layer hypertree or `WOTS+` signing of child roots).\n\nNew proof steps: (1) Coupled `dL * L`-step hybrid schedule (`stepAt L m r`) telescoping bottom-up across all `dL` layers and `L` chain positions simultaneously, where each step lazily reprograms only the active layer's chain-step slice while upper-layer payloads adapt inductively (`avg_ht_step_lazy`, `ht_ud_inj`). (2) Minimal-layer hypertree witness extraction (`first_ht_layer_witness`): given any valid `dL`-layer opening on a fresh or inactive bottom leaf, extracts the lowest layer `l < dL` where the reconstructed root matches the real root while the signed payload is fresh or inactive, reducing full `dL`-layer authenticity to a union of per-layer Merkle-node, leaf-compression, and `WOTS+`/`WOTS+C` chain-step witnesses closed via `twoStage_avoid_dep_bound`. (3) Parallel-QROM composition of `H_msg` slice set-hitting O2H (`(2 + 8 d Q) p_bad`) with `H`-dependent `HT-AUTH` via an `adrsM`-reading outer extractor.",
+  "prior_art": [
+    {
+      "reference": "NIST FIPS 205 (SLH-DSA, Sections 5-9: WOTS+, XMSS, Hypertree) & RFC 8391 (XMSS^MT)",
+      "relationship": "Defines the `d`-layer hypertree (`WOTS+` + height-`h` Merkle trees signing child roots across `d` layers) and `H_msg` composition. This PR proves tight Parallel-QROM (MAXDEPTH) multi-user `HT-UD`, `HT-AUTH`, and end-to-end composition."
+    },
+    {
+      "reference": "Hulsing & Kudinov (ASIACRYPT 2022 / ePrint 2022/1061) & Bernstein et al. (CCS 2019, SPHINCS+)",
+      "relationship": "Establishes sequential-QROM multi-target security for `SPHINCS+`/`SLH-DSA` hypertrees. This PR lifts the full `dL`-layer hypertree and `H_msg` composition to Parallel-QROM (MAXDEPTH) with linear-in-`dL`, square-root-free bounds."
+    },
+    {
+      "reference": "Ambainis, Hamburg & Unruh (CRYPTO 2019 / ePrint 2018/904) & Chung, Guo, Liu & Qian (FOCS 2020 / ePrint 2020/1305)",
+      "relationship": "Provides O2H and parallel-QROM foundations; extended here to bottom-up `dL * L` schedule telescoping, minimal-layer witness extraction, and two-stage avoiding-fiber O2H without square-root or `2^h` blowup."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #1952, #4811, #4857, #5183, #5252, #5290, #5307, and #5341",
+      "relationship": "Cover sequential leanSPHINCS (#1952), WOTS+C/threshold XMSS (#4811, #4857), MU-PRF (#5183), single-step SM-DT-DSPR/UD (#5252), depth-2 preimage (#5290), isolated WOTS+ chains (#5307), and single-level FORS/FORS+C/PORS+FP (#5341). This PR completes the full `dL`-layer hypertree and end-to-end `SLH-DSA`/`XMSS^MT` composition."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 & lean-crypto-foundations/QuantumFoundations@5ecbeec2",
+      "relationship": "Imported unchanged: parallel quantum oracle runtime, Kraus decompositions, query and charge bounds."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+        "title": "Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Specifies the `d`-layer hypertree (`WOTS+` + Merkle) and `H_msg` composition in `SLH-DSA`. This PR proves tight Parallel-QROM (MAXDEPTH) multi-user `HT-UD`, `HT-AUTH`, and end-to-end `H_msg` + hypertree composition.",
+        "priority_evidence": "NIST FIPS 205 (2024), Sections 5-9."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/1061",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hulsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Analyzes sequential-QROM multi-target security for `SLH-DSA` hypertrees; lifted here to Parallel-QROM (MAXDEPTH) with coupled `dL * L` schedule telescoping, minimal-layer witness extraction, and concrete `2^-exp` bounds.",
+        "priority_evidence": "ASIACRYPT 2022 / IACR ePrint 2022/1061."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/904",
+        "title": "Quantum security proofs using semi-classical oracles",
+        "authors": [
+          "Andris Ambainis",
+          "Mike Hamburg",
+          "Dominique Unruh"
+        ],
+        "relationship": "Provides O2H foundations; extended here to multi-layer hypertree avoiding-fiber O2H and `H_msg` slice set-hitting composition without square-root loss.",
+        "priority_evidence": "CRYPTO 2019 / IACR ePrint 2018/904."
+      }
+    ],
+    "discovery_basis": "On 2026-12-27 we surveyed MuncleUscles/post-quantum-signatures and pq-theory (open, merged, and closed PRs matching hypertree, XMSS^MT, SLH-DSA, leanSPHINCS, WOTS+, Merkle, MAXDEPTH). No Parallel-QROM (MAXDEPTH) multi-user `dL`-layer hypertree uniformity/authenticity theorem or end-to-end `H_msg` + hypertree composition theorem with square-root-free linear-in-`dL` bounds exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-hypertree-mu-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-hypertree-mu-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `2bf28cf85158180434ac5f994d776bd915f8fae29d32c64636711232ba053ff2`, `statement_hash` `5e9266518f4d90413b00e385c35e9a8ce7f7f31903bcd1775770b975df6d00da` (32297 B), source 245833 B, bundle 249471 B, `leanexport` 255.92 MB / 4,720,758 interned nodes, `IntakeProbe` `truncated: false, fallen: 0`, kernels: leanchecker 42.54s, leanchecker-paranoid 50.41s, lean4lean 51.26s, nanoda_bin 12.91s, con-leche 33.91s, con-ron 42.85s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromHypertreeTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models tweakable hash calls as a quantum random oracle (QROM) rather than a concrete permutation or sponge (SHAKE256, SHA-256, Poseidon2). Proves static multi-user hypertree uniformity and authenticity for arbitrary fixed per-user disclosed-leaf masks `active` and bottom-layer payloads `botMsg` (modeling any fixed transcript of signed child roots / FTS public keys); fully adaptive chosen-message signing oracles are not modeled inside the runtime. The `badLeaf` event abstracts the bottom-layer FTS/subset-resilience condition via its per-user digest density `p_bad`, which instantiates directly with the exact `FORS`/`FORS+C`/`PORS+FP` covering bounds of `#5341`. The universal `2^-exp` margin uses small constant bit overheads (`6`, `9`, `8`, `5`, `1`) valid uniformly for all `dL >= 1` and `d, Q, h, L, p, u >= 0`."
+}
