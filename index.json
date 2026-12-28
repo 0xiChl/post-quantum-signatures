@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Scheme-constraint independence frontier for OptimalOTS DAG schemes: each of the four Dag.Scheme fields violated alone, budget violations sharp by one (formal)",
       "targets": "OptimalOTS.Dag.Scheme OptimalOTS.Dag.numCuts OptimalOTS.Dag.Graph.size OptimalOTS.Dag.Scheme.graph SetLike.instMembership OptimalOTS.Dag.Scheme.sets OptimalOTS.Dag.Graph.root OptimalOTS.Dag.Graph.Visited OptimalOTS.Dag.NodeKind.IsSource",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5501-25d55233ce74-238095d71b31.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52366137565",
-      "updatedAt": "2026-12-28T22:18:44.423Z",
+      "updatedAt": "2026-12-28T22:18:50.814Z",
       "commentId": 8142164214,
       "githubAuthorId": 111053098,
       "prCreatedAt": "2026-12-28T06:56:17Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T22:18:50.814Z"
     },
     {
       "id": "pr-5497-d224f3cd32d2-fe091eee128e",
