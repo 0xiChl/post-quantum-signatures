@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio counted signature experiment cost-map exact frontier: observation commutes for all views and adversaries iff additive homomorphism",
+  "claim": "Over the pinned VCVio declarations SignatureAlg.SigningView.countedExperiment and SignatureAlg.SigningView.countedExperiment_mapCost (VCVio@de1c84d6, module VCVio.CryptoFoundations.SignatureAlg.CountedExperiment.CostMap), the selected theorem Contribution.countedCostMap_homomorphism_exact_frontier gives the exact frontier of observing the accumulated cost of a counted signature experiment through a map f. The observation map, which replaces the accumulated cost by f of that cost while preserving the forgery candidate, the raw signing-reply log and the verification result, commutes with the counted experiment for every oracle specification, signing view, adversary and declared event policy, turning the policy into f composed with the policy, if and only if f is an additive monoid homomorphism: f 0 = 0 and f (a + b) = f a + f b for all costs a and b. Sufficiency is the pinned homomorphic observation law. Necessity is sharp and witnessed inside the experiment itself: a quiet experiment with no charged event forces f 0 = 0, and a concrete experiment whose adversary makes two signing attempts charged a and then b, with ambient traffic charged nothing, forces f (a + b) = f a + f b. Hence no capped, rounded, thresholded or otherwise non-homomorphic cost observation commutes with the counted experiment in general; exact phase-and-input cost accounting for signing experiments can be post-processed compositionally exactly along additive homomorphisms. The pinned module proves the homomorphic direction only and states no necessity or frontier.",
+  "novelty": "Searched on 2026-12-28 GitHub PR titles and bodies in MuncleUscles/post-quantum-signatures: countedExperiment_mapCost, mapCostHom and countedExperiment_relabel have zero hits; countedExperiment has four hits, closed #4830 advantage preservation, #3276 phase-cost decomposition, #4823 encoding signer cost and one further counted-experiment claim, none stating a homomorphism necessity frontier for cost observation. The live bricks index (generated 2026-12-27T21:04:25Z, 6565 bricks) contains countedExperiment_mapCost and mapCostHom zero times. The local ledger of 709 slugs has no such slug. This is a new family, distinct from the live stateful-fiat-shamir and perfect-merkle-root claims, the credited rom-forger-count claim, and the rejected coordinate-fork, block-fork, block-children, reservoir, Fischlin, discrete-log, noisy-learning, sigma, det-vector, iden-scheme, aggregate, same-message, euf-nma and gpv families.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/CountedExperiment/CostMap.lean",
+      "relationship": "Pinned upstream module: proves that an additive homomorphism transforms declared event costs and the accumulated total while preserving candidate, signing log and verification. It states no converse: no necessity of the homomorphism laws for an arbitrary cost map."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3276",
+      "relationship": "Closed neighbouring claim: exact phase-cost decomposition of the counted signature experiment. Different statement; no cost-observation map and no homomorphism frontier."
+    }
+  ],
+  "research_direction": "Exact cost-observation frontier of the counted signature experiment: homomorphism necessity and sufficiency",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/CountedExperiment/CostMap.lean",
+        "title": "VCVio homomorphic observations of counted signature experiments pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned specification; the root theorem is stated directly over its countedExperiment and countedExperiment_mapCost declarations, imported in the artifact.",
+        "priority_evidence": "Pinned commit de1c84d6 predates this submission; track policy read on 2026-12-28."
+      }
+    ],
+    "discovery_basis": "Audited on 2026-12-28: GitHub PR title+body search countedExperiment_mapCost, mapCostHom, countedExperiment_relabel total 0, countedExperiment only closed #4830/#3276/#4823 neighbours; live bricks index generated 2026-12-27T21:04:25Z with countedExperiment_mapCost and mapCostHom zero occurrences; local ledger 709 slugs with no such slug."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/counted-cost-map-homomorphism-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/counted-cost-map-homomorphism-exact-frontier.json --lean with the track-pinned tools (Policy v7). Selected theorem Contribution.countedCostMap_homomorphism_exact_frontier, imports [VCVio.CryptoFoundations.SignatureAlg.CountedExperiment.CostMap]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned VCVio module; axioms propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after the three-way dedup search, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: exact necessary and sufficient condition on a cost map for commuting with the counted signature experiment uniformly over all specifications, views, adversaries and policies. For a single fixed experiment a non-homomorphic map can still agree on the costs that occur. Merit risk is medium-high: sufficiency is the pinned homomorphic observation law and the new content is the necessity frontier with concrete two-attempt and quiet witnesses, disclosed as such; neighbouring counted-experiment claims #4830, #3276 and #4823 closed unmerged."
+}
