@@ -1,6 +1,39 @@
 {
   "entries": [
     {
+      "id": "pr-5398-f67fc8b958dc-d5c1a8030d2a",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 5398,
+      "head": "f67fc8b958dc062cc698d68ae25bb4bec977c0c7",
+      "wallet": "0x8A1Ab975A73F1AD2393Fdd5D788a2fEe6959BAC3",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Plain-predicate price checker wchkW soundness at q=2^20",
+      "targets": "NPow.toPow Monoid.toNPow HashSig.digestBits lambda",
+      "status": "rejected",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-157-ded52f575ede-acdb13eae7d4",
+        "pr-197-aee4701fe2e2-f5066ddf1b41",
+        "pr-634-f8d2ed597aef-c114cab9c71c",
+        "pr-156-970aa68cd9c5-7dbcbd3318a4"
+      ],
+      "report": "reports/pr-5398-f67fc8b958dc-d5c1a8030d2a.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52207529672",
+      "updatedAt": "2026-12-28T07:12:53.230Z",
+      "commentId": 8130099917,
+      "githubAuthorId": 158376188,
+      "prCreatedAt": "2026-12-27T20:45:34Z",
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T07:12:53.230Z"
+    },
+    {
       "id": "pr-5401-f24d1edb0182-c5e5aa3957ce",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -24,37 +57,6 @@
       "commentId": 8130505284,
       "githubAuthorId": 57105473,
       "prCreatedAt": "2026-12-27T20:57:37Z",
-      "needsResume": true
-    },
-    {
-      "id": "pr-5398-f67fc8b958dc-d5c1a8030d2a",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 5398,
-      "head": "f67fc8b958dc062cc698d68ae25bb4bec977c0c7",
-      "wallet": "0x8A1Ab975A73F1AD2393Fdd5D788a2fEe6959BAC3",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Plain-predicate price checker wchkW soundness at q=2^20",
-      "targets": "NPow.toPow Monoid.toNPow HashSig.digestBits lambda",
-      "status": "provisional",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-157-ded52f575ede-acdb13eae7d4",
-        "pr-197-aee4701fe2e2-f5066ddf1b41",
-        "pr-634-f8d2ed597aef-c114cab9c71c",
-        "pr-156-970aa68cd9c5-7dbcbd3318a4"
-      ],
-      "report": "reports/pr-5398-f67fc8b958dc-d5c1a8030d2a.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52207529672",
-      "updatedAt": "2026-12-28T07:12:46.799Z",
-      "commentId": 8130099917,
-      "githubAuthorId": 158376188,
-      "prCreatedAt": "2026-12-27T20:45:34Z",
       "needsResume": true
     },
     {
