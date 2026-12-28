@@ -21,14 +21,38 @@
       "impactReserve": "45",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-5452-6f8775a9add4-266cac73c7d1",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-2391-f932478106c2-8cf2d37833a6",
+            "points": "15",
+            "reason_excerpt": "The downstream games substantively reuse this artifact's Base, blockVerify, authorityKey and Returned definitions to specify verification and authority-specific freshness. This is useful but replaceable modeling infrastructure. The census and trichotomy are not needed to derive the probability bounds, and the proof's logically unused theorem wrapper adds no credit. Award is for infrastructure reuse, not discovery.",
+            "reason_hash": "997c532ddae7b2d1b4b47cc5e90d40e8c878e90c13ee6ddfd1428cc5fe7fcb52"
+          },
+          {
+            "band": 2,
+            "id": "pr-532-d943fbe24b94-22d4e1c1d832",
+            "points": "30",
+            "reason_excerpt": "Substantive reuse extends beyond importing a game definition: eager and fixedImpl support the fixed-permutation comparison used to drop other block verifications, the simulation and cost lemmas carry the reductions, and MultiKey.result at two keys directly supplies the both-honest-authorities bound. Replacing these artifacts would require reconstructing a significant proof layer. This credits demonstrated formal reuse, not discovery of the known multi-key principle.",
+            "reason_hash": "2e17998854cf6db98c055ef98b09f9cad1e4aa26d26ec1fdfad337e1b2de72c1"
+          }
+        ],
+        "reason": "Allocate three bands total, paying 45 points exclusively from the existing attribution reserve. The earlier block model and the multi-key proof machinery perform distinct roles; neither receives credit for the downstream result's newly proved block-selection and verification-comparison steps. The supplied evidence supports a meaningful extension rather than citation-only use, circular attribution or duplicate awards. Identity and account arrangements play no role. The upfront payout and fixed total budget remain unchanged, and no recursive attribution occurs."
+      },
       "dependencies": [
         "pr-2391-f932478106c2-8cf2d37833a6",
         "pr-532-d943fbe24b94-22d4e1c1d832"
       ],
       "report": "reports/pr-5452-6f8775a9add4-266cac73c7d1.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52304788145",
-      "updatedAt": "2026-12-28T14:45:33.251Z",
+      "updatedAt": "2026-12-28T14:45:41.789Z",
       "commentId": 8136516101,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-28T02:13:11Z",
