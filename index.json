@@ -15,7 +15,7 @@
       "title": "Message binding of pinned leanSPHINCS in leanVM's random-permutation model: one signature for two messages has probability at most about 69 q^2 2^-128 (formal)",
       "targets": "Common.PermutationQuery LeanVM.Semantics.KeccakState Common.RandomPermutationOracles Common.QueryCostAtMost Common.permutationCallCost ENNReal.instLE PFunctor.FreeM OracleSpec.toPFunctor OracleComp.instEvalDistSemantics",
       "status": "credited",
-      "points": "380",
+      "points": "413",
       "walletTotalPoints": {
         "impact_points": "199",
         "initial_points": "5815",
@@ -36,15 +36,15 @@
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "33",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-5362-859cf1b0a336-99345accbeef",
-        "status": "provisional",
+        "status": "settled",
         "budget": 95,
         "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "62",
+        "returned_points": "33",
         "allocations": [
           {
             "band": 2,
@@ -61,7 +61,7 @@
       ],
       "report": "reports/pr-5362-859cf1b0a336-99345accbeef.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52203443625",
-      "updatedAt": "2026-12-28T03:44:47.606Z",
+      "updatedAt": "2026-12-28T03:44:58.446Z",
       "commentId": 8125399441,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-27T16:42:44Z",
