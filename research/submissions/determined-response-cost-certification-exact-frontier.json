@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Determined-response cost certification exact frontier: one handler run decides worst-case query cost iff responses are determined",
+  "claim": "One theorem, Contribution.determined_response_cost_certification_exact_frontier, over the pinned VCVio determined-cost interface (OracleComp.WorstCaseCostBound, CostModel, QueryImpl.withAddCost, VCVio de1c84d6), the query-cost accounting layer used to certify verifier and adversary work in Fiat-Shamir / hash-based signature analyses. For a fixed deterministic handler answer into Id, the exact iff frontier holds: every oracle response equals the handler's answer if and only if, for every program, every additive cost model and every budget, the worst-case cost bound holds exactly when the single instrumented handler run records cost at most the budget. So single-run deterministic cost certification is sound and complete for worst-case query cost precisely in the determined-response regime, and in no other regime. Necessity is sharp, by an explicit witness: at any query admitting a response different from the handler's, the program that queries once and re-queries exactly when the response is not the handler's has recorded handler cost exactly 1 under unit cost, yet admits no worst-case bound 1, because the non-handler response forces the second query on a completed path. Hence the determined-response hypothesis of the upstream one-directional certification lemma is not an artifact of its proof: it is the exact boundary, with a two-query witness on the failing side.",
+  "novelty": "Upstream VCVio DeterminedCost proves only the forward direction: if every response equals the handler's answer, a worst-case cost bound is equivalent to a bound on the handler execution (worstCaseCostBound_iff_of_forall_eq_answer), and a handler execution is always one completed path. It does not prove necessity, and no sharpness witness is given. This entry proves the exact frontier: the equivalence for all programs, cost models and budgets holds if and only if responses are determined by the handler, with an explicit two-query program (handler cost exactly 1, no worst-case bound 1) at any undetermined query. GitHub search on the track (2026-12-28, connector API): DeterminedCost 0 hits, costDist 0 hits, CostModel 1 hit (#4772, completed-path vs structural query-budget, different statement), WorstCaseCostBound 1 hit (same #4772). Different family from Merkle, rewinding, gamma-spread, entropy-smoothing, hash-and-mac, incomparable-encoding, schwartz-zippel, indexed-chain, first-success, managed-ro-nma, sigma challenge restriction, RadixEncoding, AggregateSignatureAlg, Fischlin, HashCommitment, CanonicalEncoding/Wire, PairingDLog, XMSS and salted-merkle.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/DeterminedCost.lean",
+      "relationship": "Defines the determined-response setting and proves the forward certification equivalence worstCaseCostBound_iff_of_forall_eq_answer; no necessity direction or sharpness witness."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/CostModel.lean",
+      "relationship": "Defines CostModel, WorstCaseCostBound, costDist and worstCaseCostBound_query_bind_iff used for the sharpness witness; no determined-response classification."
+    }
+  ],
+  "research_direction": "Exact determined-response frontier for single-run deterministic certification of worst-case oracle query cost.",
+  "provenance": {
+    "discovery_basis": "Read VCVio OracleComp/QueryTracking/DeterminedCost at Policy v7 pin de1c84d6 (VCVio prefix in post-quantum-signatures-config/.open-math/open-policy.json libraries): forward equivalence only, doc comment frames determined responses as the regime where one handler run certifies worst-case cost, no necessity. GitHub PR search on MuncleUscles/post-quantum-signatures (2026-12-28, connector API): DeterminedCost 0 hits, costDist 0, CostModel 1 (#4772 structural budget, different), WorstCaseCostBound 1 (same). Neighbouring saturated families checked and avoided: SyncSignatureAlg 17, IdenSchemeWithAbort 15, HashAndSign 14, CommitmentScheme 10, SM-DT-UD cap frontier occupied by open #5408, withVerify/PerfectlyComplete already done (#3920/#3359), OneWay/TrapdoorPermutation done (#4025/#5052). Local proofs/spec slugs: no determined-cost entry. Limits: search-API title/body matching, not every PR body read in full.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision; upstream proves only the forward direction.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/DeterminedCost.lean",
+        "relationship": "Forward certification equivalence under determined responses; exact iff frontier and sharpness witness proved here.",
+        "title": "VCVio.OracleComp.QueryTracking.DeterminedCost at the pinned Policy v7 commit"
+      },
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/CostModel.lean",
+        "relationship": "CostModel/WorstCaseCostBound/costDist definitions and query-bind characterization used in the witness.",
+        "title": "VCVio.OracleComp.QueryTracking.CostModel at the pinned Policy v7 commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/determined-response-cost-certification-exact-frontier.json",
+    "reproduce": "Verified locally on 2026-12-28 with Lean 4.36.0 and VCVio at de1c84d6a948a3f7f6b379d94dd4358904188b34: lake env lean --trust=0 on the proof file (single listed import + namespace Contribution source, no import lines inside the namespace source) exited 0, and #print axioms Contribution.determined_response_cost_certification_exact_frontier reports only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I read the pinned VCVio DeterminedCost module, which proves single-run cost certification only under determined responses, checked GitHub PR search for DeterminedCost/costDist (0 hits) and neighbouring families (sync signatures, identification with abort, hash-and-sign, commitments, SM-DT-UD cap, withVerify, one-way functions all saturated or occupied), and proved the exact frontier: certification equivalence for all programs, cost models and budgets iff responses are determined, with an explicit two-query sharpness witness (handler cost exactly 1, no worst-case bound 1) at any undetermined query, via the upstream forward lemma and a costDist support computation."
+  },
+  "limitations": "This is about the pinned VCVio WorstCaseCostBound/CostModel query-cost accounting exactly as stated, for a fixed deterministic handler into Id and decidable response equality; it bounds declared query costs only, not computation inside the handler, and claims no sig_bytes/verifier_hashes/eip7623_total_gas/signing_hashes/q_s improvement and no unforgeability bound for any concrete signature scheme."
+}
