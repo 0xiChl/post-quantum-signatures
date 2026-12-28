@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Adaptive opening-size split for vector-commitment hiding: two-message advantage at most twice the sum of fixed-size simulation errors",
+  "claim": "One Lean theorem, Contribution.twoMessageHidingAdvantage_adaptive_le (pinned VCVio VectorCommitment.Hiding). The pinned module fixes the opening size q in TwoMessageHiding/SimulationHidingWith and states the adaptive-size split is not proved there. This proves it: if one simulator achieves SimulationHiding with error zeta q t at every fixed opening size q, then every two-message adversary making at most t oracle queries, choosing its opening set Q adaptively after its oracle answers, has twoMessageHidingAdvantage at most 2 * sum_{q=0}^{ell} zeta q t. The proof decomposes the joint law of the adversary choice and the random-oracle cache by |Q|; each q-part differs from the fixed-size restriction only by a diagonal term identical in both worlds, which cancels in absDiff, and each restriction is charged 2*zeta q t. A satisfiable example (constant Unit scheme, zeta=0) is included.",
+  "novelty": "Pinned VectorCommitment.Hiding header explicitly states the adaptive |Q| split bound 2*sum zeta(q,t) is not proved there; live searches 2026-12-28 for twoMessageHiding, simulation hiding adaptive, VectorCommitment hiding returned no competing result. Closest credited #4785 is a fixed-size exact frontier (OpensExactly ell collapses both advantages, q<ell attains 1, factor 2 attained); this is not an exact frontier but the missing adaptive-size decomposition bound for arbitrary zeta, a bound-plus-combination over all opening sizes. Open #5315 is above-capacity vacuity, a different statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4785",
+      "relationship": "Closest credited: fixed-opening-size exact frontier for pinned VC hiding. Different statement: this bounds an adaptive-size adversary by twice the sum of per-size simulation errors for arbitrary zeta, closing the split the pinned module states is unproved."
+    }
+  ],
+  "research_direction": "Hash-based signatures: Merkle vector-commitment hiding in signature aggregation openings, Chiesa-Yogev Lemma 18.6.3 adaptive opening sizes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4785",
+        "title": "VCVio vector-commitment hiding exact frontier: opening threshold l collapses both advantages, q<l attains 1, simulation hybrid factor 2 attained (formal)",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "Credited fixed-size frontier on the same pinned hiding notions whose adaptive-size split this theorem proves.",
+        "priority_evidence": "Credited #4785 in local corpus snapshot 2026-12-27; pinned VCVio CryptoFoundations/VectorCommitment/Hiding.lean header read verbatim 2026-12-28 stating the split is not proved there."
+      }
+    ],
+    "discovery_basis": "Pinned VCVio VectorCommitment/Hiding.lean read 2026-12-28; Statistical notions section states TwoMessageHiding/SimulationHidingWith fix q and an adaptive-size adversary is not covered, with the 2*sum zeta split named as unproved."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vc-hiding-adaptive-opening-size-split.json",
+    "reproduce": "Local Lean compile against pinned VCVio via serial throttle (lake env lean HidingSplitFull.lean, zero sorry); claim-gate --track post-quantum-signatures --priority writer --triviality-percent 25."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "The bound sums zeta over all ell+1 opening sizes, so it is lossy by up to a factor ell+1 against a size-aware simulator; no concrete Merkle zeta instantiation or tightness claim is made. SimulationHiding (one simulator for all sizes/budgets) is assumed as pinned; simulator query budget s is unconstrained in the conclusion."
+}
