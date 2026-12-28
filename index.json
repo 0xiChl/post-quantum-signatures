@@ -14,8 +14,13 @@
       "verification": "verified",
       "title": "Block-level sanitizable signatures (#2391): fresh-block forgeries cost the base SUF-CMA bound, no loss per authority, factor 2 for both (formal)",
       "targets": "OracleSpec.QueryLog OracleSpec.ofFn Common.SufCma.SignerReturnedForgery Common.SufCma.Scheme.winningCondition Common.SufCma.StronglyUnforgeable Common.QueryCostAtMost Common.PermutationQuery LeanVM.Semantics.KeccakState",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "180",
+      "awardBudget": "225",
+      "initialPaid": "180",
+      "impactReserve": "45",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-2391-f932478106c2-8cf2d37833a6",
@@ -23,11 +28,12 @@
       ],
       "report": "reports/pr-5452-6f8775a9add4-266cac73c7d1.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52304788145",
-      "updatedAt": "2026-12-28T14:43:10.896Z",
+      "updatedAt": "2026-12-28T14:43:19.435Z",
       "commentId": 8136516101,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-28T02:13:11Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-28T14:43:19.435Z"
     },
     {
       "id": "pr-5453-a3fbb3790b0a-6271e915b0a3",
