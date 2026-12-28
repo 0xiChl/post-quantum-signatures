@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "OptimalOTS shadowed cuts: the signing loop caches its own index, so a forger succeeds exactly as often as honest verification (formal)",
+  "research_direction": "Whether shadowed-disclosure malleability of the pinned OptimalOTS DAG reaches the security experiment once the shared oracle is formalized.",
+  "claim": "Selected theorem NotSecure.exists_forger_matching_honest_acceptance (imports OptimalOTS.Dag at the pinned tree, one dependency, no candidate-defined constant in the statement). For every pinned OptimalOTS.Dag.Scheme S and message m, if every cut hides a positive-length node that reconstruction never visits, then there exists an Adversary A whose forgery experiment succeeds with exactly the probability that an honest signature is accepted: probTrue (experiment S A) = probTrue (keygen, sign, verify composed). The right-hand side is the correctness probability of the scheme itself, so a scheme that signs and verifies correctly at all is broken at precisely that rate. The same source also derives not Scheme.Secure from this identity together with a cost bound and an acceptance threshold.",
+  "novelty": "Dependency #615 proved shadowed-disclosure malleability only at the verification-branch level, and its own limitations field records that it is not stated as not Scheme.Secure because the signing-failure probability and the oracle sharing of the experiment are argued in prose, not formalized. This record formalizes exactly that: the signing loop leaves the hash of the nonce it returns in the shared cache, which pins the index the verifier reads, which makes the forger deterministic and its substituted disclosure verify identically. Three earlier attempts to state insecurity for this scheme failed to verify.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/615",
+      "relationship": "Dependency. Supplies shadowed-disclosure malleability per cut; its limitations field names the oracle-sharing gap this record closes."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reading the limitations of #615 identified the oracle shared between sign and verify as the only missing step. An induction over the signing loop showed every accepted trial must have queried the index, so the nonce hash is cached when signing returns, and the random-oracle cache law then makes the verifier index query deterministic."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-signing-index-forgery-matches-honest-acceptance.json",
+    "reproduce": "Elaborate the artifact source over the pinned OptimalOTS tree (imports OptimalOTS.Dag). No sorry, no admit, no native_decide; axioms are exactly propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-615-4525ec8e9043-e1cb2378c026",
+      "use": "The result theorem of ShadowedDisclosure supplies, per cut, a shadowed node of positive length and a payload mutation that differs from the honest disclosure, has the same length, and leaves the verification branch an identical computation.",
+      "importance": "Essential. The forger constructed here is exactly that mutation applied at the cut the cached index names; without it there is no substituted disclosure that reconstructs the same root."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "An AI agent session wrote the Lean development and the record."
+  },
+  "limitations": "Insecurity is derived, not unconditional: the not Scheme.Secure corollary takes the honest acceptance probability as an explicit hypothesis, because the pinned Dag.lean proves no correctness lemma for sign and verify, and takes a cost bound for the forgery experiment as a second hypothesis. The selected statement avoids both by asserting the probability identity, which is unconditional given the shadowed-cut hypothesis. The forger makes one index query and no others; its concrete cost is not computed here."
+}
