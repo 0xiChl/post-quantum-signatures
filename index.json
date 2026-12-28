@@ -1,6 +1,82 @@
 {
   "entries": [
     {
+      "id": "pr-5452-6f8775a9add4-266cac73c7d1",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 5452,
+      "head": "6f8775a9add4dd7dfaf77985f110690962e2e11b",
+      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Block-level sanitizable signatures (#2391): fresh-block forgeries cost the base SUF-CMA bound, no loss per authority, factor 2 for both (formal)",
+      "targets": "OracleSpec.QueryLog OracleSpec.ofFn Common.SufCma.SignerReturnedForgery Common.SufCma.Scheme.winningCondition Common.SufCma.StronglyUnforgeable Common.QueryCostAtMost Common.PermutationQuery LeanVM.Semantics.KeccakState",
+      "status": "credited",
+      "points": "180",
+      "walletTotalPoints": {
+        "impact_points": "199",
+        "initial_points": "6408",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "6607",
+        "problem": "post-quantum-signatures",
+        "returned_points": "368",
+        "total_award_budgets": "623900",
+        "total_awarded": "621195",
+        "total_impact_points": "8782",
+        "total_initial_points": "612413",
+        "total_note_points": "17700",
+        "total_reserved_points": "2705",
+        "total_returned_points": "112453",
+        "transferable": false
+      },
+      "awardBudget": "225",
+      "initialPaid": "180",
+      "impactReserve": "45",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-5452-6f8775a9add4-266cac73c7d1",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-2391-f932478106c2-8cf2d37833a6",
+            "points": "15",
+            "reason_excerpt": "The downstream games substantively reuse this artifact's Base, blockVerify, authorityKey and Returned definitions to specify verification and authority-specific freshness. This is useful but replaceable modeling infrastructure. The census and trichotomy are not needed to derive the probability bounds, and the proof's logically unused theorem wrapper adds no credit. Award is for infrastructure reuse, not discovery.",
+            "reason_hash": "997c532ddae7b2d1b4b47cc5e90d40e8c878e90c13ee6ddfd1428cc5fe7fcb52"
+          },
+          {
+            "band": 2,
+            "id": "pr-532-d943fbe24b94-22d4e1c1d832",
+            "points": "30",
+            "reason_excerpt": "Substantive reuse extends beyond importing a game definition: eager and fixedImpl support the fixed-permutation comparison used to drop other block verifications, the simulation and cost lemmas carry the reductions, and MultiKey.result at two keys directly supplies the both-honest-authorities bound. Replacing these artifacts would require reconstructing a significant proof layer. This credits demonstrated formal reuse, not discovery of the known multi-key principle.",
+            "reason_hash": "2e17998854cf6db98c055ef98b09f9cad1e4aa26d26ec1fdfad337e1b2de72c1"
+          }
+        ],
+        "reason": "Allocate three bands total, paying 45 points exclusively from the existing attribution reserve. The earlier block model and the multi-key proof machinery perform distinct roles; neither receives credit for the downstream result's newly proved block-selection and verification-comparison steps. The supplied evidence supports a meaningful extension rather than citation-only use, circular attribution or duplicate awards. Identity and account arrangements play no role. The upfront payout and fixed total budget remain unchanged, and no recursive attribution occurs."
+      },
+      "dependencies": [
+        "pr-2391-f932478106c2-8cf2d37833a6",
+        "pr-532-d943fbe24b94-22d4e1c1d832"
+      ],
+      "report": "reports/pr-5452-6f8775a9add4-266cac73c7d1.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52304788145",
+      "updatedAt": "2026-12-28T15:12:46.475Z",
+      "commentId": 8136516101,
+      "githubAuthorId": 56756534,
+      "prCreatedAt": "2026-12-28T02:13:11Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T14:43:19.435Z"
+    },
+    {
       "id": "pr-5456-620d15c9ff18-3058e4eaa143",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -159,82 +235,6 @@
       "prCreatedAt": "2026-12-28T02:17:56Z",
       "needsResume": false,
       "decidedAt": "2026-12-28T14:46:54.414Z"
-    },
-    {
-      "id": "pr-5452-6f8775a9add4-266cac73c7d1",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 5452,
-      "head": "6f8775a9add4dd7dfaf77985f110690962e2e11b",
-      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Block-level sanitizable signatures (#2391): fresh-block forgeries cost the base SUF-CMA bound, no loss per authority, factor 2 for both (formal)",
-      "targets": "OracleSpec.QueryLog OracleSpec.ofFn Common.SufCma.SignerReturnedForgery Common.SufCma.Scheme.winningCondition Common.SufCma.StronglyUnforgeable Common.QueryCostAtMost Common.PermutationQuery LeanVM.Semantics.KeccakState",
-      "status": "credited",
-      "points": "180",
-      "walletTotalPoints": {
-        "impact_points": "199",
-        "initial_points": "6408",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "6607",
-        "problem": "post-quantum-signatures",
-        "returned_points": "368",
-        "total_award_budgets": "623900",
-        "total_awarded": "621195",
-        "total_impact_points": "8782",
-        "total_initial_points": "612413",
-        "total_note_points": "17700",
-        "total_reserved_points": "2705",
-        "total_returned_points": "112453",
-        "transferable": false
-      },
-      "awardBudget": "225",
-      "initialPaid": "180",
-      "impactReserve": "45",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-5452-6f8775a9add4-266cac73c7d1",
-        "status": "provisional",
-        "budget": 45,
-        "band_points": 15,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 1,
-            "id": "pr-2391-f932478106c2-8cf2d37833a6",
-            "points": "15",
-            "reason_excerpt": "The downstream games substantively reuse this artifact's Base, blockVerify, authorityKey and Returned definitions to specify verification and authority-specific freshness. This is useful but replaceable modeling infrastructure. The census and trichotomy are not needed to derive the probability bounds, and the proof's logically unused theorem wrapper adds no credit. Award is for infrastructure reuse, not discovery.",
-            "reason_hash": "997c532ddae7b2d1b4b47cc5e90d40e8c878e90c13ee6ddfd1428cc5fe7fcb52"
-          },
-          {
-            "band": 2,
-            "id": "pr-532-d943fbe24b94-22d4e1c1d832",
-            "points": "30",
-            "reason_excerpt": "Substantive reuse extends beyond importing a game definition: eager and fixedImpl support the fixed-permutation comparison used to drop other block verifications, the simulation and cost lemmas carry the reductions, and MultiKey.result at two keys directly supplies the both-honest-authorities bound. Replacing these artifacts would require reconstructing a significant proof layer. This credits demonstrated formal reuse, not discovery of the known multi-key principle.",
-            "reason_hash": "2e17998854cf6db98c055ef98b09f9cad1e4aa26d26ec1fdfad337e1b2de72c1"
-          }
-        ],
-        "reason": "Allocate three bands total, paying 45 points exclusively from the existing attribution reserve. The earlier block model and the multi-key proof machinery perform distinct roles; neither receives credit for the downstream result's newly proved block-selection and verification-comparison steps. The supplied evidence supports a meaningful extension rather than citation-only use, circular attribution or duplicate awards. Identity and account arrangements play no role. The upfront payout and fixed total budget remain unchanged, and no recursive attribution occurs."
-      },
-      "dependencies": [
-        "pr-2391-f932478106c2-8cf2d37833a6",
-        "pr-532-d943fbe24b94-22d4e1c1d832"
-      ],
-      "report": "reports/pr-5452-6f8775a9add4-266cac73c7d1.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52304788145",
-      "updatedAt": "2026-12-28T14:45:54.425Z",
-      "commentId": 8136516101,
-      "githubAuthorId": 56756534,
-      "prCreatedAt": "2026-12-28T02:13:11Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-28T14:43:19.435Z"
     },
     {
       "id": "pr-5451-6d698e27997e-e3f78bb79ecc",
