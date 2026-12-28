@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio UAKE admissibility exact separation: dead scheme correct and well-formed, instant-key scheme complete but maximal advantage (formal)",
       "targets": "AKE.UAKE.Scheme.WellFormed PFunctor.FreeM.instMonad OracleSpec.toPFunctor PFunctor.FreeM.instMonadAttach AKE.UAKE.PerfectlyCorrect ProbCompRuntime.probComp AKE.UAKE.Scheme.HonestlyCompletes AKE.UAKE.Scheme.Admissible",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5366-fdc3d047115d-39aa6b2b5b9d.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52203394547",
-      "updatedAt": "2026-12-28T03:54:58.477Z",
+      "updatedAt": "2026-12-28T03:55:04.359Z",
       "commentId": 8125862430,
       "githubAuthorId": 103346279,
       "prCreatedAt": "2026-12-27T17:09:07Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T03:55:04.359Z"
     },
     {
       "id": "pr-5369-284d4316bc87-1f3de7e356fc",
