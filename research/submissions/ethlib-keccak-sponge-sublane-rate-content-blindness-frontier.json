@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact EthLib Keccak sponge sub-lane rate frontier: below 8 bytes the sponge is content-blind, closed form by block count, sharp at one lane (formal)",
+  "claim": "Anchored at the pinned EthLib Keccak sponge (Internal.spongeAbsorb, the absorbing phase behind keccak256/keccak512 and the leanXMSS/leanSPHINCS hash calls, at rates RATE_256=136 and RATE_512=72), this proves the exact sub-lane rate threshold. (1) At every rate below 8 bytes -- below one 64-bit lane -- the exact closed form is f applied to the len/rate-fold iterate of f on the zero state, for every pure permutation f, every length and every lane reader. Hence the sponge is completely content-blind there: lengths with the same quotient len/rate and arbitrary readers all agree, no message byte and neither padding bit (0x01 at len%rate, 0x80 at rate-1) ever enters the state, because no lane lies wholly inside a sub-lane rate block; at rate 0 every length and reader give f of the zero state. Only the block count len/rate survives. (2) The threshold is sharp at 8: at every rate of at least 8 bytes there are two readers whose identity-permutation sponges at length 0 differ, since lane 0 is then absorbed. No hypotheses beyond the rate bound, and no claim about Keccak-f[1600] or collision resistance.",
+  "novelty": "Collision sweep 2026-12-26: slug contents API research/submissions and research/artifacts both 404; GitHub PR search on this track returned 0 for 'content blind sponge', 'sublane', 'rate blindness keccak', 'message content ignored keccak', 'padding ignored sponge rate' and 'eight byte rate threshold sponge', and exactly one spongeAbsorb result, open #2216 (SLH-DSA-SHAKE permutation bounds at the standard parameter sets). The new content is the exact rate threshold at one lane: below 8 bytes the pinned sponge absorbs no message byte and neither padding bit and depends only on len/rate through an explicit iterate closed form, while at 8 bytes and above lane 0 is absorbed and readers can be separated. Nearest neighbours are disclosed in prior_art.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #2216: FIPS 205 SLH-DSA-SHAKE exact Keccak permutation bounds across all six parameter sets via pinned EthLib sponge",
+      "relationship": "Same pinned sponge entry at standard rates; it bounds permutation counts and does not classify sub-lane rates, content blindness, or the iterate closed form proved here."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #4002: Exact EthLib Keccak xorBlockByte rate frontier (admission iff, fiber, involution)",
+      "relationship": "Adjacent single-byte admission frontier for Internal.xorBlockByte/State.xorLane. Here the root statement is only about the whole spongeAbsorb: content and padding blindness for every reader and length at rate<8, the block-count iterate closed form, and sharpness of the sponge itself at rate>=8; no xorBlockByte fiber or involution is stated."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed PR #2022: Pinned Keccak-256 absorbBlock exact (input reaches only the 17 rate lanes, bytes past 136 ignored)",
+      "relationship": "Different absorbBlock (leanVM Statement.Keccak absorbBlockWith at rate 136) and the opposite regime: which lanes a full rate block reaches. Here rate<8 reaches no lane at all through the whole sponge, with sharpness at 8."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #4991: Exact EthLib Hasher256 oversized-pending digest frontier",
+      "relationship": "Same EthLib Keccak module, different entry and family: Hasher256 digest truncation at pending>=RATE_256. This result is about the generic spongeAbsorb rate parameter below one lane; neither statement implies the other."
+    }
+  ],
+  "research_direction": "Pinned EthLib Keccak sponge: exact sub-lane rate threshold where absorption and padding vanish, only block count survives.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib Cryptography.Hash.Keccak (pinned)",
+        "relationship": "Pinned Internal.spongeAbsorb and State.zero are the declarations in the root statement; the sole import is EthLib.Cryptography.Hash.Keccak.",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Track policy pins EthLib at 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c; root statement directly references pinned spongeAbsorb/State.zero with no self definitions."
+      }
+    ],
+    "discovery_basis": "GitHub PR search 2026-12-26: 'content blind sponge' 0; 'sublane' 0; 'rate blindness keccak' 0; 'message content ignored keccak' 0; spongeAbsorb total 1 (open #2216); slug submissions+artifacts 404."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-keccak-sponge-sublane-rate-content-blindness-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ethlib-keccak-sponge-sublane-rate-content-blindness-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDb77a532c41D155bD011cFb56ea8Aeee11994D1A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact sub-lane rate content-blindness of pinned EthLib spongeAbsorb (rate<8: every reader and every length with equal len/rate agree, padding bits included); exact closed form f (Nat.repeat f (len/rate) State.zero); sharpness at rate>=8 by separating readers at length 0. Zero-simp proof, assembled-form compiled."
+  },
+  "limitations": "The deployed sponge is only called at RATE_256=136 and RATE_512=72, both multiples of 8; rates below one lane are outside the FIPS 202 sponge regime and arise only if the generic rate parameter is instantiated there. The result classifies that regime exactly and proves the threshold is sharp at 8; it makes no claim about the standard-rate sponge beyond the separating readers, Keccak-f[1600], or collision resistance. The permutation is taken pure (Id); the same absorption argument is stated only in that form."
+}
