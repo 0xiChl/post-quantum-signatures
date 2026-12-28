@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Even matching-precedence permutation OTS floor: 38 chains in 19 pairs, work 703, exact sign bias m!, distance three leanXMSS-anchored (formal)",
       "targets": "Equiv.Perm DFunLike.coe EquivLike.toFunLike Equiv.instEquivLike NPow.toPow Monoid.toNPow LeanXmss.chainCount MulOneClass.toMulOne Monoid.toMulOneClass DivInvMonoid.toMonoid Group.toDivInvMonoid Equiv.Perm.permGroup Units.instMulOneClass",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5511-d441ff9e9f52-ce0be84c58d7.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52362498920",
-      "updatedAt": "2026-12-28T20:44:45.775Z",
+      "updatedAt": "2026-12-28T20:44:52.762Z",
       "commentId": 8144522182,
       "githubAuthorId": 131403312,
       "prCreatedAt": "2026-12-28T07:42:16Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T20:44:52.762Z"
     },
     {
       "id": "pr-5512-1823b222246d-bfa92e555bcb",
