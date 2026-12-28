@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Self-delimiting repeated-message frames reconstruct native EthLib XMSS aggregate bytes with exact size",
+  "claim": "Packed.result proves that the reader on a packed aggregate followed by arbitrary bytes returns the exact native byte list and that suffix. Frame length plus 32 times adjacent repeats equals native length plus entry count plus one.",
+  "novelty": "A literal tag stores an entire native record, a repeat tag stores key and signature only, and a stop tag ends the frame. A running previous-message state spans native row boundaries. The reader needs neither statement metadata nor an external count. A joint length invariant establishes fuel sufficiency and exact overhead.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean#L94-L111",
+      "relationship": "Defines the native ordered serialization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3075",
+      "relationship": "Fixed-width native claim records supply a baseline, without repeat tags or self-delimitation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5346",
+      "relationship": "My sidecar preserves original ragged inputs using metadata alongside unchanged bytes. This transport instead reconstructs the flat native byte stream from a single tagged frame."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+      "relationship": "Native zip and occurrence accounting supplies the size baseline."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5229",
+      "relationship": "My earlier submission changed row grouping while retaining native bytes. Here adjacent repeated fields are omitted on the wire and restored on read."
+    }
+  ],
+  "research_direction": "Store the ordered output of XMSSProver.claimSet.proveAggregates in a reversible transport frame exploiting repeated 32-byte message fields.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean#L94-L111",
+        "relationship": "Defines the native ordered serialization.",
+        "title": "EthLib XMSSProver.claimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3075",
+        "relationship": "Fixed-width native claim records supply a baseline, without repeat tags or self-delimitation.",
+        "title": "Exact XMSS claim-entry codec frontier: 1620-byte entries, decode iff length multiple, roundtrip",
+        "authors": [
+          "xiaoyu7799"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5346",
+        "relationship": "My sidecar preserves original ragged inputs using metadata alongside unchanged bytes. This transport instead reconstructs the flat native byte stream from a single tagged frame.",
+        "title": "Lossless row sidecar for native EthLib XMSS aggregate serialization",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+        "relationship": "Native zip and occurrence accounting supplies the size baseline.",
+        "title": "leanXMSS claim-set prover and merge have exact 1620-byte accounting: zip-min truncation, per-occurrence cost, no merge deduplication",
+        "authors": [
+          "ujfbeohmtahl"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared native claim entry widths with repeated messages inside and across paired rows, then checked existing storage and framing results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/message-frame.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/message-frame.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the frame codec and proved native reconstruction, suffix preservation and exact byte accounting."
+  },
+  "limitations": "Only frames produced by pack. No malformed-input guarantee, recovery of original row structure, optimal compression, signature validity or speed claim. The transport is external to the native format. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
