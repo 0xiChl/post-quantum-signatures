@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "BUFF non-resignability: #1182's bound 2T(2^-k + 2^-256) is tight up to its factor 2, by a guessing re-signer in its random-permutation game (formal)",
+  "claim": "Nrt.result (Lean 4.36.0, Policy v7; one dependency, #1182, whose game Nr.nrGame and theorem Nr.result are used by name; leanVM b813e679's Scheme interface, lazy random permutation and keccak256With used unchanged). #1182 bounds every adversary of its BUFF non-resignability game by 2T(2^-k + 2^-256) and says the bound \"is not shown tight\". It is tight up to its factor 2. In #1182's game with the witness base scheme triv (one honest key; a signer that always answers; a verifier that accepts every signature; no hashing), one-byte keys, any distribution D of hidden messages of at most 134 bytes and any list S of distinct candidate messages of at most 134 bytes, |S| + 3 <= 2^64: (1) the re-signer resign S makes at most |S| + 1 permutation calls; (2) it wins with probability at least Pr[M in S] - |S| * 2 * 2^-256; (3) so does the best adversary with |S| + 1 calls; (4) if no message has probability above 2^-k, the best success probability with |S| + 1 calls is at most 2(|S| + 3)(2^-k + 2^-256), #1182's bound at T = |S| + 3. For D uniform on 2^k messages that include S the sides are |S| 2^-k - |S| 2^-255 and 2(|S| + 3)(2^-k + 2^-256), whose ratio tends to 2 for long lists and k well below 255: #1182's linear growth in T is attained, and at most its union-bound factor 2 remains open.\n\nThe re-signer hashes the honest key with each candidate, takes the first candidate whose digest equals the digest d it is shown, and returns the other key with that candidate's digest under it. Against the lazy permutation a wrong candidate is a fresh call that matches d with probability at most 2 * 2^-256, and the game's recomputed digest is a table hit on the re-signer's own call. This advances the track's security bounds for signature transforms (BUFF properties) in the pinned random-permutation model.",
+  "novelty": "New:\n1. A lower bound for #1182's non-resignability game: an explicit adversary in that game, run against the lazy random permutation, whose success grows linearly with its permutation calls and meets #1182's bound up to the factor 2(|S| + 3)/|S|. No credited record or PR of any state up to #5374 bounds non-resignability from below; #4473 proves only an upper bound, in the quantum random-oracle model.\n2. A lemma on candidate tests in the lazy permutation: from a table that holds the hidden message's edge, the digests of |S| distinct candidates fail to single out the hidden message with probability at most |S| * 2 * 2^-256.\n3. The re-signer's call count and the table-hit step that makes the game's recomputed digest equal the re-signer's.\nReused from #1182 (by name): its game and theorem (the upper side) and its helpers keccak_one' (Keccak-256 of at most 135 bytes is one permutation call), blk_inj', the lazy-permutation step lemmas, n3_dig_hit (a fresh answer hits a digest with probability at most 2 * 2^-256), nc_bind and nc_pure.",
+  "limitations": "The witness base scheme accepts every signature and makes no permutation call, so the result shows that #1182's bound, stated for every base scheme, cannot be improved beyond the factor 2; for a real base scheme the re-signer would also run its own key generation and signer, which is not proved here. Keys are one byte and messages at most 134 bytes (one Keccak block, as in #1182). The lower bound says something only for k well below 255 (it subtracts |S| * 2^-255), and the two sides meet only up to the factor 2(|S| + 3)/|S|; the exact value of the game is not determined. Classical adversaries in the random-permutation model only, no QROM.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1182",
+      "relationship": "PowerVANO, credited: the BUFF non-resignability game in leanVM's random-permutation model and the bound 2T(2^-k + 2^-256), \"not shown tight\". Declared dependency: its game, theorem and helpers are used by name; this record gives the matching lower bound."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/SufCma.lean#L31-L37",
+      "relationship": "The pinned scheme interface Scheme over the model's oracles, used unchanged; the witness base scheme triv is an instance of it."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/RandomPermutation.lean#L68-L77",
+      "relationship": "The lazily sampled random permutation (and runWithRandomPermutation, lines 113-115) against which the game is run, used unchanged."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/569",
+      "relationship": "misaka-eth, credited: the BUFF transform over Keccak-256 for every SUF-CMA scheme (binding, SUF-CMA kept), which left non-resignability to #1182. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4473",
+      "relationship": "playfaculty, credited: quantum random-oracle bounds for the BUFF transform, including an upper bound 2/N + 8q^2 p for non-resignability. Another model, no lower bound; not used."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2020/1525",
+      "relationship": "Cremers, Duezlue, Fiedler, Fischlin, Janson (S&P 2021): the BUFF transform and the non-resignability notion that #1182 formalizes."
+    }
+  ],
+  "research_direction": "Beyond-unforgeability (BUFF) security of signature transforms in the pinned random-permutation model: tight non-resignability bounds",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1182",
+        "title": "BUFF over Keccak-256 is non-resignable in leanVM's random-permutation game: re-signing an unknown message under another key costs 2T(2^-k + 2^-256) (formal)",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Its stated limitation (the bound is not shown tight) is the gap closed.",
+        "priority_evidence": "Credited record buff-non-resignability."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles and bodies of every state up to #5374 were searched on 2026-12-27 for non-resignability, re-signing, BUFF and Nr.result: no lower bound for #1182's game exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/buff-non-resignability-bound-tight-factor-two.json",
+    "reproduce": "Run pnp check research/submissions/buff-non-resignability-bound-tight-factor-two.json --lean on the pinned Policy v7 verifier. The selected theorem is Nrt.result; its parts are cost, lower (with notwin, tests_bad, pick_good and fwd_rec) and #1182's Nr.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-1182-59f00d0ea678-5ad7e885bc0d",
+      "use": "Nr.nrGame states the game; Nr.result gives the upper side; keccak_one', blk_inj', the lazy-permutation step lemmas, n3_dig_hit, nc_bind and nc_pure are used in the proof.",
+      "importance": "Essential: the theorem is the matching lower bound for this record's own game and bound, so the two are directly comparable."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter found the re-signer and proved its success bound in Lean on #1182's game and helpers."
+  }
+}
