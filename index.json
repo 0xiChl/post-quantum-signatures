@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "First-success indexed retry record exact realizability: success iff attempt, budget and fresh successful draw; exhaustion iff full budget",
       "targets": "VCVio.Algorithms.FirstSuccess.Result VCVio.Algorithms.FirstSuccess.indexed VCVio.Algorithms.FirstSuccess.Result.success VCVio.Algorithms.FirstSuccess.Result.exhausted lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5365-2243ebab42f5-3ce2bbd5c3f6.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52202401085",
-      "updatedAt": "2026-12-28T03:40:02.361Z",
+      "updatedAt": "2026-12-28T03:40:10.157Z",
       "commentId": 8125812620,
       "githubAuthorId": 354909917,
       "prCreatedAt": "2026-12-27T17:06:51Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T03:40:10.157Z"
     },
     {
       "id": "pr-5362-859cf1b0a336-99345accbeef",
