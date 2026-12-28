@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Maximal online output and exact residual discard test for independently chunked EthLib XMSS inputs",
+  "claim": "PairedStream.maximal gives a resumable native prove-and-merge fold over independently chunked statement and signature-row arrays. Its merged output is exactly the longest byte prefix common to every continuation. The remaining rows lie on at most one side. Discarding them preserves the bytes of every future completion exactly when both residual queues are empty.",
+  "novelty": "The proof factors the native nested zip across arbitrary unbalanced chunks and composes emitted proof buffers with mergeProofs. Even unmatched rows with zero keys or signatures can affect future row alignment. For either residual direction the proof constructs a distinguishing continuation using empty padding on the opposite stream and a single productive pair. Thus no complete reset is universally correct at a nonempty residual, even when that residual alone produces no bytes.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+      "relationship": "Establishes forward zip-min byte counts. Here the fold preserves output bytes for every continuation and detects exactly when all residual state can be dropped."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5071",
+      "relationship": "Builds a complete semantic prover from singleton decoders. This result treats exact bytes of the fixed native prover with streams arriving at unrelated row boundaries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5297",
+      "relationship": "Our inverse problem fixes a target and searches for compatible rows. Here the streams are supplied incrementally and the theorem covers every unseen suffix."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5299",
+      "relationship": "Our earlier test suite theorem compares fixed plans. The present result constructs a stateful fold and proves a necessary and sufficient reset criterion."
+    }
+  ],
+  "research_direction": "Streaming correctness of the native aggregate prover under independent chunking",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean",
+        "title": "EthLib.Cryptography.Proofs.Xmss.ClaimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "The public EthLib source at the policy pin predates this submission.",
+        "relationship": "Uses both native claim-set prover methods. The streaming invariant, exact common prefix and two padding witnesses are proved by unfolding the pinned implementation without assuming aligned inputs."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation with related open and adjudicated submissions. Citations identify nearby work from that review. No general priority claim is intended."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-paired-stream.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-paired-stream.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed this theorem and Lean proof for metaremover. Local Lean checks used selected pinned declarations with an equivalent decoder termination proof. Full imports require hosted verification."
+  },
+  "limitations": "Each outer row arrives whole. The result establishes a criterion for dropping the entire backlog and does not claim that keeping its exact representation is memory optimal. No time complexity bound for list concatenation is claimed."
+}
