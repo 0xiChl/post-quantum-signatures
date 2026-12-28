@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned leanSPHINCS/leanXMSS EIP-170 code-embed exact: at most 15 signatures in 24576-byte deployed code (formal)",
       "targets": "Sphincs.SignatureFields LeanXmss.SignatureFields Sphincs.SignatureFields.toBytes LeanXmss.SignatureFields.toBytes lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5381-ad7ed2612aa2-77ef1f79db9c.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52207529672",
-      "updatedAt": "2026-12-28T06:08:50.908Z",
+      "updatedAt": "2026-12-28T06:08:56.635Z",
       "commentId": 8128644015,
       "githubAuthorId": 279906407,
       "prCreatedAt": "2026-12-27T19:30:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T06:08:56.635Z"
     },
     {
       "id": "pr-5380-0c63c48e1d05-496ce1fea709",
