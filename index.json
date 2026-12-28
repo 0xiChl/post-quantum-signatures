@@ -1,6 +1,40 @@
 {
   "entries": [
     {
+      "id": "pr-5379-a1f20a6bb891-57a7dfc5f2ef",
+      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
+      "chainId": 61999,
+      "repository": "MuncleUscles/post-quantum-signatures",
+      "pr": 5379,
+      "head": "a1f20a6bb8910a49185eaaee5516959f6fdc7c37",
+      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "BUFF non-resignability: #1182's bound 2T(2^-k + 2^-256) is tight up to its factor 2, by a guessing re-signer in its random-permutation game (formal)",
+      "targets": "MonadAttach.support PFunctor.FreeM.instMonadAttach OracleSpec.toPFunctor ENNReal.instLE PFunctor.FreeM OracleComp.instEvalDistSemantics OracleSpec.UniformAnswerMeasure.toAnswerMeasure OracleSpec.UniformAnswerMeasure.unifSpec",
+      "status": "credited",
+      "points": "120",
+      "awardBudget": "150",
+      "initialPaid": "120",
+      "impactReserve": "30",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": null,
+      "dependencies": [
+        "pr-1182-59f00d0ea678-5ad7e885bc0d"
+      ],
+      "report": "reports/pr-5379-a1f20a6bb891-57a7dfc5f2ef.json",
+      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52203394547",
+      "updatedAt": "2026-12-28T05:54:40.371Z",
+      "commentId": 8128407509,
+      "githubAuthorId": 56756534,
+      "prCreatedAt": "2026-12-27T19:16:04Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T05:54:40.371Z"
+    },
+    {
       "id": "pr-5381-ad7ed2612aa2-77ef1f79db9c",
       "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
       "chainId": 61999,
@@ -24,34 +58,6 @@
       "commentId": 8128644015,
       "githubAuthorId": 279906407,
       "prCreatedAt": "2026-12-27T19:30:18Z",
-      "needsResume": true
-    },
-    {
-      "id": "pr-5379-a1f20a6bb891-57a7dfc5f2ef",
-      "contract": "0x0d4e5dDD6F1f96D4b7f0fC6803A3933ec695C1e7",
-      "chainId": 61999,
-      "repository": "MuncleUscles/post-quantum-signatures",
-      "pr": 5379,
-      "head": "a1f20a6bb8910a49185eaaee5516959f6fdc7c37",
-      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
-      "policy": "1a1c83a65cbb556247736d0252796d6b951bdeee28ec501d3ab3804a6a430865",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "BUFF non-resignability: #1182's bound 2T(2^-k + 2^-256) is tight up to its factor 2, by a guessing re-signer in its random-permutation game (formal)",
-      "targets": "MonadAttach.support PFunctor.FreeM.instMonadAttach OracleSpec.toPFunctor ENNReal.instLE PFunctor.FreeM OracleComp.instEvalDistSemantics OracleSpec.UniformAnswerMeasure.toAnswerMeasure OracleSpec.UniformAnswerMeasure.unifSpec",
-      "status": "provisional",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-1182-59f00d0ea678-5ad7e885bc0d"
-      ],
-      "report": "reports/pr-5379-a1f20a6bb891-57a7dfc5f2ef.json",
-      "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52203394547",
-      "updatedAt": "2026-12-28T05:54:32.274Z",
-      "commentId": 8128407509,
-      "githubAuthorId": 56756534,
-      "prCreatedAt": "2026-12-27T19:16:04Z",
       "needsResume": true
     },
     {
