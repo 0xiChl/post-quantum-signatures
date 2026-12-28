@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact digit residue-pattern frontier for pinned leanSPHINCS/leanXMSS WOTS+C codewords: mod-3 pattern realized iff lift count fits (formal)",
       "targets": "Sphincs.Encoding Sphincs.TargetSum.Valid Sphincs.ChainIndex HashSig.chainLength LeanXmss.Encoding HashSig.digitSum LeanXmss.chainCount LeanXmss.targetSum LeanXmss.ChainIndex lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5449-616c2a793b80-0ee64d29ad6d.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52304788145",
-      "updatedAt": "2026-12-28T14:10:56.827Z",
+      "updatedAt": "2026-12-28T14:11:04.253Z",
       "commentId": 8135948870,
       "githubAuthorId": 282222864,
       "prCreatedAt": "2026-12-28T01:47:53Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T14:11:04.253Z"
     },
     {
       "id": "pr-5447-8fc0ee1d3c75-34705ca5ad82",
