@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact full-exposure threshold for leanXMSS leaf reuse: four same-leaf signatures expose every chain secret, three cannot (formal)",
       "targets": "LeanXmss.chainCount MulZeroClass.toZero LeanXmss.targetSum lambda Name getElem NatLtLength",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5340-de8fbf09b4e7-16dea2ff4e0a.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52202401085",
-      "updatedAt": "2026-12-28T02:18:50.183Z",
+      "updatedAt": "2026-12-28T02:18:56.675Z",
       "commentId": 8123614612,
       "githubAuthorId": 282216953,
       "prCreatedAt": "2026-12-27T15:17:06Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T02:18:56.675Z"
     },
     {
       "id": "pr-5339-17ae764235ce-20f34d0ef91e",
