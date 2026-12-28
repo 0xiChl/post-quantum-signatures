@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Multi-user QROM hash-and-sign: replacing every first signed digest costs only salt-weighted queries to unsigned messages",
+  "claim": "Theorem result compares two strong-forgery games for a signer that saves one answer per row a = (user, message). Let P0 and P1 be the real and programmed win probabilities. For every real t > 0 the bound is t(1-t)P0 + (t-1)P1 <= 2t(C0+C1).\n\nIn game j, Cj is the expected cumulative cost of quantum calls. For each call, sum the squared amplitude at each address (a,r) over response and workspace coordinates, multiply by the salt probability p(a,r), and add over salts and still unsigned rows. The public law p can differ by row. Signing and replay carry no direct cost. There is no separate factor for the number of users or signing requests.\n\nThe finite table holds two independent uniform digests per address. Only the first is visible through the additive oracle. On the first request for a, draw r from p(a,-). The real game keeps the table. The programmed game swaps the two entries at (a,r) permanently before signing. Both sign the visible digest with the key pair from the corresponding SignatureAlg, log the salt and signature, and remove a from the unsigned set. Repeats retain the answer already in the log.\n\nStarting from a common unit state, each of n rounds splits by a complex linear isometry into a coherent call or a classical request for a particular row. The public keys and log control the isometries, including the final output measurement. The isometry condition says that the complex inner products of corresponding output branches sum to the input inner product for every pair of states. A win requires verification against the current digest and absence of the exact row, salt and signature from the log. The formal inequality adds the two expected scores, each with its terminal coefficient and a deduction of 2t times its call costs.",
+  "novelty": "The comparison uses the actual query weights in both games, not a worst-case query bound at each signing time. For each unsigned address keep half the mean squared change in each incoming state under a swap, weighted by its salt probability. Add these terms to the mean squared distance between games. A quantum call can raise the swap term only at the address in question. The factor four in this estimate becomes two after halving.\n\nAt a first signature, change variables in the programmed average alone. Pairing a table with its swapped image bounds the extra distance by the two half-squares. Averaging over the salt pays for that change by deleting the whole row. Other swaps commute. The shared log stays invariant under all remaining swaps, including through replays and the output measurement. The final verifier can still read an unsigned address because both continuations now use the same table.\n\nTo interpret the dual bound, divide by t and take the infimum of t P0 + P1/t, using a limit if a probability vanishes. This gives (sqrt(P0)-sqrt(P1))^2 <= 2(C0+C1). With N uniform salts and at most q expected calls per game, each cost is at most q/N, giving a square-root gap at most 2 sqrt(q/N).",
+  "limitations": "This is a game comparison, not a bound on P1. A fresh accepted tuple can still involve a digest collision. The signer has fixed keys and deterministic base algorithms independent of the random table. The model uses finite registers, a finite abelian digest group and classical signing requests. It does not cover fresh salts on repeats or a concrete hash implementation. The theorem states the dual inequality directly. The square-root and uniform-salt readings are algebraic consequences, not separate formal conclusions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg.lean#L301-L344",
+      "relationship": "Supplies SignatureAlg.signingLogContains and the strong-forgery test. Here the message is a user and message pair, and the returned value includes the salt."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/Structures.lean#L593-L598",
+      "relationship": "Defines the chronological query log. The games append only the first answer for each row and expose the saved log to subsequent rounds."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Model.lean#L16-L39",
+      "relationship": "Describes the additive quantum oracle and the average over fixed functions. The games here use pure state branches with an extra hidden digest at each address."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Oracle/Unitary.lean#L49-L68",
+      "relationship": "Quantum.oracleEquiv gives the actual query permutation. Its inverse translates the response by subtraction, preserving mass at each address."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/ffe17b8ed4c10ffd252c67f838596a17c78f3567/research/submissions/leansphincs-quantum-nonce-programming-floor.json#L5-L6",
+      "relationship": "Bounds a single fresh randomizer switch in leanSPHINCS by the number of earlier queries. Here every first request can switch a digest and the salt laws need not be uniform."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/3e0a7a3302c0c6479ead564692d69c2132aa9fb5/research/submissions/leansphincs-upstream-adaptive-qrom-suf.json#L5-L7",
+      "relationship": "Proves adaptive strong unforgeability for the specific leanSPHINCS algorithms. The present comparison isolates a different signing rule with one saved answer per row."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/c82c9f1d57fb21c62e9b7e30dcb642f5f95a960b/research/submissions/parallel-qrom-gpv-falcon-tight.json#L5-L6",
+      "relationship": "The online programming bound for salted GPV uses signing stages, query depth and width. Saving one answer lets this game stop charging an entire row after signing it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5c148c70b96d7bdd8af69ba48b339913b6f509cb/research/submissions/parallel-qrom-wots-chain-mu-tight.json#L5-L7",
+      "relationship": "Compares a base oracle with a family of alternatives using disagreement rates for WOTS chains. Here classical signing decisions determine which swaps occur during the run."
+    }
+  ],
+  "research_direction": "Quantum random-oracle reductions for multi-user signatures with a memoized salted prehash",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/1361",
+        "title": "Tight adaptive reprogramming in the QROM",
+        "authors": [
+          "Alex B. Grilo",
+          "Kathrin Hoevelmanns",
+          "Andreas Huelsing",
+          "Christian Majenz"
+        ],
+        "relationship": "Background on adaptive oracle changes in quantum signature proofs. The result here concerns the cost on still unsigned rows in two memoized games.",
+        "priority_evidence": "The Cryptology ePrint Archive records receipt on 29 October 2020."
+      }
+    ],
+    "discovery_basis": "I developed the paired-table proof and the rule that removes a whole row at the first signature for the memoized game. The comparison is limited to the cited paper, pinned libraries and related signature results. I make no claim of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-qrom-memoized-prehash-unsigned-row-reprogramming.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-qrom-memoized-prehash-unsigned-row-reprogramming.json --lean under the pinned signature policy. The selected theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the memoized games, weighted swap bound and standalone Lean proof with AI assistance."
+  }
+}
