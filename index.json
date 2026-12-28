@@ -21,13 +21,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-5362-859cf1b0a336-99345accbeef",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-4302-ba7473712b78-6b67c206931e",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure is demonstrated: the downstream deterministic core applies rest_back to the two accepting verifier runs and uses trunc_of_leaves to connect their digest layouts. The proof also reuses the dependency's logged oracle, invariants, partial-table execution and per-step probability bound. Replacing these components would require reconstructing scheme-specific verifier arguments, not merely substituting a standard library. Credit rests on these applications, not the imports or the dispensable uses wrapper.",
+            "reason_hash": "bb1fdc97bd8fad4f1f5722d28f4a8596980d7c5464541f6f07812f22ef52fc96"
+          }
+        ],
+        "reason": "Award two bands for concrete, scheme-specific mathematical reuse. The downstream contribution supplies its own message-binding game, coupling and final transfer, so the evidence does not establish unusually strong impact warranting band3. The reused components are credited together once; no additional award is justified by citations, identity arrangements or unused reserve. The allocation pays 62 points from the existing 95-point reserve, returning 33 points to the downstream contributor. The upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-4302-ba7473712b78-6b67c206931e"
       ],
       "report": "reports/pr-5362-859cf1b0a336-99345accbeef.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52202401085",
-      "updatedAt": "2026-12-28T03:37:35.012Z",
+      "updatedAt": "2026-12-28T03:37:41.858Z",
       "commentId": 8125399441,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-27T16:42:44Z",
