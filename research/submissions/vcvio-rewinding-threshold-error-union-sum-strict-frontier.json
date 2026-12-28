@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio rewinding threshold error: strictly below the union sum iff at least two rounds are nontrivial",
+  "claim": "In pinned VCVio, a multi-round special-sound protocol whose round i extraction needs k i distinct challenges from C i has Attema-Cramer-Kohl threshold knowledge error thresholdError C k = 1 - prod_i (1 - (k i - 1)/|C i|), consumed as the knowledge error of isTreeFinder_thresholdFinder, with additive union bound thresholdError_le_sum. Exactly: for valid thresholds (1 <= k i <= |C i| for all i), thresholdError C k < sum_i (k i - 1)/|C i| if and only if there are two distinct rounds i, j with 2 <= k i and 2 <= k j. With at most one nontrivial round the union sum is already exact, so no improvement over the additive budget is possible; with two nontrivial rounds the multiplicative error is always strictly sharper, because the second round's error is charged only on the mass surviving the first. This prices exactly when multi-round Fiat-Shamir parameter selection may use the sharper multiplicative knowledge error instead of the additive union sum.",
+  "novelty": "Upstream VCVio defines thresholdError, proves thresholdError_le_sum and thresholdError_cons, and consumes the error in isTreeFinder_thresholdFinder, but never characterizes when the multiplicative error strictly improves the union sum. Screening 2026-12-28: credited research submissions (1691 slugs, research head d06ae517; the only threshold-error slug is vcvio-threshold-error-optimal-frontier, the black-box lower bound that no finder beats the ACK error, a different statement), the bricks index (4010 bricks, generated 2026-12-21; thresholdError/Rewinding zero hits), GitHub open (304 titles) plus closed (2645 titles union) PRs, and GitHub PR search for thresholdError, the slug, threshold error union sum strict and rewinding threshold error. The thresholdError search returns closed PR 3510 (zero/one/monotone/at-most-union-sum frontier, not merged; it does not characterize strictness), closed PR 4335 (the credited optimality lower bound) and open PR 5288 (coordinate-fork finder error, a different error quantity). Strict improvement over the union sum holds exactly in the two-nontrivial-round regime, which is the exact frontier proved here.",
+  "limitations": "It characterizes exactly when the stated thresholdError formula is strictly below its union sum for valid thresholds; it does not reprove the threshold finder contract, does not quantify the size of the slack, and says nothing about which thresholds a concrete protocol realizes.",
+  "research_direction": "Exact strict union-sum frontier of the ACK rewinding threshold knowledge error for multi-round Fiat-Shamir parameter selection.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/Rewinding/ThresholdBounds.lean",
+      "relationship": "Pinned upstream thresholdError_le_sum and thresholdError_cons. No strictness characterization of the union bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4335",
+      "relationship": "Credited threshold-error optimality: no black-box tree finder beats the ACK error. It lower-bounds finder error, not the gap between thresholdError and its union sum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3510",
+      "relationship": "Closed zero/one/monotone/at-most-union-sum frontier of thresholdError. It does not characterize when the union bound is strict."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5288",
+      "relationship": "Open coordinate-fork finder exact error 1-1/(1+sum (k-1)/(N-k+1)), a different error quantity from the rewinding thresholdError."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5264",
+      "relationship": "Open rewinding threshold-attempt expected weight frontier (thresholdWeight/listWeight). It prices inspected weight, not the thresholdError union-bound strictness."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1691, research head d06ae517; only threshold-error slug is the credited optimality frontier, distinguished), bricks index (4010 bricks generated 2026-12-21, thresholdError/Rewinding zero hits), open PR titles (304), closed PR titles (2645 union) and GitHub PR search for thresholdError/slug/threshold error union sum strict/rewinding threshold error (2026-12-28; closed 3510 zero/one frontier and credited 4335 optimality and open 5288 coordinate-fork error and open 5264 threshold-weight frontier, all distinguished); upstream proves the union bound without characterizing its strictness.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/Rewinding/ThresholdBounds.lean",
+        "title": "VCVio rewinding threshold error bounds (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Upstream thresholdError union bound and cons recursion; the root statement proves the exact strictness frontier of that bound.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures policy."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-rewinding-threshold-error-union-sum-strict-frontier.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-rewinding-threshold-error-union-sum-strict-frontier.json --lean. Selected theorem Contribution.result, imports [VCVio.CryptoFoundations.Rewinding.ThresholdBounds]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the exact strict union-sum frontier of the VCVio rewinding threshold knowledge error (model Muse Spark 1.3, harness Muse). Upstream VCVio declarations attributed to VCVio contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
