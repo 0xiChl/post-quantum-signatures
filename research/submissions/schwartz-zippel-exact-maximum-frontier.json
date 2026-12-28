@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Schwartz-Zippel exact maximum: root probability at most min(d,|F|)/|F|, attained, d/|F| sharp iff d<=|F|",
+  "claim": "One theorem, Contribution.schwartz_zippel_exact_maximum, over the pinned VCVio Schwartz-Zippel probability bound (prEvent_eval_eq_zero_univ_le_div at VCVio de1c84d6): for a finite integral domain F, a finite index type with a chosen coordinate i0, and a degree budget d, it proves all three parts together. Every nonzero multivariate polynomial f over F with totalDegree f <= d vanishes at a uniform assignment with probability at most min(d,|F|)/|F|. This bound is attained: the product of min(d,|F|) distinct linear factors (X i0 - C c) is nonzero, has total degree at most d, and vanishes exactly when the i0-coordinate lands in the chosen root set, an event of probability exactly min(d,|F|)/|F| by piFinset counting of the uniform assignment space. Consequently the pinned bound d/|F| itself is attained by some nonzero polynomial of total degree at most d if and only if d <= |F|; beyond that regime the exact maximum saturates at 1 and d/|F| is strict for every admissible polynomial. This is the exact sharpness frontier of the Schwartz-Zippel bound used for Fiat-Shamir/QROM challenge soundness: no smaller uniform bound exists in any degree regime, and the saturation threshold is exactly the domain size.",
+  "novelty": "Upstream VCVio OracleComp.Constructions.SampleableType.SchwartzZippel proves only the upper bound prEvent_eval_eq_zero_univ_le_div (probability at most d/|F|) and the subset-product variant; it proves no attainer, no exact maximum, and no saturation regime. GitHub search on MuncleUscles/post-quantum-signatures for SchwartzZippel, prEvent_eval_eq_zero, schwartz_zippel_counting and totalDegree each returned 0 PRs. The new step is the exact maximum min(d,|F|)/|F| over all nonzero polynomials of total degree at most d, its explicit linear-factor attainer with exact uniform-assignment counting, and the iff characterisation of when the pinned bound d/|F| is sharp. Different family from Merkle (leaf/node digest, salted, query encoding), rewinding, gamma-spread, entropy-smoothing, hash-and-MAC, FORS covering, SM-DT, XMSS and coordinate-fork.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/Constructions/SampleableType/SchwartzZippel.lean",
+      "relationship": "Defines the pinned probability formulation and proves the upper bound d/|F|; no attainer, exact maximum or saturation threshold."
+    }
+  ],
+  "research_direction": "Exact sharpness frontier of the pinned VCVio Schwartz-Zippel root-probability bound in every degree regime.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision; upstream proves prEvent_eval_eq_zero_univ_le_div, the d/|F| upper bound, with no sharpness result.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/Constructions/SampleableType/SchwartzZippel.lean",
+        "relationship": "Pinned bound whose exact maximum, attainer and saturation threshold are proved here.",
+        "title": "VCVio.OracleComp.Constructions.SampleableType.SchwartzZippel at the pinned Policy v7 commit"
+      }
+    ],
+    "discovery_basis": "Read VCVio SchwartzZippel at the Policy v7 pin de1c84d6 (VCVio prefix in post-quantum-signatures-config/.open-math/open-policy.json libraries); the module proves only upper bounds. GitHub PR search on MuncleUscles/post-quantum-signatures: SchwartzZippel (0 total), prEvent_eval_eq_zero (0), schwartz_zippel_counting (0), totalDegree (0). Also swept UniversalHash (occupied, #5334), ComplementaryChecksum, RadixEncoding, AggregateSignatureAlg, VectorCommitment, HashChain, Fischlin, CommitmentScheme, SyncSignatureAlg, OneWay/TrapdoorPermutation, IncomparableEncoding and ManagedRoNma families and avoided every occupied or previously rejected family, including all Merkle families. Limits: search-API title/body matching, not every PR body read in full."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/schwartz-zippel-exact-maximum-frontier.json",
+    "reproduce": "Verified locally on 2026-12-28 with Lean 4.36.0 and VCVio at de1c84d6a948a3f7f6b379d94dd4358904188b34: lake env lean --trust=0 on the bundle source with the listed import exited 0, and #print axioms Contribution.schwartz_zippel_exact_maximum reported only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I read the pinned VCVio SchwartzZippel module, which bounds the root probability of a nonzero polynomial by d/|F| with no sharpness statement, checked GitHub PR search for SchwartzZippel, prEvent_eval_eq_zero, schwartz_zippel_counting and totalDegree (all 0), and proved the exact frontier: the maximum root probability over nonzero polynomials of total degree at most d is min(d,|F|)/|F|, attained by a product of distinct linear factors in one coordinate counted exactly over the uniform assignment space, and the pinned bound d/|F| is attained iff d <= |F|, saturating at 1 beyond the domain size."
+  },
+  "limitations": "This is about the pinned VCVio uniform-assignment Schwartz-Zippel model exactly as stated: finite integral domain F, finite index type with a chosen coordinate, nonzero polynomials of total degree at most d. It does not classify all extremal polynomials (only exhibits the linear-factor attainer), does not treat sampling from proper subsets of each coordinate (the upstream subset-product variant), and claims no signature parameter, byte, hash or gas improvement; the relevance is the exact soundness price of polynomial challenge checks in Fiat-Shamir/QROM signature proofs."
+}
