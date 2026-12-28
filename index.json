@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned QuantumFoundations selected conditioning exact: selector iff, zero-boundary entropy max, swap invariance (formal)",
       "targets": "Quantum.condChoice Quantum.condGuessProb Quantum.condMinEntropy_selected Max.max Quantum.condMinEntropy Quantum.guessProb Name Quantum condGuessProb' ite condMinEntropy' lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5412-c8f13dd8ac23-0b9a1a566daf.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52236373761",
-      "updatedAt": "2026-12-28T08:51:03.403Z",
+      "updatedAt": "2026-12-28T08:51:11.198Z",
       "commentId": 8131734583,
       "githubAuthorId": 280230258,
       "prCreatedAt": "2026-12-27T22:11:17Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T08:51:11.198Z"
     },
     {
       "id": "pr-5411-1ed0b96296f4-17b88b7363ff",
