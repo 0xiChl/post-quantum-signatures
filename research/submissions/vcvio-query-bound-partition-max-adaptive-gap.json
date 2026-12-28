@@ -1,0 +1,50 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "AI-assisted: limitation-closure hunt over the pinned VCVio query-budget partition surface (PR #5388 proves complementary class budgets add, sharpness at every pair, and a three-index adaptive gap example with least total bound 3 and class sum at least 5, stating the gap example is a three-index program exhibiting the exact loss of class-partition budgeting under adaptivity with no general maximum characterization), anti-duplication search across the pqs track (QueryBound Partition adaptive gap maximum returns zero records; the slug file is absent from the research branch), the first-query argument bounding the complementary least class budgets by 2n-1 for every program, the sharpness family at every n, Lean formalisation, and this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x8D008a725A3201F19CE5Cd45cFD9B30DB6e3A71f"
+  },
+  "claim": "Maximum adaptive gap of class-partition query budgeting in pinned VCVio (de1c84d6, OracleComp/QueryTracking/QueryBound/Partition.lean): for a program over any oracle spec, IsQueryBoundP program p m bounds the worst-case number of queries whose index lies in the class p, and IsTotalQueryBound program m bounds all queries. PR #5388 proved complementary class budgets add, that the sum is sharp at every pair of budgets, and that partition budgeting is lossy under adaptivity, with a three-index program of least total bound 3 whose complementary class budgets sum to at least 5; it gave no general maximum characterization of that loss. Contribution.result closes that gap. (1) Upper bound for every program: for complementary decidable classes p and q (q a iff not p a at every index), if the least total query bound is n >= 1 and the least class budgets are l and r, each least value stated by the iff that the bound holds exactly from that value on, then l + r <= 2n - 1. The first query lies in exactly one class, so on every continuation the other class spends at most the remaining n - 1 queries, while each class alone is at most n. (2) Sharp at every n >= 1: a program over the three-index Boolean spec (query index 2 first, then n - 1 queries at index 0 or at index 1 according to the answer) has least total bound exactly n, least budget exactly n - 1 for the class {0}, least budget exactly n for its complement, each as an iff over all budgets, and class sum exactly (n - 1) + n = 2n - 1. Hence the worst-case loss of class-partition budgeting at least total bound n is exactly n - 1, and the 3-versus-5 example of #5388 is the n = 3 case of a tight general law.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/vcvio-query-bound-partition-max-adaptive-gap.json",
+    "kind": "formal",
+    "reproduce": "Lean: pnp check research/submissions/vcvio-query-bound-partition-max-adaptive-gap.json and hosted preflight; artifact imports VCVio.OracleComp.QueryTracking.QueryBound.Partition in the bundle imports array, no sorry, no native_decide, namespace Contribution closed by exactly one end Contribution. Compile evidence: GitHub Actions inescz-cyber/ethpq-compile-check run 52302441353 exact candidate (build VCVio.OracleComp.QueryTracking.QueryBound.Partition exit 0, candidate exit 0, RESULT PASS, axioms [propext, Classical.choice, Quot.sound], no sorry, no Lean warning); canonical replica run 52303178224 CANON_BYTES_APPROX 7124/32768."
+  },
+  "kind": "lemma",
+  "limitations": "Structural query budgets only: bounds count queries on every branch of the free oracle program, with no probability, runtime, or concrete signature scheme security statement claimed, as in #5388. The maximum 2n - 1 is for a partition into exactly two complementary classes and a least total bound n >= 1; partitions into three or more classes, weighted charges, and expected (rather than worst-case) query counts are not characterized. The sharpness witness uses a Boolean-answer three-index spec; sharpness inside a concrete signature adversary's hash/signing spec is not claimed.",
+  "novelty": "Upstream Partition.lean proves only the one-way additivity of two complementary class budgets. PR #5388 (merged 2026-12-28) added the converse class bound, sharpness at every pair of budgets, and one adaptive gap example (least total 3, class sum at least 5), stating the gap example is a three-index program exhibiting the exact loss of class-partition budgeting under adaptivity, with no general maximum characterization. New here: the general upper bound l + r <= 2n - 1 for the least complementary class budgets of an arbitrary program with least total bound n >= 1, by the first-query argument, and sharpness of 2n - 1 at every n >= 1 with least-budget iffs in both classes, so the maximum adaptive gap is exactly n - 1. Search 2026-12-28: QueryBound Partition adaptive gap maximum returns zero records on the track; partition max adaptive gap returns only #5388; the slug file is absent from the research branch (404 for artifact and submission).",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures PR #5388 vcvio-query-bound-partition-exact-frontier (merged 2026-12-28)",
+      "relationship": "Complementary class budgets add, total bound n bounds each class by n, sharpness at every pair of budgets, and a three-index adaptive gap example with least total bound 3 and class sum at least 5. Its limitations state the gap example is a three-index program exhibiting the exact loss of class-partition budgeting under adaptivity, with no general maximum characterization. This record is that characterization: l + r <= 2n - 1 for every program and sharpness at every n >= 1. The total-to-class step is re-proved here in the needed form without its artifact."
+    },
+    {
+      "reference": "VCVio VCVio/OracleComp/QueryTracking/QueryBound/Partition.lean (pinned de1c84d6): isTotalQueryBound_of_partition",
+      "relationship": "Pinned upstream one-way additivity of complementary class budgets; upstream states no converse, no sharpness, and no adaptive gap maximum."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Limitation-closure hunt 2026-12-28 over fresh merges: PR #5388 states its gap example is a three-index program exhibiting the exact loss of class-partition budgeting under adaptivity, with no general maximum characterization. The first query of any program lies in exactly one complementary class, so the other least class budget is at most n - 1 while each is at most n, giving l + r <= 2n - 1; branching after a first query in one class into n - 1 queries of either class attains 2n - 1 at every n. Anti-duplication searches for the maximum adaptive gap returned zero records on the track.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "OracleComp/QueryTracking/QueryBound/Partition.lean at de1c84d6: IsQueryBoundP, IsTotalQueryBound and isTotalQueryBound_of_partition, the one-way additivity of complementary class budgets. No converse, sharpness, or adaptive gap maximum is stated upstream.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/QueryBound/Partition.lean",
+        "relationship": "Pinned consumer whose class-partition budgeting loss this record characterizes exactly.",
+        "title": "VCVio.OracleComp.QueryTracking.QueryBound.Partition (pinned VCVio@de1c84d6)"
+      }
+    ]
+  },
+  "research_direction": "Exact query-budget partition frontier: maximum adaptive gap 2n-1 for complementary class budgets",
+  "schema_version": 3,
+  "title": "VCVio query-bound partition maximum adaptive gap: least complementary class budgets sum to at most 2n-1, sharp at every n"
+}
