@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio joint conflict/target-collision potential: coefficient 2 per key entry is exact",
+  "claim": "In pinned VCVio the deferred random-oracle game for a canonical hash graph (nodes are hash derivations with lazily drawn labels, as in Merkle/XMSS node-label extraction) charges two hazards at node keys to one potential: a conflict, where a node whose children are all drawn has its point in the public cache, and a target collision, where a public entry at a node's key equals the node's drawn label. The joint potential NodeKeys.potential counts public entries at node keys whose node has all children drawn, plus those whose node has its label drawn, over |R|; upstream NodeKeys.isCharged charges both hazards to it and the deferred-game budget theorems price a run by 2 * #keyEntries / |R| + c <= B via NodeKeys.potential_le_two_mul. Exactly: a coefficient C bounds NodeKeys.potential by C * #keyEntries / |R| for every canonical graph, key map and relabelled state if and only if 2 <= C. The factor 2 is realized by a single public entry at the key of a childless node whose label is drawn: that entry is charged once as a completed node and once as a labelled node, so no budget of this shape can use a smaller coefficient at any label-space size.",
+  "novelty": "Upstream VCVio defines the joint potential, proves both hazards are charged to it, and proves the upper bound with coefficient 2, but never shows the coefficient cannot be lowered. Screening 2026-12-28: credited research submissions (1738 slugs, research head 99c84f25; no JointPotential/NodeKeys/CanonicalGraph/keyEntries slug), the bricks index (4010 bricks, generated 2026-12-21; JointPotential/NodeKeys/CanonicalGraph/keyEntries zero hits), GitHub open (312 titles) plus closed (5153 titles union) PRs (no joint-potential/nodekeys/keyEntries title; the only canonical-graph title is closed #5044, an undisclosed-cell guessing bound), and GitHub PR search for JointPotential, NodeKeys.potential, keyEntries and the slug. The exact coefficient frontier, with the one-entry sharp instance, is the new content.",
+  "limitations": "It prices exactly the coefficient in the keyEntries bound for the stated joint potential; it does not improve the potential itself, does not show the deferred-game probability bound is attained, and says nothing about weighted potentials that charge the two hazards at different rates.",
+  "research_direction": "Exact coefficient frontier of the joint conflict/target-collision potential pricing deferred random-oracle extraction budgets.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/JointPotential.lean",
+      "relationship": "Pinned upstream joint potential, isCharged for conflict/target collision, potential_le_two_mul and the 2 * #keyEntries / |R| budget theorems. No lower bound on the coefficient."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/Relabel.lean",
+      "relationship": "Pinned upstream CanonicalGraph, NodeKeys, keyEntries and TCHazard definitions. It fixes the graph/key-map shape, not the potential coefficient frontier."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/ProjectedHazards.lean",
+      "relationship": "Pinned upstream projected-hit and equal-cell potentials charged in the same deferred game. Different hazards and potentials; no joint conflict/target-collision coefficient."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5044",
+      "relationship": "Closed canonical-graph undisclosed-cell guessing bound. It prices guessing undisclosed cells, not the joint potential coefficient per key entry."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1738, research head 99c84f25; no JointPotential/NodeKeys/CanonicalGraph/keyEntries slug), bricks index (4010 bricks generated 2026-12-21, JointPotential/NodeKeys/CanonicalGraph/keyEntries zero hits), open PR titles (312), closed PR titles (5153 union) and GitHub PR search for JointPotential/NodeKeys.potential/keyEntries/slug (2026-12-28); upstream proves the coefficient-2 upper bound without showing it is best possible.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/JointPotential.lean",
+        "title": "VCVio joint conflict/target-collision potential (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Upstream joint potential and coefficient-2 bound; the root statement proves the exact coefficient frontier.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures policy."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-nodekeys-joint-potential-coefficient-frontier.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-nodekeys-joint-potential-coefficient-frontier.json --lean. Selected theorem Contribution.result, imports [VCVio.OracleComp.QueryTracking.RandomOracle.JointPotential]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the exact coefficient frontier of the VCVio joint conflict/target-collision potential (model Muse Spark 1.3, harness Muse). Upstream VCVio declarations attributed to VCVio contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
