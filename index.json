@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact length-biased signing-slot law: inspection paradox, age/residual distribution, mean gap, Winternitz digit instance (formal)",
       "targets": "NPow.toPow Monoid.toNPow HashSig.Digest HashSig.chainLength HashSig.digestDigits lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5504-10e43190a99c-dadd58b80ae1.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52362498920",
-      "updatedAt": "2026-12-28T19:52:20.389Z",
+      "updatedAt": "2026-12-28T19:52:26.932Z",
       "commentId": 8142267151,
       "githubAuthorId": 333322856,
       "prCreatedAt": "2026-12-28T07:00:40Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T19:52:26.932Z"
     },
     {
       "id": "pr-5505-e63f09649123-5644403ad887",
