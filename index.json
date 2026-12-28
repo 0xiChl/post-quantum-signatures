@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact triple common-opening frontier of pinned leanXMSS WOTS+C codewords: odd 261493..524413, extremal iff, sharp gaps (formal)",
       "targets": "LeanXmss.Encoding HashSig.digitSum LeanXmss.chainCount LeanXmss.targetSum LeanXmss.ChainIndex Min.min HashSig.chainLength lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5514-67e4f568fdb3-492ce7c5f565.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52362498920",
-      "updatedAt": "2026-12-28T21:08:06.938Z",
+      "updatedAt": "2026-12-28T21:08:14.725Z",
       "commentId": 8143433180,
       "githubAuthorId": 279906108,
       "prCreatedAt": "2026-12-28T07:47:37Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T21:08:14.725Z"
     },
     {
       "id": "pr-5513-cc1c3d94d294-473373a15e27",
