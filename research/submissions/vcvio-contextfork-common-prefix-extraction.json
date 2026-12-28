@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio replay fork: successful contextFork extracts a common transcript prefix with distinct forked answers (formal)",
+  "claim": "Contribution.result proves the common-prefix extraction interface for the pinned VCVio@de1c84d6 replay-forking experiment OracleComp.contextFork (imports [VCVio.CryptoFoundations.ReplayFork]). For every oracle computation main, per-index query bound qb, forked oracle i, selector cf returning an index in Fin (qb i + 1), and every first-run log invariant P_out holding on all supported outcomes of OracleComp.replayFirstRun main, every supported successful fork pair some (x1, x2) in the support of contextFork main qb i cf yields one common QueryLog prefix, two distinct answers u1 and u2 of oracle i, branch rests and an index s such that both outputs select s under cf, P_out holds of x1 on the branch log common ++ (i, u1) :: rest1 and of x2 on common ++ (i, u2) :: rest2, and the common prefix contains exactly s queries to oracle i (QueryLog.countQ). The two branch transcripts therefore agree on their entire prefix before the forked occurrence and first differ at the forked query itself, which is the shape a Fiat-Shamir or Fischlin special-soundness extractor consumes: same commitment prefix, different challenges, with every first-run invariant available on both branches. The root statement quantifies the pinned contextFork, replayFirstRun and QueryLog declarations themselves, with no self-defined declaration. No sorry/native_decide/bv_decide.",
+  "novelty": "Upstream proves that a successful contextFork exposes the selected occurrence and two differing focused answers (contextFork_success) and that first-run log invariants transfer to both branches with differing selected entries (contextFork_propertyTransfer), but neither records that the two branch query logs share their entire prefix before the forked occurrence with the forked query as the first differing entry and exactly s forked-oracle queries in the prefix. Upstream's Sigma-protocol Fiat-Shamir fork rebuilds this decomposition inline for its specific trace experiment; this is the general contextFork extraction interface every Fiat-Shamir or Fischlin reduction over the replay fork consumes. Three-gate search 2026-12-28: research-branch submissions tree (1698 slugs) has no contextfork or common-prefix fork slug (nearest replay-fork-exact-probability-partition, replay-fork-selector-reachability and vcvio-replay-fork-query-cost); GitHub PR search in MuncleUscles/post-quantum-signatures for contextFork returned only closed #3871 (probability partition) and #3965 (outside-oracle collision loss), contextFork_success and contextFork_propertyTransfer returned 0, and fork prefix returned no replay-fork prefix work; the bricks index could not be fetched this run, so that gate rests on the credited-slug and PR scans plus the sign-time re-scan. Distinct from the synchronized-signature same-message reuse extraction in judgement and from the Fiat-Shamir SUF-CMA, fs-abort, deterministic vector-commitment and wire-canonical families.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 replay forking (OracleComp.contextFork, contextFork_success, contextFork_propertyTransfer)",
+      "relationship": "Pinned upstream declarations used as root anchors. Upstream exposes the selected occurrence with differing focused answers and transfers first-run invariants with differing selected log entries; the shared-prefix decomposition of both branch logs with the forked query as first differing entry and exact prefix query count is proved here."
+    },
+    {
+      "reference": "VCVio@de1c84d6 Fiat-Shamir Sigma fork (runTrace_target_eq_of_mem_contextFork)",
+      "relationship": "Upstream Sigma-protocol fork rebuilds the common-log decomposition inline for its specific wrapped trace experiment to align fork targets. Here the decomposition is the general contextFork interface for every oracle computation, selector and first-run invariant, with no Sigma trace structure assumed."
+    },
+    {
+      "reference": "VCVio replay-fork exact probability partition (merged PR #3871)",
+      "relationship": "Closed work prices fixed-index fork success as guarded success plus answer collision and the dynamic fork as the guarded sum. Here no probability is computed: a supported successful fork is turned into the two branch transcripts with common prefix and distinct forked answers an extractor consumes."
+    },
+    {
+      "reference": "VCVio replay-fork selector reachability frontier (closed PR #5076) and query-cost frontier (closed PR #4543)",
+      "relationship": "Closed work characterizes when the selector hypothesis holds and what a fork costs in queries. Here reachability is not assumed and no cost is stated: success itself yields the common-prefix transcript pair."
+    }
+  ],
+  "research_direction": "Replay forking lemma extraction interface: common transcript prefix and distinct forked answers for Fiat-Shamir and Fischlin reductions",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-28: research-branch submissions tree (1698 slugs) has no contextfork or common-prefix fork slug, nearest replay-fork-exact-probability-partition, replay-fork-selector-reachability-transcript-path-exact-frontier and vcvio-replay-fork-query-cost-exact-frontier; GitHub PR search in MuncleUscles/post-quantum-signatures: contextFork open 0 and closed only #3871 probability partition and #3965 outside-oracle collision loss, contextFork_success 0, contextFork_propertyTransfer 0, fork prefix no replay-fork prefix work, common prefix and shared prefix hits are XMSS/FORS/Merkle work; bricks index not fetched this run (fetch returned no readable body), so that gate rests on the credited-slug and PR scans plus sign-time re-scan. Rejected first as occupied or saturated: CoordinateFork (open #5288), Rewinding (open #5286/#5367), Fischlin (open #5348, 24 closed), SeededFork support dichotomy (closed #4163), BGLS aggregate (closed #3657), retry/position-binding/commitment-hiding/hazard/sigma areas. Chosen as the layer-28 reserve distinct from the synchronized-signature reuse extraction in judgement, following the 2026-12-23 audit direction: root quantifies pinned OracleComp.contextFork, replayFirstRun and QueryLog at VCVio@de1c84d6 with Fiat-Shamir/Fischlin special-soundness extraction as downstream consumer. Proof written from scratch, verified locally with Lean 4.36.0 lean --trust=0 against the real pinned VCVio import, axioms propext/Classical.choice/Quot.sound only, pp.all statement rendering about 7.2KB."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-contextfork-common-prefix-extraction.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-contextfork-common-prefix-extraction.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the common-prefix extraction interface for OracleComp.contextFork: a supported successful replay fork yields branch query logs sharing one prefix with exactly s forked-oracle queries, first differing at the forked query with distinct answers, both outputs selecting s and every first-run log invariant transferred to both branches, by composing contextFork_success with the occurrence trace decomposition; no self-defined declarations in the root; verified locally with Lean 4.36.0 lean --trust=0 against the real pinned VCVio import, axioms propext/Classical.choice/Quot.sound only, pp.all about 7.2KB, no sorry/native_decide/bv_decide, no bare simp and no scoped notation. AI-assisted formalization."
+  },
+  "limitations": "Support-level statement for one forked oracle index and a selector into Fin (qb i + 1): it extracts the common-prefix branch transcripts and transfers first-run invariants, but states no success probability, query cost or reachability hypothesis, and the branch rests after the forked entry are unconstrained. Turning the extracted pair into a witness needs the special-soundness extractor of the protocol at hand, and multi-coordinate forks need the coordinate-fork analogue."
+}
