@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact leanXMSS unique-signature/key-binding frontier: accepted pairs have equal keys iff equal signatures, strict separation (formal)",
       "targets": "EthLib.Cryptography.Xmss.XMSSChecks EthLib.Cryptography.Xmss.XMSSPubkey EthLib.Base.Bytes32 EthLib.Cryptography.Xmss.XMSSSignature EthLib.Cryptography.Xmss.XMSSChecks.verify EthLib.Cryptography.Xmss.instInhabitedXMSSPubkey",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5480-afdb527366ce-c916d92bdcc0.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52306760462",
-      "updatedAt": "2026-12-28T17:43:41.311Z",
+      "updatedAt": "2026-12-28T17:43:48.307Z",
       "commentId": 8139844030,
       "githubAuthorId": 282213139,
       "prCreatedAt": "2026-12-28T05:05:00Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T17:43:48.307Z"
     },
     {
       "id": "pr-5484-8abb06cc99c9-c278f1564143",
