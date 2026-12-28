@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact EthLib churn-queue frontier: placed iff it fits the open epoch or whole later epochs cover the excess (formal)",
       "targets": "Max.max EthLib.Base.ArithError EthLib.Consensus.Epoch EthLib.Consensus.Gwei EthLib.Consensus.churnQueue ite lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5351-6729555b0f4c-0cfe593dd8a5.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52202401085",
-      "updatedAt": "2026-12-28T03:04:40.985Z",
+      "updatedAt": "2026-12-28T03:04:48.069Z",
       "commentId": 8124215131,
       "githubAuthorId": 280389953,
       "prCreatedAt": "2026-12-27T15:47:23Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T03:04:48.069Z"
     },
     {
       "id": "pr-5348-d78aab09287d-4f42e200d37a",
