@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanSPHINCS exclusive ownership against PK.seed substitution at (q+880)/2^60: distinct randomizers sharpen credited #4302's 48 bits (formal)",
+  "claim": "In leanVM's own random-permutation SUF-CMA format (Common.SufCma.StronglyUnforgeable, leanVM commit b813e679 as pinned by the track), leanSPHINCS has 60-bit exclusive ownership against public-parameter (PK.seed) substitution: SceoBits.parameterBinding60 : StronglyUnforgeable sceoSubScheme Sphincs.signatureLimit 880 60, where sceoSubScheme is credited #4302's scheme, imported from #4302 by name; #4302 proves the same statement with 48 bits. The game is #4302's, unchanged: the statement's own key generation and signer, with an adaptive signing oracle for up to signatureLimit = 1,182,000,000 requests; the adversary outputs a key, a message and a signature, and wins when the key's PK.seed differs from the honest key's, Sphincs.Verification.verify accepts, and the signer returned that signature for some message. Any adversary making q permutation calls wins with probability at most (q + 880)/2^60, against (q + 880)/2^48 before. Underneath is the random-oracle bound Q(71Q+68+N)/2^128 + N(69Q+68+N)/2^128 + 2Q/2^256 (Q = q + 879, N = signing requests) on #4302's hash-query copy of the crate, in place of #4302's Q(69Q+68+N+2QN)/2^128 + N(69Q+68+N)/2^128 + 2Q/2^256, transferred by the pinned stronglyUnforgeable_of_romBoundAdv as in #4302. 60 is the largest bit count that the remaining quadratic term 71Q^2/2^128 allows in this linear format. This is the refinement #4302's limitations name: \"a distinct-randomizer refinement should give about 60 bits\".",
+  "novelty": "New: (1) a distinct-randomizer invariant (DR, advImpl_dr): in #4302's logged game, while its bad flag is unset, distinct returned signatures have distinct randomizers, and a logged adversary answer whose truncation equals a returned randomizer was that message's randomizer query; no secret-hiding condition is needed, because an adversary-made randomizer answer is covered by the log's collision freedom and the order of #4302's checks. (2) A pair count (image_card): an H_msg input carries the randomizer, so under (1) it pairs with at most one returned signature, and the closure targets of one fresh hash answer drop from 2(log+1)·sigs to 2(log+2). (3) The resulting bound and the 60-bit statement. Reused by name from #4302, the one dependency: the game, the invariants InvD and DC, the closure lemma hash_bad_mem, the secret-hiding bound esecF_le, the game equality and the transport. Copied from #4302 with the new constant: its logged-game, budget and lift lemmas.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4302",
+      "relationship": "Credited base record: the same game and statement at 48 bits. This record keeps its game and proof and replaces its crude pair count (the 2QN term) by a distinct-randomizer count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4560",
+      "relationship": "Credited deterministic core for PK.root substitution (same PK.seed). Complementary: this record, like #4302, covers only a changed PK.seed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/685",
+      "relationship": "Credited leanSPHINCS key binding in a two-phase game that charges honest calls. Different game and proof; not used."
+    },
+    {
+      "reference": "leanEthereum/leanVM@b813e679 Common/SufCma (StronglyUnforgeable, RomBoundAdv, stronglyUnforgeable_of_romBoundAdv) and FORS/GraphView/Position (FORS.Security: H_msg and randomizer input injectivity)",
+      "relationship": "Pinned game, random-oracle-to-permutation transfer and input-injectivity lemmas, used directly, as in #4302."
+    }
+  ],
+  "research_direction": "Binding and exclusive-ownership bounds for leanSPHINCS in leanVM's own SUF-CMA format",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4302",
+        "title": "leanSPHINCS exclusive ownership against PK.seed substitution: (q+880)/2^48 up to the signature limit, adaptive SUF-CMA format, RP model (formal)",
+        "authors": [
+          "misaka-eth"
+        ],
+        "relationship": "Its stated limitation (48 bits only; a distinct-randomizer refinement should give about 60 bits) is the gap closed.",
+        "priority_evidence": "Credited record sphincs-pseed-substitution-binding."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles and bodies of every state up to #5521 were searched on 2026-12-28 for PK.seed, #4302, exclusive ownership, randomizer, parameter binding and substitution: no record or PR refines #4302's bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-pseed-substitution-binding-60-bits.json",
+    "reproduce": "Run pnp check research/submissions/leansphincs-pseed-substitution-binding-60-bits.json --lean on the pinned Policy v7 verifier. The selected theorem is SceoBits.parameterBinding60; its new parts are advImpl_dr and image_card, over #4302's game and lemmas."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4302-ba7473712b78-6b67c206931e",
+      "use": "sceoSubScheme states the theorem; St, advImpl, InvD, advImpl_invD, invD_start, DC, hash_bad_mem, signStep_bad_le, prEvent_run_bad_le₂₂, loggedGameS, game_eq, Hide.esecF_le and the SceoSub transport lemmas carry the proof.",
+      "importance": "Essential: the theorem sharpens this record's own bound in its own game; only the closure count and the arithmetic change."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter found the distinct-randomizer invariant and the pair count and proved them in Lean over #4302's game and lemmas."
+  },
+  "limitations": "Only PK.seed substitution, as in #4302: claims that keep the honest PK.seed and change PK.root are not covered. The bound is still quadratic in the adversary's calls, so 60 bits is the ceiling of this proof route in the linear (q + slack)/2^bits format; a linear bound needs another argument. Random-permutation model through leanVM's pinned indifferentiability transfer; no quantum adversary. The result refines #4302's proof: its game, closure argument and secret-hiding step are #4302's."
+}
