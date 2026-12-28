@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir with aborts CMA-to-NMA: abort probability does not average over keys - pinned form pays min(1/2,qS), averaged-p loss vanishes",
+  "claim": "For every h l qS qH : Nat there is an identification scheme with aborts over Bool keys (pinned VCVio IdenSchemeWithAbort, trivial relation), a GenerableRelation key generator, and a simulator, such that: (1) the key-averaged honest abort probability is exactly (h/(h+1))/2; (2) for every proof hp that p-bar=(h/(h+1))/2 is below 1, the pinned cmaToNmaLoss at p-bar, epsilon=1/(l+1), zeta=1/(h+1), delta=0 is at most (4*qS*(qH+1)+2*qS*(qS+1))/(l+1) + 2*qS/(h+1), which vanishes as h,l grow; yet (3) every choice of good-key set and parameters epsilon',p',zeta',delta' satisfying the pinned pointwise hypotheses (bad-key mass at most delta', HVZK zeta', abort p' on good keys; no guessing hypothesis needed) has cmaToNmaLoss qS qH epsilon' p' zeta' delta' at least min(1/2,qS). Witness: the light key never aborts and simulates exactly; the heavy key aborts with probability h/(h+1) and its simulator error is exactly 1/(h+1), so excluding it costs delta'>=1/2 while including it forces 1-p'<=1/(h+1) and zeta'>=1/(h+1), hence the qS*zeta'/(1-p') term alone is at least qS. This is a certifiable-loss separation for the pinned theorem form, not an attack: no adversary is shown to reach the larger value.",
+  "novelty": "Credited #5161 averages only the commitment-guessing bound in this CMA-to-NMA loss and states explicitly that the abort bound p and simulator error zeta stay pointwise on good keys; the pinned docstring likewise names only the key-averaged hGuess form (ePrint 2023/246). This piece isolates p: only p is averaged (the separation needs no guessing hypothesis at all, and the averaged-p upper bound holds for every proof of p-bar<1), and still the averaged-p loss vanishes while every pinned-form instantiation pays min(1/2,qS). So the hypotheses price averaging differently: epsilon pays a product (#5161), zeta enters the loss linearly, and p, entering through 1/(1-p), cannot be replaced by its key average in the same loss shape. The per-key expectation form and a zeta-averaging theorem are not claimed (zeta averaging is a linear consequence of the pinned assembly); the paper original was not read, only the pinned docstring scope is used.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5161",
+      "relationship": "Merged/credited key-averaged commitment guessing for the same cmaToNmaLoss, pointwise pays min(a,b) vs averaged about a*b; its limitations state p and zeta stay pointwise on good keys. This piece is the p counterpart it leaves open, with epsilon/zeta pointwise minimal so only p averaging is tested."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4958",
+      "relationship": "Merged loop-HVZK (acHVZK) CMA-to-NMA variant with loss term qS*zeta and no 1/(1-p); different simulator notion, no key averaging of p. Distinguishes the per-attempt zeta here from loop zeta."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5092",
+      "relationship": "Merged cap-independent collision term for FS-with-aborts retry; pointwise hAbort/hGuess completeness surface, not CMA-to-NMA loss averaging."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4309",
+      "relationship": "Merged GPV programmed-preimage average-of-max; averaging-idea precedent in a different scheme. No claim to the averaging idea itself, only to the p convex-price separation in this loss."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5356",
+      "relationship": "Open exact abort law for the cached-oracle retry loop at every cap; retry-loop completeness, no key distribution, no cmaToNmaLoss, does not cover key-averaged p."
+    }
+  ],
+  "research_direction": "Key-averaging price classification for FS-with-aborts CMA-to-NMA hypotheses: epsilon product (#5161), zeta linear, p non-averaging separation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Limitations gap in credited #5161 (p and zeta pointwise on good keys) plus pinned VCVio WithAbort Security docstring naming only key-averaged hGuess. Two-point key witness: light key abort 0 / exact simulation, heavy key abort h/(h+1) / simulator error 1/(h+1), epsilon=1/(l+1) pointwise; case split on heavy key in Good set."
+  },
+  "limitations": "Certifiable-loss separation for the pinned cmaToNmaLoss form only; no adversary reaches the larger value and no averaged-p CMA-to-NMA theorem is proved. Zeta averaging and per-key expectation assembly are not claimed. Bool keys, trivial relation, verify identically true, as in the #5161 witness shape. ePrint 2023/246 original not read; only pinned docstring scope relied on.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fs-aborts-abort-probability-no-key-averaging.json",
+    "reproduce": "Run pnp check on this submission; source compiles against pinned VCVio (FiatShamir WithAbort Security, MeasureTVDist Event, EvalDist Sum, SampleableType Measure, Monad Branch) with only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the abort-probability non-averaging separation for pinned FS-with-aborts CMA-to-NMA loss (averaged-p loss vanishes, every pinned-form instantiation pays min(1/2,qS)) via a two-point key witness."
+  }
+}
