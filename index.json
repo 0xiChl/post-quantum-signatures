@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "VCVio salted Merkle extraction error opening marginal: one more opening strictly raises the P3 error iff trees have a leaf",
       "targets": "Preorder.toLT PartialOrder.toPreorder ENNReal.instPartialOrder SaltedMerkle.extractErrorBound ENNReal",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5343-753a51dfb0b0-8cbf0b12f948.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52202401085",
-      "updatedAt": "2026-12-28T02:37:54.336Z",
+      "updatedAt": "2026-12-28T02:38:00.306Z",
       "commentId": 8123691742,
       "githubAuthorId": 282214097,
       "prCreatedAt": "2026-12-27T15:21:06Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T02:38:00.306Z"
     },
     {
       "id": "pr-5342-f7fe9fdf5de1-abad6707a359",
