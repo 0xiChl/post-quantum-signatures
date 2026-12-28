@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Live-Adaptive Multi-User Parallel-QROM (MAXDEPTH) SUF-CMA and EUF-CMA Security for Stateful XMSS, leanXMSS, and LMS",
+  "research_direction": "Live-adaptive multi-user Parallel-QROM (MAXDEPTH) SUF-CMA and EUF-CMA security for stateful XMSS, leanXMSS, and LMS with concrete parameter margins",
+  "claim": "Proves `ParallelQromAdaptiveXmssTight.result` (dependencies `[]`, 0 self-definitions in the statement, baseline-only over pinned `VCVio` and `QuantumFoundations`) inside a live two-port stateful `QuantumRuntime` (`Port := Nat + (Fin u x Fin (2^h) x Msg)`): width-`w` parallel QROM queries (`inl w`) interleaved adaptively with unlimited single-use classical stateful signing queries (`inr (i, lf, m)`) tracked in a classical register `Log := (Fin u x Fin (2^h)) -> Option Msg` (one signing response per `(i, lf)` slot, returning `none` on reuse).\n\nFor `u` users, height-`h` binary Merkle trees (`2^h` leaves/user), `p`-chain length-`L` `WOTS+`/`WOTS+C` leaves with any non-trivial incomparable digest encoding `enc : Y -> Fin p -> Fin (L + 1)`, and domain-separated tweakable hash `H : PK x ADRS x M -> Y`:\n1. Live Adaptive Multi-User `MU-PRF` Indistinguishability: For any `d`-depth `Q`-point parallel quantum procedure with live adaptive signing queries and any `PK.seed`-PRF-independent output/log event `E`, the real `PRF`-seeded execution and independent uniform `(S0, R0)` execution satisfy two-sided bounds `((8 d + 4) Q / |SK|) * tr(rho)` and `((4 d + 4) Q / |SK|) * tr(rho)` (injective `PK.seed`), exact `Q = 0` equality `real = ideal`, and `+ u (u - 1) / (2 |PK|) * T` (random `PK.seed`).\n2. Full Live-Adaptive Multi-User `SUF-CMA` and `EUF-CMA` Security: For any output extractor `out : PKu -> Out -> Cand`, producing a verifying candidate `(i, lf, m, (r, s, ap))` that is either `SUF`-fresh (`log (i, lf) != some m \\/ sg != sTuple H pk S0 R0 i lf m`) or `EUF`-fresh (`forall lf', log (i, lf') != some m`) has probability `<= ((8 d + 4) Q / |SK| + (2 (h + L + 6) + 8 (h + L + 7) d Q) / |Y|) * tr(rho)` (injective `PK.seed`) and `+ u (u - 1) / (2 |PK|) * T` (random `PK.seed`) — square-root-free, with zero dependence on user count `u`, tree size `2^h`, chain count `p`, or signing-query count `q_S`.\n3. Universal Symbolic `2^-exp` Parameter Margin: Total security coefficient `<= 2^-exp` whenever `2^(exp + ld + lQ + 6) <= |SK|`, `2^(exp + ld + lQ + lHL + 6) <= |Y|`, `2^(exp + 2 lu + 1) <= |PK|`, `d <= 2^ld`, `Q <= 2^lQ`, `h + L + 7 <= 2^lHL`, and `u <= 2^lu`.\n4. Concrete Parameter Margins: Instantiates directly to Ethereum `leanXMSS` 128-bit (`h=20, L=16, d<=2^40, Q<=2^64, u<=2^32, 256-bit -> <= 2^-140`), Ethereum Hegota `leanXMSS` 144-bit (`h=20, L=16, d<=2^64, Q<=2^64, u<=2^32, 288-bit -> <= 2^-148`), and RFC 8391 `XMSS-SHA2_20_256` / RFC 8554 `LMS_SHA256_M32_H20` (`h=20, L=15, d<=2^40, Q<=2^64, u<=2^32, 256-bit -> <= 2^-140`).",
+  "novelty": "First machine-checked live-adaptive multi-user Parallel-QROM (`MAXDEPTH`) `SUF-CMA` and `EUF-CMA` security proof for stateful `XMSS` / `leanXMSS` / `LMS`, modeling both parallel QROM superposition queries and unlimited adaptive single-use classical signing queries inside a live two-port stateful `QuantumRuntime`, with square-root-free bounds completely independent of `u`, `2^h`, `p`, and signing-query count `q_S`.\n\nClosest prior art: `#1952` formalizes sequential-QROM `leanSPHINCS`; `#4811` and `#4857` analyze `r`-time `WOTS+C` and threshold `XMSS`; `#5183`, `#5252`, `#5290`, `#5307`, and `#5341` analyze static (non-adaptive) parallel-QROM primitives (`MU-PRF`, `SM-DT-DSPR`/`UD`, leaf preimage, isolated `WOTS+` chains, and `FORS`/`PORS+FP`); `#5396` proves static multi-user hypertree security for fixed disclosed masks without an interactive signing oracle in the runtime.\n\nNew proof steps: (1) Live two-port stateful `QuantumRuntime` engine (`A0_Engine`) proving stateful square-root-free two-sided multi-target O2H (`stateful_twoSided_noSqrt`), stateful `O2H` (`stateful_o2h_sq`), and gated/two-stage avoiding-fiber slice hitting (`avg_avoiding_gate_slice_hit`, `avg_two_stage_slice_hit`) where QROM responses can depend dynamically on the live signing log. (2) Deterministic 5-way `SUF-CMA` case split (`sufCma_case_split_det`) separating Merkle collisions, leaf collisions, minimal-index `WOTS+` chain collisions, unexposed chain nodes, and randomized message-digest collisions. (3) Delayed-evaluation unexposed-node hybrid (`avg_unexposed_node_bound`) hiding each unexposed `(i, lf, c, t)` node under a log-gated pre-signing/post-signing switch. (4) Three-subhop randomized message-hash collision hybrid (`avg_msg_coll_bound`) combining `R0`-secret-randomness hiding, exact dynamic coupling of signed-slot digests to fresh uniform `Z`, and gated avoiding-slice hitting for both `r != R0` and `(r = R0, m != mS)` cases.",
+  "prior_art": [
+    {
+      "reference": "RFC 8391 (XMSS: eXtended Merkle Signature Scheme) & RFC 8554 (LMS: Leighton-Micali Hash-Based Signatures)",
+      "relationship": "Specifies stateful hash-based Merkle + WOTS+/LM-OTS signatures. This PR proves tight live-adaptive multi-user Parallel-QROM (MAXDEPTH) SUF-CMA and EUF-CMA security and concrete 2^-140 / 2^-148 parameter margins."
+    },
+    {
+      "reference": "Hulsing, Rijneveld & Song (PKC 2016 / ePrint 2015/356) & Hulsing & Kudinov (ASIACRYPT 2022 / ePrint 2022/1061)",
+      "relationship": "Establishes sequential-QROM security for XMSS and multi-target hash-based signatures. This PR lifts stateful XMSS/leanXMSS/LMS to live-adaptive multi-user Parallel-QROM (MAXDEPTH) inside a two-port stateful QuantumRuntime with square-root-free bounds independent of u, 2^h, p, and q_S."
+    },
+    {
+      "reference": "Ambainis, Hamburg & Unruh (CRYPTO 2019 / ePrint 2018/904) & Chung, Guo, Liu & Qian (FOCS 2020 / ePrint 2020/1305)",
+      "relationship": "Provides O2H and parallel-QROM foundations; extended here to live two-port stateful QuantumRuntime programs with interleaved classical signing logs, log-gated avoiding-slice O2H, and dynamic message-hash coupling."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #1952, #4811, #4857, #5183, #5252, #5290, #5307, #5341, and #5396",
+      "relationship": "Cover sequential leanSPHINCS (#1952), WOTS+C/threshold XMSS (#4811, #4857), and static parallel-QROM primitives/hypertrees (#5183, #5252, #5290, #5307, #5341, #5396) without a live interactive signing oracle. This PR closes that gap for stateful XMSS/leanXMSS/LMS with full live-adaptive SUF-CMA and EUF-CMA security."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 & lean-crypto-foundations/QuantumFoundations@5ecbeec2",
+      "relationship": "Imported unchanged: quantum oracle runtime, Kraus decompositions, subinstruments, and query charge bounds."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://datatracker.ietf.org/doc/html/rfc8391",
+        "title": "XMSS: eXtended Merkle Signature Scheme",
+        "authors": [
+          "Andreas Huelsing",
+          "Denis Butin",
+          "Stefan-Lukas Gazdag",
+          "Joost Rijneveld",
+          "Aziz Mohaisen"
+        ],
+        "relationship": "Defines stateful XMSS (WOTS+ + binary Merkle tree + randomized message hashing + PRF seed derivation). This PR proves tight live-adaptive multi-user Parallel-QROM (MAXDEPTH) SUF-CMA and EUF-CMA security.",
+        "priority_evidence": "IETF RFC 8391 (2018)."
+      },
+      {
+        "reference": "https://datatracker.ietf.org/doc/html/rfc8554",
+        "title": "Leighton-Micali Hash-Based Signatures",
+        "authors": [
+          "David McGrew",
+          "Michael Curcio",
+          "Scott Fluhrer"
+        ],
+        "relationship": "Defines stateful LMS/LM-OTS; instantiated directly in the concrete parameter margin theorem.",
+        "priority_evidence": "IETF RFC 8554 (2019)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/1061",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hulsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Analyzes sequential-QROM multi-target security for hash-based signatures; lifted here to live-adaptive two-port stateful Parallel-QROM (MAXDEPTH) with square-root-free bounds and concrete Ethereum leanXMSS / RFC 8391 / RFC 8554 margins.",
+        "priority_evidence": "ASIACRYPT 2022 / IACR ePrint 2022/1061."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/904",
+        "title": "Quantum security proofs using semi-classical oracles",
+        "authors": [
+          "Andris Ambainis",
+          "Mike Hamburg",
+          "Dominique Unruh"
+        ],
+        "relationship": "Provides O2H foundations; extended here to live two-port stateful QuantumRuntime programs with interleaved adaptive classical signing logs.",
+        "priority_evidence": "CRYPTO 2019 / IACR ePrint 2018/904."
+      }
+    ],
+    "discovery_basis": "On 2026-12-28 we surveyed MuncleUscles/post-quantum-signatures (open, merged, and closed PRs matching XMSS, leanXMSS, LMS, SUF-CMA, EUF-CMA, adaptive, MAXDEPTH, QuantumRuntime). No live-adaptive multi-user Parallel-QROM (MAXDEPTH) SUF-CMA/EUF-CMA theorem with an interactive stateful signing oracle inside QuantumRuntime and square-root-free bounds independent of u, 2^h, p, and q_S exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-adaptive-xmss-suf-cma-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-adaptive-xmss-suf-cma-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `bd97845006ec7f385fcf2a5ca25fcb1812d95645be70b1041d79c28712644168`, `statement_hash` `c89db31a11e64394ac220233ab4b0b7df4341ec441e790de791ca4a5c966c1af` (32264 B), source 249896 B, bundle 253236 B, `leanexport` 262.88 MB / 4,855,538 interned nodes, `IntakeProbe` 20.5s (`truncated: false, fallen: 0, VCVio: 16, QuantumFoundations: 12`), 6/6 kernels PASS: leanchecker 43.5s, leanchecker-paranoid 51.1s, lean4lean 52.1s, nanoda_bin 15.2s, con-leche 241.7s, con-ron 144.8s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromAdaptiveXmssTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models tweakable hash calls as a quantum random oracle (QROM) rather than a concrete permutation or sponge (SHA-256, SHAKE256, Poseidon2). Models the signing oracle as a classical single-use stateful oracle per `(user, leaf)` slot (returning `none` on leaf reuse, matching stateful XMSS/leanXMSS/LMS single-use state management) interleaved adaptively with width-`w` parallel quantum superposition QROM queries; superposition signing queries (BZ-style quantum chosen-message queries) are outside scope. Public keys are modeled via `PK.seed` with birthday term `u(u - 1)/(2 |PK|)` for uniform random `PK.seed` and zero birthday term for injective `PK.seed`. The universal `2^-exp` margin uses small constant bit overheads (`6`, `6`, `1`) valid uniformly for all `d, Q, h, L, u >= 0`."
+}
