@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact padding-free column transport for ragged EthLib XMSS signature arrays",
       "targets": "EthLib.Cryptography.Xmss.XMSSAggregateStatement EthLib.Cryptography.Xmss.XMSSSignature EthLib.Cryptography.Xmss.XMSSPubkey EthLib.Cryptography.Xmss.XMSSAggregateStatement.pubkeys Max.max Alternative.toApplicative lambda Name getElem",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5324-a779d852f4f8-71bc00422a8d.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52164985684",
-      "updatedAt": "2026-12-28T00:17:57.238Z",
+      "updatedAt": "2026-12-28T00:18:04.158Z",
       "commentId": 8122123589,
       "githubAuthorId": 15322348,
       "prCreatedAt": "2026-12-27T14:02:31Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T00:18:04.158Z"
     },
     {
       "id": "pr-5326-4e35ae23787e-842567227ad3",
