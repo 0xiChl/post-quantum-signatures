@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Evict every dispensable XMSS cursor simultaneously across an interleaved EthLib service schedule",
       "targets": "EthLib.Cryptography.Xmss.XmssSigner EthLib.Cryptography.Xmss.XmssSignerRun EthLib.Cryptography.Xmss.XMSSLeafCounter.nextLeafIndex EthLib.Cryptography.Xmss.XmssSigner.record EthLib.Cryptography.Xmss.XMSSLeafCounter",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5429-7f9d1f34a871-d28e3f4e88c8.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52253273447",
-      "updatedAt": "2026-12-28T11:14:38.940Z",
+      "updatedAt": "2026-12-28T11:14:46.398Z",
       "commentId": 8132948969,
       "githubAuthorId": 116074301,
       "prCreatedAt": "2026-12-27T23:13:09Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T11:14:46.398Z"
     },
     {
       "id": "pr-5430-bd713792dce7-dd0deca796e4",
