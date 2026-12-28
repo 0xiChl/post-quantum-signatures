@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Backward expansion of packed signatures into native EthLib XMSS claim entries in a shared buffer",
+  "claim": "Expand.result proves that reverse expansion using the claim list and the evolving buffer produces the exact bytes of XMSSProver.claimSet.proveAggregates. With 64 spare bytes per paired entry it preserves total length and arbitrary surrounding bytes.",
+  "novelty": "The worker receives no original signatures separately. It reads each source slice from the result of expanding the later entries, then replaces a whole destination interval. An induction with distinct source and destination offsets establishes that every pending source slice survives the overlapping expansion. It specializes to native paired order even for ragged arrays.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean#L94-L111",
+      "relationship": "Defines the native ordered serialization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+      "relationship": "Native entry and paired count accounting provides the space baseline."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3075",
+      "relationship": "Fixed-width claim codec gives the layout but does not address overlapping source storage."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5200",
+      "relationship": "My byte locator reads the original inputs without modifying their storage."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5204",
+      "relationship": "My scatter-copy model used immutable sources. Here each read comes from the updated buffer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4741",
+      "relationship": "Interval update costs concern differences between aligned streams, not expanding a packed source."
+    }
+  ],
+  "research_direction": "Implement the 32-byte key, 32-byte message and signature layout of encodeClaimEntry when packed signatures already occupy the start of the output range.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean#L94-L111",
+        "relationship": "Defines the native ordered serialization.",
+        "title": "EthLib XMSSProver.claimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+        "relationship": "Native entry and paired count accounting provides the space baseline.",
+        "title": "leanXMSS claim-set prover and merge have exact 1620-byte accounting: zip-min truncation, per-occurrence cost, no merge deduplication",
+        "authors": [
+          "ujfbeohmtahl"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3075",
+        "relationship": "Fixed-width claim codec gives the layout but does not address overlapping source storage.",
+        "title": "Exact XMSS claim-entry codec frontier: 1620-byte entries, decode iff length multiple, roundtrip",
+        "authors": [
+          "xiaoyu7799"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5204",
+        "relationship": "My scatter-copy model used immutable sources. Here each read comes from the updated buffer.",
+        "title": "Exact completion criterion for out-of-order copies of native EthLib XMSS proof parts",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the native claim layout and width accounting with prior read and copy plans to isolate the overlapping-source requirement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/reverse-expand.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/reverse-expand.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa developed the backward writer and proved the two-offset invariant and native layout theorem."
+  },
+  "limitations": "Functional single-buffer model using list slices, with claim descriptors provided separately and packed paired signatures initially present. No physical allocation, constant-space, execution cost, concurrency or signature validity claim. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
