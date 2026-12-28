@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned QuantumFoundations effect acceptance exact: IsEffect iff Hermitian acceptance bounds, forced accept/reject iff identity/zero (formal)",
+  "claim": "Exact acceptance-gate frontier for the pinned QuantumFoundations effect (QuantumFoundations@5ecbeec2, Quantum.IsEffect in TraceNorm.lean) in Lean 4.36.0. For every finite register, with no further hypotheses: (1) a Hermitian operator A is positive semidefinite if and only if its acceptance value Re tr(A rho) is nonnegative on every positive semidefinite input rho, so rank-one probing is a complete PSD test; (2) E is an effect, IsEffect E, if and only if E is Hermitian and every PSD input has 0 <= Re tr(E rho) <= tr(rho).re, i.e. the acceptance probability of a normalized state lies in [0,1] exactly for effects and the Hermitian clause is sharp, since acceptance values alone see only the Hermitian part; (3) an effect accepts every PSD input at full mass, Re tr(E rho) = tr(rho).re for all PSD rho, if and only if E = 1; (4) an effect rejects every PSD input, Re tr(E rho) = 0 for all PSD rho, if and only if E = 0. Normative basis: pinned IsEffect E := E.PosSemidef and (1-E).PosSemidef; upstream states isEffect_one, isEffect_zero and the Helstrom effect bound effect_trace_le, but no acceptance characterization of IsEffect, no PSD probing classification, and no forced-accept or forced-reject identity/zero classification. This is the exact verifier acceptance gate a QROM signature proof applies to a measurement effect: which operators can be acceptance tests at all, and which are forced to always accept or always reject.",
+  "novelty": "Uncovered effect-acceptance direction, by fresh three-gate search 2026-12-28: 1708 research submission slugs and 1649 artifact slugs (effect-acceptance/iseffect/forced-accept/forced-reject zero; effect only inside merkle-paired-effects), 5389 PR titles+bodies open+merged+closed (effect_acceptance_exact and measurement effect acceptance zero; Quantum.IsEffect/IsEffect only closed unmerged trace-distance #4300, distinguished in prior_art), and code search (Quantum.IsEffect, effect_acceptance_exact, IsEffect all zero). Upstream defines IsEffect and proves the Helstrom bound; the acceptance iff, PSD probing classification and forced accept/reject classification are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/TraceNorm.lean",
+      "relationship": "Pinned upstream Quantum.IsEffect definition, isEffect_one/zero, effect_trace_le and exists_effect_achieves (Helstrom). No acceptance characterization of IsEffect, no Hermitian PSD probing iff, no forced-accept iff identity or forced-reject iff zero."
+    },
+    {
+      "reference": "post-quantum-signatures PR #4300 (closed, unmerged)",
+      "relationship": "Trace-distance distinguishing frontier over traceDist/traceNormH/IsEffect, stating effect acceptance probabilities lie in [0,1] as one component. Different statement: no converse classification of which operators are effects, no sharp Hermitian clause, no forced accept/reject identity/zero iff."
+    },
+    {
+      "reference": "post-quantum-signatures credited POVM/measurement-operator/Born law (#4757), Jeffrey update (#4946) and Lueders channel (#5108)",
+      "relationship": "Measurement-layer families over Quantum.Measurement.POVM/bornProb/jeffreyUpdate: POVM realization, post-measurement states and sequential laws. This result is the single-operator TraceNorm IsEffect acceptance gate, not a POVM family or update law."
+    },
+    {
+      "reference": "post-quantum-signatures in-judging measureProj/DSubInstrument/basisMatrix/qcomp-prTrue and Choi channel acceptance reserve",
+      "relationship": "Measurement-projection, dependent instrument, basis-matrix, program acceptance-probability and Choi-matrix channel families. This result is the effect-operator family: acceptance bounds classify IsEffect exactly, distinct from branch, basis and channel acceptance."
+    }
+  ],
+  "research_direction": "QuantumFoundations IsEffect: exact acceptance-gate classification for QROM verifier measurement effects",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/TraceNorm.lean",
+        "title": "QuantumFoundations TraceNorm (pinned)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned anchor module supplying Quantum.IsEffect, whose acceptance classification is proved here.",
+        "priority_evidence": "Policy v7 pin QuantumFoundations@5ecbeec2; TraceNorm.lean compared byte-identical to the pinned commit on 2026-12-28."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-28: 1708 research submission slugs, 1649 artifacts, 5389 PR titles+bodies open+merged+closed and code search zero for effect_acceptance_exact/Quantum.IsEffect acceptance classification."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-effect-acceptance-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quantumfoundations-effect-acceptance-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact IsEffect acceptance classification and forced accept/reject identity/zero boundary for pinned Quantum.IsEffect in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Finite registers and PSD inputs as in the pinned module; exact effect acceptance classification only, no concrete signature scheme bound. No milestone claimed."
+}
