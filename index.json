@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio IND$-CPA repeat-query exact frontier: repeated encryption query gives advantage 1-1/|C| for every deterministic scheme (formal)",
       "targets": "DetSymmEncAlg.indDollarAdvantage ENNReal.absDiff PFunctor.FreeM OracleSpec.toPFunctor OracleComp.instEvalDistSemantics OracleSpec.UniformAnswerMeasure.toAnswerMeasure OracleSpec.UniformAnswerMeasure.unifSpec PFunctor.FreeM.instMonad",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5456-620d15c9ff18-3058e4eaa143.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52304788145",
-      "updatedAt": "2026-12-28T15:12:08.726Z",
+      "updatedAt": "2026-12-28T15:12:17.851Z",
       "commentId": 8137004633,
       "githubAuthorId": 103346279,
       "prCreatedAt": "2026-12-28T02:39:26Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T15:12:17.851Z"
     },
     {
       "id": "pr-5455-e2666e89eeed-f9b4c29a95b9",
