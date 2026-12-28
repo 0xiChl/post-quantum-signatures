@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact support frontier of pinned VCVio MAC UF/SUF experiments: reachable success iff fresh valid forgery, gap dichotomy (formal)",
+  "claim": "For the pinned VCVio MacAlg UF-CMA experiment unforgeableExperiment, SUF-CMA experiment strongUnforgeableExperiment and their shared forgeryRun, every oracle spec, message/key/tag types with decidable equality, MAC scheme and adversary, with zero candidate-defined declarations in the root statement: (1) true is in the support of the SUF experiment iff some reachable forgeryRun outcome ((msg, tau), log, true) has the exact pair absent from the tagging log; (2) true is in the support of the UF experiment iff some reachable valid outcome has its message never queried; (3) SUF success is reachable while UF success is not iff some reachable valid forgery is a new pair on an already-queried message and every reachable valid forgery has its message already queried. Reachable MAC forgery success is therefore classified exactly by freshness of the pair versus freshness of the message, and the SUF-over-UF reachability gap is exactly same-message new-tag forgery with no fresh-message forgery reachable; no extra hypotheses are used.",
+  "novelty": "New exact frontier on this track: both MAC success bits classified as support iffs over the pinned forgeryRun, plus the exact SUF/UF reachability-gap dichotomy. Upstream proves only the advantage inequality unforgeableAdvantage_le_strongUnforgeableAdvantage; it does not classify when either success bit is reachable, nor when SUF success is reachable without UF success. The SignatureAlg analogues concern signing-oracle logs and transcript wins, a different experiment; the one closed MAC neighbour priced advantage mass, not reachability. Three-gate check 2026-12-28 in prior_art.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio MacAlg upstream (unforgeableExperiment, strongUnforgeableExperiment, forgeryRun, unforgeableAdvantage_le_strongUnforgeableAdvantage)",
+      "relationship": "Upstream defines the two experiments and the shared run and proves only UF advantage at most SUF advantage. It does not prove that reachable SUF/UF success is equivalent to a reachable fresh-pair/fresh-message valid forgery outcome, and does not classify the reachability gap. All three are proved here."
+    },
+    {
+      "reference": "Closed PR #4316 MAC advantage equality (SUF advantage = UF advantage + same-message new-tag mass)",
+      "relationship": "That priced the advantage gap as forgery-run mass for a fixed runtime; it was never Studio-submitted or credited, and its statement is a measure equality, not a support classification. This submission classifies reachable success bits and the exact dichotomy for SUF-reachable-but-UF-unreachable, with no runtime and no mass term."
+    },
+    {
+      "reference": "SignatureAlg SUF/EUF decomposition and transcript support results (upstream strongUnforgeableAdvantage_eq_euf_add_sameMessage, signing-hazard and transcript slugs)",
+      "relationship": "Those concern signature schemes with signing-oracle logs, transcript wins and hazard mass. The MAC tagging oracle, pair-freshness predicate taggingLogContains and forgeryRun are different pinned objects; no signature result classifies MAC experiment reachability."
+    },
+    {
+      "reference": "research ledger, bricks and PR search (2026-12-28)",
+      "relationship": "1764 credited ledger slugs and 306 open PR titles: macalg / message-authentication / strongUnforgeable 0 hits (only mulhigh-mac arithmetic slug). Bricks live 1695: symbol MacAlg.forgeryRun matched 0; symbol strongUnforgeableExperiment matched 3 (batch signing oracle #5275, Sphincs bridge #4952, SUF naturality #2781, all SignatureAlg, not MAC); query MAC strong unforgeable support reachable forgery gap matched 0. PR search: MacAlg 4 closed (incl. #4316 advantage-mass equality, never Studio-submitted, distinguished), strongUnforgeableExperiment hits are SignatureAlg/Wire results, forgeryRun hits HashAndSign/MAC-advantage neighbours; no support-reachability or gap-dichotomy statement for the MAC experiments."
+    }
+  ],
+  "research_direction": "Pinned VCVio MacAlg UF/SUF exact support frontier and gap dichotomy",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate prior-art search 2026-12-28 with search limits stated: 1764 credited ledger slugs and 306 open PR titles: macalg / message-authentication / strongUnforgeable 0 hits (only mulhigh-mac arithmetic slug). Bricks live 1695: symbol MacAlg.forgeryRun matched 0; symbol strongUnforgeableExperiment matched 3 (batch signing oracle #5275, Sphincs bridge #4952, SUF naturality #2781, all SignatureAlg, not MAC); query MAC strong unforgeable support reachable forgery gap matched 0. PR search: MacAlg 4 closed (incl. #4316 advantage-mass equality, never Studio-submitted, distinguished), strongUnforgeableExperiment hits are SignatureAlg/Wire results, forgeryRun hits HashAndSign/MAC-advantage neighbours; no support-reachability or gap-dichotomy statement for the MAC experiments. Earlier candidates this round were abandoned after dedup: MAC advantage equality (closed #4316 family), CommitmentScheme hiding/binding (credited neighbours), RomWork budget (credited rom-work-exact-frontier), Complete error budgets (closed #5338 family), withVerify/SameMessageBinding/EufNma (closed families)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-mac-suf-uf-support-gap-exact-frontier.json",
+    "reproduce": "Version-2 bundle, imports [Mathlib.Tactic, VCVio.CryptoFoundations.MacAlg], theorem MacF.result. Checked locally with Lean 4.36.0 (lean --trust=0, module header with the bundle imports; pinned MacAlg module compiled in the local VCVio build) exiting 0, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide; triviality 0/3 root parts (simp/decide/rfl/trivial/omega/aesop all fail root and each part); canonical pp.all rendering of the root statement 11522B; pinned pnp check run before submission (see PR body)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeD8989de283357ccf9E84eeAd43F0952ddb6Ab92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "The contributor (AI-assisted, model muse-spark) ran the three-gate prior-art search (abandoning MAC advantage-equality, commitment, RomWork, completeness-budget and withVerify candidates found occupied), formulated the exact SUF/UF support iffs and reachability-gap dichotomy for the pinned MacAlg experiments, formalized it with zero candidate-defined declarations in the three-part root statement anchored at pinned unforgeableExperiment, strongUnforgeableExperiment, forgeryRun and taggingLogContains, and verified it locally including the triviality self-check."
+  },
+  "limitations": "The classification is at the support (reachability) level: it does not price UF/SUF advantage mass, query budgets or concrete MAC security, which need the upstream measure machinery. Non-milestone jury route; fills a post-quantum-signatures slot, importing only Mathlib.Tactic and the pinned VCVio MacAlg module (no Sphincs.Constants, no Statement.*)."
+}
