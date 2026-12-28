@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact leanSPHINCS WOTS+C four-lane work partition frontier: 16 chains per lane, lane work 30 to 34, sharp (formal)",
+  "claim": "Contribution.result is the exact four-lane equal-cardinality work partition frontier of the pinned leanSPHINCS WOTS+C layer, stated in the root over Sphincs.Encoding with HashSig.digitSum equal to Sphincs.targetSum. A lane assignment sends each of the 64 hash chains to one of four parallel signer lanes; lane size is the number of chains in the lane and lane work is the sum of its digits, the signer hash steps opened on those chains. (1) Every valid encoding, digits 0 to 3 summing to 128, admits a lane assignment with exactly 16 chains in every lane, every lane work between 30 and 34 inclusive, and any two lane works differing by at most 3: take an assignment with 16 chains per lane minimising the sum of squared lane works; if two lanes differed by 4 or more, the heaviest chain of the heavier lane exceeds the lightest chain of the lighter lane by 1 to 3, and swapping those two chains strictly lowers the potential, a contradiction, so lane works pairwise differ by at most the digit cap 3, and since they average 32 none can leave 30 to 34. (2) The window is sharp: the valid encoding with 42 chains of digit 3, one chain of digit 2 and 21 chains of digit 0 has, under every assignment of 16 chains per lane, a lane of work at most 30 or at least 34, because a lane avoiding the single digit-2 chain has work a multiple of 3, hence 33 inside the window, the lane containing it has work 3t+2, hence 32 with t equal to 10, and those counts would need 43 digit-3 chains where only 42 exist. The numbers are forced by the pinned shape: 64 chains split as four lanes of 16, digit cap 3 bounds the exchange gain, and target sum 128 makes the average lane work exactly 32.",
+  "novelty": "Neighbours: the balanced-bipartition discrepancy frontier splits the chains between two parallel verifiers with no equal-cardinality constraint per side beyond the split itself; here four lanes each carry exactly 16 chains and the exact window is 30 to 34 with pairwise lane difference at most 3. The indivisible-chain makespan record prices optimal makespan over p lanes from the digit histogram without fixing 16 chains per lane; here cardinality is fixed first and work discrepancy is the frontier, with a modulo-3 sharpness obstruction. Fixed-route latency fixes the partition before the word is known and prices the forced deadline; here the assignment is chosen after seeing the encoding and always balances to within 2 of the average. Subset-work attainability asks which partial totals one subset can realise; here all four lane totals are simultaneously constrained. Lockstep latency batches many words into stages; here one word is split once. Duplication checked against the research/submissions index (1686 records) and open PR titles for four-lane, lane partition, quarter and equal-cardinality phrasing; no record states this frontier.",
+  "prior_art": [
+    {
+      "reference": "FIPS 205, Stateless Hash-Based Digital Signature Standard, WOTS+ chain structure; leanSPHINCS Statement.LeanSphincs Sphincs.Encoding with HashSig.digitSum and Sphincs.targetSum",
+      "relationship": "Source of the codeword shape: 64 chains, 2-bit digits 0 to 3, constant digit sum 128. Here the chains are split into four equal-cardinality signer lanes and lane work is bounded exactly."
+    },
+    {
+      "reference": "post-quantum-signatures wotsc-balanced-bipartition-discrepancy-exact: balanced bipartition discrepancy frontier at pinned leanSPHINCS/leanXMSS codewords",
+      "relationship": "Two-way split discrepancy. This record is the four-lane equal-cardinality partition: 16 chains per lane, lane work 30 to 34, pairwise difference at most 3, sharp by a modulo-3 count."
+    },
+    {
+      "reference": "post-quantum-signatures wotsc-indivisible-chain-makespan: exact indivisible-chain makespan for one base-4 WOTS+C layer",
+      "relationship": "Optimal makespan over p lanes from the histogram, cardinality per lane free. This record fixes 16 chains per lane and bounds every lane work, not only the maximum."
+    }
+  ],
+  "research_direction": "Hash-based one-time signature codeword structure: equal-cardinality parallel lane partitions of signer work at the deployed leanSPHINCS shape",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines WOTS+ hash chains and the constant-sum style encoding conditions hash-based one-time signatures rely on.",
+        "priority_evidence": "FIPS 205 WOTS+ sections; pinned leanSPHINCS Statement.LeanSphincs Sphincs.Encoding, HashSig.digitSum and Sphincs.targetSum define the 64-chain target-sum layer over the 2-bit digit alphabet."
+      }
+    ],
+    "discovery_basis": "Exchange argument on a potential minimiser: among assignments with 16 chains per lane choose one minimising the sum of squared lane works. If two lane works differed by at least 4, the heaviest chain in the heavier lane and the lightest chain in the lighter lane differ by d with 1 at most d at most 3, and swapping them changes the potential by minus 2d times the lane difference minus d, strictly negative, contradiction. Hence pairwise lane difference at most 3, and with total work 128 over four lanes every lane work lies in 30 to 34. Sharpness is a modulo-3 obstruction: 42 digit-3 chains, one digit-2 chain and 21 digit-0 chains force any in-window lane profile to consume 43 digit-3 chains. Formalized in Lean 4.36.0 with indicator sums and simp only, no sorry, no native_decide, no credited dependencies, compiled locally with the pinned toolchain against exact stub copies of the upstream definitions. No local definitions reachable from the root."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-wotsc-four-lane-work-partition-frontier.json",
+    "reproduce": "pnp check research/submissions/leansphincs-wotsc-four-lane-work-partition-frontier.json --lean; locally compiled with Lean 4.36.0, Statement.LeanSphincs and Mathlib big-operator modules, theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5e952cA180d4F90473b87f0BD1e422e800086157",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan, four-lane partition frontier and sharpness example, Lean formalization, and submission record drafting."
+  },
+  "limitations": "Scope is equal-cardinality four-lane partitions of a single valid encoding at the pinned leanSPHINCS shape, lane work measured in signer hash steps: it does not schedule chains inside a lane, does not model verifier work or the counter search that produces encodings, and says nothing about other lane counts, chain counts, digit caps or target sums; no hash property is proved."
+}
