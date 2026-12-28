@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Rebuild ordered EthLib XMSS batches from overlapping cached proofs at certified minimum cost",
       "targets": "EthLib.Cryptography.Xmss.XMSSChecks EthLib.Cryptography.Xmss.XMSSProver EthLib.Cryptography.Xmss.XMSSProver.MergeSoundOn EthLib.Cryptography.Xmss.XMSSAggregateStatement EthLib.Cryptography.Xmss.XMSSChecks.verifyAggregates",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5426-25ad18f64b66-660e40cf8d6b.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52236373761",
-      "updatedAt": "2026-12-28T10:22:46.604Z",
+      "updatedAt": "2026-12-28T10:22:54.959Z",
       "commentId": 8132886146,
       "githubAuthorId": 116074301,
       "prCreatedAt": "2026-12-27T23:11:36Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T10:22:54.959Z"
     },
     {
       "id": "pr-5423-2bcfc1ad0599-6c7aa351d4f6",
