@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Atomic batch signing rollback priced by sequential SUF plus discarded-pair defect",
+  "claim": "For pinned VCVio SignatureAlg, public reject policy, and advB against the atomic batch oracle (sign all; any rejected signature => deliver none, log nothing; else deliver and log all), some StrongUnforgeableAdversary adv satisfies, for the pointwise-characterized atomic/discarded handlers, atomic win probability <= strongUnforgeableAdvantage adv + discarded-pair defect probability (verifying forgery from a rejected batch). Message-count budget qs transfers to adv's signing-query bound.",
+  "novelty": "Merged #5275 compiles a plain batch oracle exactly, no rejection/rollback; equality fails once a release policy discards whole batches (signatures produced, neither delivered nor logged). This prices the gap as an additive defect term in evalDist semantics, tight (reject-all + always-verify: atomic advantage and defect 1, sequential 0), with budget transfer. No prior piece treats atomic rollback.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5275",
+      "relationship": "Merged exact batch compilation, no rejection/rollback; this is the rollback counterpart where equality fails."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5399",
+      "relationship": "In-review FS-with-aborts separation; different game/defect, no batch oracle."
+    }
+  ],
+  "research_direction": "Atomic batch-signing API semantics: pricing release-policy rollback in SUF via discarded-pair defect",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Signer-API gap next to merged #5275: release policies refuse weak signatures and roll back the batch, but internal signing happened; three-way writer-log coupling gives additive bound."
+  },
+  "limitations": "Deterministic public reject on signatures only; randomized/message-dependent release not claimed. Defect is exact accounting, not bounded further (needs scheme weak-signature mass).",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/atomic-batch-signing-rollback-defect.json",
+    "reproduce": "Run pnp check on this submission; source compiles against pinned VCVio SignatureAlg Naturality + QueryBound Simulation with only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the atomic batch-signing rollback bound (atomic SUF win probability at most compiled sequential advantage plus discarded-pair defect, weighted budget exact) via three-way writer-log coupling."
+  }
+}
