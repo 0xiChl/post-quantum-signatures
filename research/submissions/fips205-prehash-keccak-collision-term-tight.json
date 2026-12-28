@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "FIPS 205 domain separation (#2727): its Keccak-256 collision term T(T+1)·2^-256 is tight up to a factor of 2 in its own random-permutation game (formal)",
+  "claim": "Proves Bd.result in Lean 4.36.0 over the pinned Statement.SufCma (leanEthereum/leanVM@b813e679): a lower bound matching, up to a factor of 2, the Keccak-256 collision term T(T+1) 2^-256 of credited #2727 (Ctx.result, FIPS 205 pure and pre-hash signing under one key), whose record says this term 'is the generic birthday bound, not shown tight'. For every base scheme S over byte messages that is Correct, every OID and bound L, and every list ms of T distinct messages of fewer than 136 and at most L bytes, the adversary adv ms makes at most T calls of pi and one signing request (QueryCostAtMost) and wins #2727's own game forgeryGame (ctxScheme S oid L) under runWithRandomPermutation with probability at least 1 - prod_{i<T} (2^1600 - i 2^1344)/(2^1600 - i). The adversary hashes the messages with #2727's kec until a digest repeats, asks for a pre-hash signature with empty context on the earlier message and returns it for the later one: both requests have the same FIPS 205 encoding, so the base verifier accepts, and the forged request was never signed (#2727's winning condition). Correct means: under every fixed permutation of the Keccak states the base signer always answers and the base verifier accepts its answer. The bound is about T(T-1)/2 * 2^-256 while T^2 is far below 2^256; #2727's T for this adversary is T + K + SG + V + 2 hc L, so the ratio to its T(T+1) 2^-256 tends to 1/2 as T grows (arithmetic, not part of the theorem). Since it holds for every correct base scheme, no property of a correct base scheme removes #2727's collision term: a base scheme stronger than 128 bits does not lift the pre-hash mode above Keccak-256's birthday bound. Game and model: Statement/SufCma.lean lines 51-66, Statement/RandomPermutation.lean lines 68-77 and 113-115.",
+  "novelty": "New: (1) the first lower bound in #2727's game: an explicit adversary with proved costs and success probability. (2) Its parts: the game run under a fixed permutation through the FIPS 205 encoding, an arbitrary base signer and verifier, and #2727's winning condition (every run wins once two digests collide; win_fix); the search's pure form (fd_fix, fdP_some); the probability under a uniform permutation that T one-block digests are distinct, exactly prod (2^1600 - i 2^1344)/(2^1600 - i) (pr_nodup); the costs (cost_adv). Reused by name from the declared dependency #2727: the scheme, kec, fixedImpl, keccakP, uniformPerm, the lazy-to-uniform-permutation coupling lazy_avg_out and its encoding lemmas. The permutation count (perm_count, funcs_card and the exact 2^1344-state digest fibres) is copied and adapted from the closed PR #2248 (CC0), which proved it alone, outside any signature game.",
+  "limitations": "Correct asks for perfect correctness under every fixed permutation: a base signer that may fail (for example after a bounded number of grinding attempts) is not covered, and it is not checked for leanSPHINCS. The messages are fewer than 136 bytes (one Keccak block), all in pre-hash mode with the empty context. The factor 2 and the comparison with #2727's bound are arithmetic outside the theorem; #2727's base-scheme term (q + (N+1) hc L + slack) 2^-bits and the base scheme's own calls in its T are not matched, so the collision term dominates #2727's bound only for base schemes of more than 128 bits. Classical adversaries; Keccak-f[1600] modelled as a random permutation, as in #2727.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2727",
+      "relationship": "PowerVANO, credited: FIPS 205 pure and pre-hash signing under one key keeps SUF-CMA up to a base term and T(T+1) 2^-256, the collision term not shown tight. Declared dependency; this record gives the lower bound in the same game."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2248",
+      "relationship": "filipmm, closed (rejected: no signature game or forgery event): the exact number of permutations under which distinct one-block Keccak-256 inputs have distinct digests. Copied and adapted here, inside #2727's game."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/568",
+      "relationship": "misaka-eth, credited: leanXMSS is not message-bound; part (4) is a birthday lower bound in the random-permutation model for a signer outputting two claims, with no signing oracle or base scheme."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/534",
+      "relationship": "misaka-eth, credited: single-mode Keccak-256 hash-then-sign with a 2T^2 2^-256 collision term, its tightness not shown by any record; not used."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/SufCma.lean#L51-L66",
+      "relationship": "The pinned SUF-CMA game forgeryGame, imported unchanged; #2727's domain-separated scheme is played in it."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/RandomPermutation.lean#L68-L115",
+      "relationship": "The pinned random-permutation model (lazily sampled pi over Keccak-f[1600] states) under which the probability is taken."
+    }
+  ],
+  "research_direction": "Security reductions for the pinned hash-based SUF-CMA games: matching lower bounds that show where proved losses are tight",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2727",
+        "title": "FIPS 205 domain separation keeps SUF-CMA under one key: pure and pre-hash signing under every context cost only a Keccak-256 collision term (formal)",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Its stated limitation (the collision term is not shown tight) is the gap closed.",
+        "priority_evidence": "Credited record fips205-domain-separation-suf-cma."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles and bodies of every state up to #5403 were searched on 2026-12-27 for #2727, birthday, domain separation and pre-hash: no lower bound for #2727's game exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fips205-prehash-keccak-collision-term-tight.json",
+    "reproduce": "Run pnp check research/submissions/fips205-prehash-keccak-collision-term-tight.json --lean on the pinned Policy v7 verifier. The selected theorem is Bd.result; its parts are fd_fix, fdP_some, win_fix, pr_nodup and cost_adv, over #2727's Ctx.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2727-75b666f83ad3-a1b1c498d131",
+      "use": "ctxScheme and kec state the theorem; lazy_avg_out, fixedImpl, keccakP, uniformPerm and the encoding lemmas q3_sim_kec and q3_sim_encode carry the proof from the lazy game to a fixed permutation.",
+      "importance": "Essential: the theorem is the lower bound for this record's own game and collision term, so the two are directly comparable."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter designed the adversary and proved the lower bound in Lean on #2727's game and lemmas."
+  }
+}
