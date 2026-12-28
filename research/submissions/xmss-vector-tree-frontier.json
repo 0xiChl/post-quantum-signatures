@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "Exact pending-node minimum for vector-batched leanXMSS subtree construction",
+  "claim": "A streaming evaluator for the pinned pruned leanXMSS subtree consumes complete native-width parent batches in order. At each settled leaf-chunk boundary, the greedy evaluator uses the minimum number of pending real digests among schedules that preserve these batches. Each row holds one width times its binary carry bit plus an extra real digest if an odd left edge has been processed. Completed batches and the final vector and scalar tail reproduce the native addressed parent rows.",
+  "novelty": "A left surrogate consumes a child position without consuming a real digest. Despite this rebate, a single missing child cannot unlock another full group when the native width is at least two. Group counts therefore halve per level and greedy retirement minimizes live digests by conservation. The rebate still changes the exact residence, and the finish law handles the final right surrogate and the native scalar remainder.",
+  "limitations": "The count covers live real row digests at settled input boundaries in the fixed ordered batch model for the pinned arbitrary-range leanXMSS profile. WOTS scratch, path output copies, allocator overhead, the host cache, and in-flight batch scratch are outside that count. This is a Lean functional and resource refinement of the native parent rows. It makes no performance measurements and does not modify compiled Rust.",
+  "research_direction": "Memory-bounded and SIMD-preserving construction of the pinned leanXMSS signing subtree",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/issues/1254",
+      "relationship": "Documents the need for a bounded-memory level-10 signing subtree and tests an eight-leaf producer."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/lean_xmss/src/tree.rs#L25-L101",
+      "relationship": "Provides the native consumer, clipped edges, ordered parent records and level convention."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5359",
+      "relationship": "Uses bounded tiles and proved record reuse in the public-leaf producer. This result addresses pending Merkle rows after those leaves are available."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1235",
+      "relationship": "Establishes the intended native row values for every pruned range without a streaming residence minimum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/564",
+      "relationship": "Describes the aligned scalar TreeHash stack. The present result retains native vector groups over clipped intervals."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/338",
+      "relationship": "Builds signing siblings separately to save one leaf and its spine. This work preserves the original row workload."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2331",
+      "relationship": "Optimizes full-tree parallel makespan. It does not bound live row digests for a clipped batch stream."
+    },
+    {
+      "reference": "https://datatracker.ietf.org/doc/html/rfc8391#section-4.1.6",
+      "relationship": "Specifies scalar XMSS TreeHash, the standard left-to-right binary stack underlying the comparison."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/issues/1254",
+        "title": "LeanXMSS signing and chunked public leaves for constrained hardware",
+        "authors": [
+          "kannon007"
+        ],
+        "relationship": "Documents the need for a bounded-memory level-10 signing subtree and tests an eight-leaf producer.",
+        "priority_evidence": "The open upstream support request explicitly describes the chunked producer and the constrained signer."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/lean_xmss/src/tree.rs#L25-L101",
+        "title": "Pinned leanXMSS parent rows and pruned subtree builder",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Provides the native consumer, clipped edges, ordered parent records and level convention.",
+        "priority_evidence": "Protected Signatures Policy v7 selects this exact source revision."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5359",
+        "title": "LeanXMSS WOTS+C fused addressed hash records",
+        "authors": [
+          "DikaCream"
+        ],
+        "relationship": "Uses bounded tiles and proved record reuse in the public-leaf producer. This result addresses pending Merkle rows after those leaves are available.",
+        "priority_evidence": "Credited on the Signatures research branch before this work."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1235",
+        "title": "Pruned leanXMSS Rust signer and verifier",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Establishes the intended native row values for every pruned range without a streaming residence minimum.",
+        "priority_evidence": "Credited on the Signatures research branch before this work."
+      }
+    ],
+    "discovery_basis": "The native hash dispatcher uses complete width-sized groups followed by the scalar remainder. Accounting for clipped-left input positions separately from real digests gives a conserved quantity and a sharp ordered-stream bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-vector-tree-frontier.json",
+    "reproduce": "Check XmssVectorTreeFrontier.result under the protected Post-Quantum Signatures Policy v7 verifier at Lean 4.36.0. The import root is Statement.LeanXmss and the theorem uses the pinned native Merkle node hash and addresses."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin directed and scoped this research. Codex developed and formalized the frontier and checked it against a separate executable row and scheduling model."
+  }
+}
