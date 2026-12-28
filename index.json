@@ -14,13 +14,15 @@
       "verification": "verified",
       "title": "FIPS 205 domain separation (#2727): its Keccak-256 collision term T(T+1)·2^-256 is tight up to a factor of 2 in its own random-permutation game (formal)",
       "targets": "Common.SufCma.Scheme Common.QueryCostAtMost Common.PermutationQuery LeanVM.Semantics.KeccakState Common.SufCma.adversaryPermutationCost Common.SufCma.signingRequestCost ENNReal.instLE ENNReal.instSub ENNReal.instOne",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-2727-75b666f83ad3-a1b1c498d131"
+      ],
       "report": "reports/pr-5410-39d1d58c0b90-fb4441ceb72a.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52236373761",
-      "updatedAt": "2026-12-28T08:15:31.702Z",
+      "updatedAt": "2026-12-28T08:15:39.419Z",
       "commentId": 8131502808,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-27T21:56:08Z",
