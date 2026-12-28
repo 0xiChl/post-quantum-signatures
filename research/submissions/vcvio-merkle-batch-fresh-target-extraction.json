@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio Merkle batch openings: disagreement with extracted tree forces a fresh extracted target (formal)",
+  "claim": "Contribution.result proves the batch-level extraction interface for the pinned VCVio@de1c84d6 batch Merkle opening surface MerkleTreeBatchExtractability (imports [VCVio.CryptoFoundations.MerkleTree.BatchExtractability]). For every query type, label type, address type, skeleton, node query model and address map, every commit log, commit cache and final cache extending it, claimed root and batch opening: if the commit cache is collision-free (OracleComp.CacheHasCollision) and exactly represented by the commit log in both directions, the opening is certified to evaluate to the claimed root in the final cache (BatchProofEvaluatesInCache), and the opening disagrees with the tree extracted from the commit log (OpeningDisagreesWithTree against MerkleTreeExtractor.tree), then there is a label in MerkleTreeExtractability.extractedTargets for the claimed root such that CacheAddsValue holds: the later phase added a previously uncached query whose answer is that extracted label. The root quantifies the pinned batch-opening, extractor and cache declarations themselves, with no self-defined declaration and no scoped notation. No sorry/native_decide/bv_decide.",
+  "novelty": "Upstream proves the three pieces separately and leaves the batch join downstream: BatchProofEvaluatesInCache certifies a successful batch run in its final cache, OpeningDisagreesWithTree.exists_selectedValue_or_path_disagreement witnesses full batch disagreement at one selected leaf, and fresh_extractedTarget_of_extractor_disagreement turns a single disagreeing authentication chain into a fresh extracted target. The batch extractability experiment defines its failure event (BatchOpeningExtractionFailure) but no upstream theorem reduces batch failure to a fresh query hitting the extracted target set. This is that deterministic batch-to-single extraction interface, which a random-oracle multi-extractability bound for batch Merkle openings in hash-based signatures consumes to charge batch failure to fresh target hits. Three-gate search 2026-12-28: research submissions tree (1737 slugs) has no fresh-target or extracted slug; bricks index has zero hits for OpeningDisagreesWithTree, fresh_extractedTarget, CacheAddsValue, BatchOpeningExtractionFailure, batchToSingleProofAddressed, extractedTargets and BatchProofEvaluatesInCache; GitHub PR search for those declaration names is zero, nearest closed work is the batch-proof path frontier #4917 and the batch-opening cache certificate #4197, neither stating a fresh-target extraction conclusion.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 MerkleTreeBatchExtractability (BatchProofEvaluatesInCache, OpeningDisagreesWithTree, extractedOpening, BatchOpeningExtractionFailure)",
+      "relationship": "Pinned upstream declarations used as root anchors. Upstream certifies batch evaluation in cache and witnesses disagreement at a selected leaf, and defines the batch failure event, but states no theorem reducing batch disagreement to a fresh extracted target; that join is proved here."
+    },
+    {
+      "reference": "VCVio@de1c84d6 MerkleTreeExtractability.fresh_extractedTarget_of_extractor_disagreement (ExtractionKernel)",
+      "relationship": "Upstream single-opening kernel: a disagreeing accepted chain forces a fresh extracted target. Here the chain is not assumed; it is produced from a certified pruned batch opening at the disagreement-witness leaf, giving the batch-level interface."
+    },
+    {
+      "reference": "VCVio batch-proof selected-leaf path frontier (closed PR #4917) and batch-opening cache certificate frontier (closed PR #4197)",
+      "relationship": "Closed work characterizes how selected-leaf paths determine the pruned proof and the cache certificate root uniqueness. Here no path-determination or uniqueness is stated: disagreement plus cache certification yields existence of a fresh extracted target."
+    },
+    {
+      "reference": "VCVio Merkle multi-extractability bounds (MultiExtractability OnlineBound/PhaseBound)",
+      "relationship": "Upstream probability bounds charge extraction failure through checkpoint potentials for the multi-opening game. Here no probability or potential is computed: the deterministic batch disagreement step those bounds consume is isolated for one batch opening."
+    }
+  ],
+  "research_direction": "Merkle batch-opening extractability: batch disagreement reduced to a fresh extracted target for ROM multi-extractability bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-28: research submissions tree 1737 slugs, no fresh-target/extracted slug (nearest batch slugs are batch-cache, merkle-batch-fusion, merkle-batch-signing-suf-cma); bricks ethpq.org/bricks.json zero hits for OpeningDisagreesWithTree/fresh_extractedTarget/CacheAddsValue/BatchOpeningExtractionFailure/batchToSingleProofAddressed/extractedTargets/BatchProofEvaluatesInCache; GitHub PR search in MuncleUscles/post-quantum-signatures: those declaration names 0 open and 0 closed, batchToSingleProofAddressed only closed #4917 path frontier, Merkle batch extractability only closed #4197 cache certificate. Layer29 rescan rejected as thin or saturated: HashForest locality (generic AllQueriesSatisfy simulateQ congr already upstream), Merkle Recovery distinct-label count (Salted half-preimage already consumes it), RomQueryCount (closed #4527), ClassicalRepeatability/ClassicalRead quantum projector algebra (heavy types, scoped notation), CountedExperiment (counted family credited), SyncSignatureAlg second reuse shape (same family as credited #5347). Chosen following the reusability standard: cross-definition invariant joining BatchOpening, extracted tree, cache certificate and extractedTargets, with ROM multi-extractability for hash-based signature batch openings as downstream consumer, distinct from contextFork in judgement #5375. Proof written from scratch, verified locally Lean 4.36.0 lean --trust=0 against real pinned VCVio import (lake build BatchExtractability 6553 jobs), axioms propext/Classical.choice/Quot.sound only, pp.all about 8.9KB."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-merkle-batch-fresh-target-extraction.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-merkle-batch-fresh-target-extraction.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the batch-level Merkle extraction interface: a certified batch opening disagreeing with the tree extracted from a collision-free commit log forces a previously uncached query whose answer is an extracted label, by specializing the batch disagreement witness to one selected leaf, expanding the pruned proof to its addressed single chain in the final cache, and applying the single-chain fresh-target kernel; no self-defined declarations in the root; verified locally Lean 4.36.0 lean --trust=0, axioms propext/Classical.choice/Quot.sound only, pp.all about 8.9KB, no sorry/native_decide/bv_decide, no bare simp and no scoped notation. AI-assisted formalization."
+  },
+  "limitations": "Deterministic cache-level statement for one batch opening against one claimed root: it assumes the commit cache is collision-free and exactly represented by the commit log, the final cache extends it, and the batch run is already certified in the final cache; it states no success probability, query cost or collision probability. Turning the fresh target into a numeric ROM error term needs the multi-extractability potential accounting, and quantum compressed-oracle batch extraction needs the quantum analogue."
+}
