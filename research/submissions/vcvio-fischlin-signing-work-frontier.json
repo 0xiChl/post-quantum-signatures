@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact expected signing-work frontier for pinned VCVio Fischlin signer: zero/caps iff, strict grinding saving (formal)",
+  "claim": "Contribution.result over pinned VCVio@de1c84d6 Fischlin.signingQueryCount (honest Fischlin signature signer's hash-query count, upstream sign_expectedQueries_eq_sum/geometric, consumed by Schnorr fischlin_expected_sign_queries): for rho repetitions, truncation b, k=FinEnum.card Chal, expected signer hash queries E satisfies (1) E=0 iff rho=0 or k=0; (2) E<=rho*k with equality iff rho=0 or k<=1 (strict grinding early-stop saving once rho>=1,k>=2); (3) E<=rho*2^b saturation cap with equality iff rho=0 or (b=0 and k>=1); (4) k>=1 implies rho<=E with equality iff rho=0 or k=1 or b=0; (5) E monotone non-decreasing in b, strictly increasing in b when rho>=1,k>=2. Baseline-only root, no candidate definition in statement.",
+  "novelty": "Upstream ExpectedSigningCost proves the exact mean in sum and geometric form and the Schnorr consumer restates it, but no classification of when the mean vanishes, attains the per-challenge or geometric saturation caps, equals the one-query-per-repetition floor, or strictly increases with forced-zero truncation bits. This root proves those iff frontiers from the exact mean.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio@de1c84d6 CryptoFoundations/Fischlin/ExpectedSigningCost.lean: signingQueryCount, sign_expectedQueries_eq_sum, sign_expectedQueries_eq_geometric; Schemes/Schnorr/Transforms.lean fischlin_expected_sign_queries consumer.",
+      "relationship": "Foundation extended: exact mean formula; this root adds the zero/cap/floor equality classifications and strict truncation monotonicity, none stated upstream."
+    },
+    {
+      "reference": "Merged #5213 Fischlin exact defect; merged #4873 Fischlin completeness error; closed #3660 Fischlin conservation; closed #3656 Fischlin signer search support frontier.",
+      "relationship": "Nearest neighbors are completeness/defect/support statements, not the expected signing-query mean frontier; no overlap in statement."
+    }
+  ],
+  "research_direction": "Hash-based/sigma-to-signature signer retry laws: exact expected Fischlin grinding work and parameter frontiers.",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Extension of pinned VCVio Fischlin ExpectedSigningCost: upstream exact mean leaves its equality cases and parameter monotonicity unstated; scout 2026-12-27 plain phrases Fischlin signing queries/sign_expectedQueries/signingQueryCount/Fischlin expected queries all 0 hits merged+open+closed.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fischlin-signing-work-frontier.json",
+    "reproduce": "pnp format + pnp check on this record at current protocol pin, then hosted preflight on exact PR head. Locally source compiles Lean 4.36.0 --trust=0 -DwarningAsError=true against pinned VCVio@de1c84d6 Fischlin.ExpectedSigningCost built from source (lake build, 6581 jobs) with Mathlib.Tactic; axioms propext/Classical.choice/Quot.sound; triviality simp/decide/omega/rfl all fail; pp.all non-whitespace 11279B < 32768B; match_1 count 0; end Contribution present; bundler namespace simulation compiles."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: Fischlin expected signing-work frontier, Lean formalization, collision scout and gate checks."
+  },
+  "limitations": "Exact expected-value frontier for the pinned Fischlin signer under empty cached oracle as in upstream signingQueryCount; no tail/concentration or completeness claim."
+}
