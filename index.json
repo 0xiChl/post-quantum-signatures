@@ -21,13 +21,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-5440-360affec7f3b-b9cec1425984",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-615-4525ec8e9043-e1cb2378c026",
+            "points": "62",
+            "reason_excerpt": "Substantive, essential proof-body reuse. The downstream forger construction is defined directly from the dependency's ShadowedDisclosure.result witness: `mutate` is obtained via Classical.choose on the dependency theorem's existence statement, and `mutate_spec` re-derives its three properties (differing payload, equal length, identical verification-branch computation) from that witness. The shadowed-node selection (`node`, `node_spec`) likewise comes from the dependency's per-cut shadowed-node guarantee. Without this malleability artifact there is no substituted disclosure that reconstructs th",
+            "reason_hash": "75d148c2fbd86ef9b19df1cb088ae39d6a7a14a4833a0d1a2875804ec267fed9"
+          }
+        ],
+        "reason": "One eligible dependency, pr-615-4525ec8e9043-e1cb2378c026, with independently verified proof-body use in the downstream result pr-5440-360affec7f3b-b9cec1425984. The downstream proof constructs its forger and payload mutation directly from the dependency's ShadowedDisclosure.result witness, and the artifact is explicitly described as essential to the substituted-disclosure forgery. This is genuine, non-replaceable mathematical reuse (band2), not band3, since the downstream result's principal novelty — the shared-oracle caching argument that makes the forger deterministic — is new work beyond t"
+      },
       "dependencies": [
         "pr-615-4525ec8e9043-e1cb2378c026"
       ],
       "report": "reports/pr-5440-360affec7f3b-b9cec1425984.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52253273447",
-      "updatedAt": "2026-12-28T12:47:23.358Z",
+      "updatedAt": "2026-12-28T12:47:29.500Z",
       "commentId": 8135531099,
       "githubAuthorId": 19184636,
       "prCreatedAt": "2026-12-28T01:26:03Z",
