@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Time-lock hiding security frontier: vacuity, solver-budget collapse, thresholds",
       "targets": "OracleSpec.Range OracleSpec.instHAddSum PFunctor.FreeM.instMonad OracleSpec.toPFunctor TimeLockPuzzle.HidingAdversary ENNReal.instLE TimeLockPuzzle.hidingAdvantage ENNReal.instOne TimeLockPuzzle.HidingSecure TimeLockPuzzle.Correct",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5461-a01a43fa67ca-d6f908d2abdc.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52304788145",
-      "updatedAt": "2026-12-28T16:36:37.292Z",
+      "updatedAt": "2026-12-28T16:36:45.484Z",
       "commentId": 8137975985,
       "githubAuthorId": 208847254,
       "prCreatedAt": "2026-12-28T03:29:54Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T16:36:45.484Z"
     },
     {
       "id": "pr-5463-a78c138d4d2d-622c72f805c7",
