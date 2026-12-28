@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact edge-distance tent moment of pinned leanXMSS WOTS+C acceptance: full spectrum 1408..2715, centre/edge-packed extremes (formal)",
       "targets": "Min.min LeanXmss.Encoding HashSig.digitSum LeanXmss.chainCount LeanXmss.targetSum LeanXmss.ChainIndex HashSig.chainLength lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5505-e63f09649123-5644403ad887.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52362498920",
-      "updatedAt": "2026-12-28T19:54:09.806Z",
+      "updatedAt": "2026-12-28T19:54:16.696Z",
       "commentId": 8142514766,
       "githubAuthorId": 343934440,
       "prCreatedAt": "2026-12-28T07:11:55Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T19:54:16.696Z"
     },
     {
       "id": "pr-5504-10e43190a99c-dadd58b80ae1",
