@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "GPV EUF-CMA from a smooth joint sampler bound with salt collisions outside the Renyi power",
+  "claim": "For salted GPV in the classical random-oracle model, let I be a reference preimage sampleable function and R replace only its trapdoor sampler by T. Use the same key generator, evaluation map and shortness test. For each key pair in the support of key generation, draw a uniform target c and sample x at c. Write P and Q for the joint masses of (c,x) under R and I respectively. Assume I.CorrectAt and that Q is also the law of (I.eval pk x,x) for x drawn from the public sampler F pk.\n\nFix positive real u,v with u+v=1 and extended nonnegative rho,tau with rho >= 1. At each such key pair suppose there are nonnegative extended weights w on pairs z with sum_z w(z) <= rho and sum_z max(0, P(z) - w(z)^u Q(z)^v) <= tau. No correctness, regularity or common support is required of T.\n\nFor any GPV adversary A against R with at most s signing and h hash queries at every public key, let A' run the same main program under I with appendForgeQuery. Let B be the collisionFindingAdvantage of reduction on A' and F, plus (s+h+1) times the programmedPreimageAdvantage of programmedPreimageReduction on A' and F with budgets s and h+1. Both reductions use I and the same key generator. For a nonempty finite salt space of size N, result proves\n\nSignatureAlg.unforgeableAdvantage (runtime M S) A <= sum_{0 <= j < s} (h+j)/N + s*tau + (rho^u)^s * B^v.",
+  "novelty": "The sampler condition averages over fresh targets, not the worst target. For order a=1/u one can use w=P^a/Q^(a-1) on retained pairs with Q>0 and zero elsewhere. The shortfall then charges only discarded real mass. For example, suppose the samplers agree except on targets of total uniform mass 2^-200, where their supports are disjoint. Taking w=Q gives rho=1 and tau=2^-200. At s=2^64 this costs 2^-136 additively, while the worst target has total variation one and the unsmoothed moment is infinite.\n\nThe proof transports the probability of a fresh verified forgery with the collision flag unset. It subtracts the accumulated additive error from each continuation probability before applying Holder's inequality to finite partial sums. A signing step first fixes the salt. A set flag rules out clean success, and an unrecorded salt exposes exactly the joint draw. Mixing the common salt and key draws preserves the additive errors. Agreement until the flag bounds the reference clean event by the programmed game. Removing both final reads before the cache count keeps h rather than h+1 in the salt sum.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/SamplerTransport.lean#L223-L238",
+      "relationship": "The existing sampler swap charges s times a uniform per-target total variation bound. Here the hypothesis concerns one smooth joint law per honest key."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/FlagHandlers.lean#L569-L579",
+      "relationship": "The cache telescope supplies the running union sum. I apply it to the original main program with the empty cache and offset h."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/Security.lean#L62-L81",
+      "relationship": "The programmed game bound supplies both reference advantages. The new comparison raises only this part of the bound to v."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/AppendQuery.lean#L328-L354",
+      "relationship": "The standard all-adversary split bound needs a correct and regular signing sampler. I use its compiler and query accounting for the reference reductions."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/LatticeCrypto/Falcon/Security.lean#L27-L49",
+      "relationship": "Falcon uses GPV. These lines distinguish the unresolved sampler hypotheses from finite-precision Renyi loss. This theorem addresses the generic comparison only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/e3ed75569765f1bf84c9d979c1a861f5d4621db2/research/submissions/vcvio-gpv-euf-cma-endpoints-single-guessing-term-union-salt-sum.json#L5-L7",
+      "relationship": "The earlier classical split bound uses an exact signing sampler and h+1+j in the sum. This result compares two samplers and charges h+j. It retains the programmed-preimage factor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/c82c9f1d57fb21c62e9b7e30dcb642f5f95a960b/research/submissions/parallel-qrom-gpv-falcon-tight.json#L5-L7",
+      "relationship": "The parallel quantum result gives separate second-moment and total variation bounds. Here a single classical bound combines a joint moment of arbitrary order with discarded mass."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/afebee5cc62443b7138c5c20a91501f75f327822/research/submissions/vcvio-gpv-salt-collision-exact-frontier.json#L5-L7",
+      "relationship": "This analyzes collision probabilities for fixed cache families. The present salt term is a union bound inside the adaptive EUF-CMA experiment, not an exact collision probability."
+    }
+  ],
+  "research_direction": "Classical random-oracle unforgeability of salted hash-and-sign signatures with approximate preimage sampling",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/FlagHandlers.lean#L1215-L1230",
+        "title": "GPV agreement on unflagged outputs",
+        "authors": [
+          "Quang Dao",
+          "Oleksandr Vovkotrub"
+        ],
+        "relationship": "I use this one-step agreement for the exact reference sampler after proving the smooth comparison between real handlers.",
+        "priority_evidence": "The cited theorem is part of the Policy v7 VCVio revision de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/SamplerTransport.lean#L63-L71",
+        "title": "GPV invariance of non-signing steps under a sampler swap",
+        "authors": [
+          "Oleksandr Vovkotrub"
+        ],
+        "relationship": "The adaptive proof invokes this equality for ambient queries. The comparison of signing steps uses a new joint-law argument.",
+        "priority_evidence": "The cited equality is part of the Policy v7 VCVio revision de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      }
+    ],
+    "discovery_basis": "I derived the residual probability inequality and its clean-run induction for the VCVio GPV games. The comparison is limited to the cited library and GPV records. I do not claim priority for Holder's inequality, Renyi bounds in general or the underlying GPV reduction. No prior submission is imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-gpv-smooth-joint-sampler-euf-cma.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-gpv-smooth-joint-sampler-euf-cma.json --lean with the Policy v7 configuration. The selected theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the joint sampler bound, proved the adaptive GPV reduction in Lean and prepared the supporting explanation with AI assistance."
+  },
+  "limitations": "This is a single-key classical random-oracle EUF-CMA bound, not a quantum model or a proof of signing completeness. It assumes reference correctness and regularity on honest keys and leaves the sampler budgets and reduction advantages to the application. It gives no concrete Falcon sampler or lattice hardness estimate. Even for identical samplers with rho=1 and tau=0, the term is B^v, not B. No FORS predicate or implementation cost model applies. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, s) for arbitrary s, including 2^16 and 2^20."
+}
