@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Canetti dummy-adversary factorization assumed by pinned VCVio UC is a theorem: security against the dummy adversary equals plug-level UC (formal)",
       "targets": "Interaction.Open.OpenTheory Interaction.Open.OpenTheory.HasPlugWireFactor Interaction.UC.Semantics Interaction.UC.Standard.ProtocolBoundary Interaction.UC.Standard.Protocol Interaction.PortBoundary Interaction.Open.OpenTheory.Congruence",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5464-bfb109862a26-4b05a1ecf70d.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52306760462",
-      "updatedAt": "2026-12-28T16:57:36.290Z",
+      "updatedAt": "2026-12-28T16:57:44.621Z",
       "commentId": 8138357168,
       "githubAuthorId": 348353396,
       "prCreatedAt": "2026-12-28T03:49:39Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T16:57:44.621Z"
     },
     {
       "id": "pr-5471-5b4ca5c668fe-c0d25627872e",
