@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio SM-DT-UD target-cap exact frontier: advantage 0 for all iff cap 0, advantage 1 attained at every positive cap (formal)",
       "targets": "TweakableHash.SM_DT_UD_Problem TweakableHash.SM_DT_UD_Adversary TweakableHash.SM_DT_UD_Problem.numTargets TweakableHash.SM_DT_UD_Advantage ENNReal.instZero ENNReal.instOne ENNReal lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5408-41cf85802590-c0e9fd583419.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52207529672",
-      "updatedAt": "2026-12-28T07:45:07.177Z",
+      "updatedAt": "2026-12-28T07:45:15.382Z",
       "commentId": 8131311368,
       "githubAuthorId": 211718400,
       "prCreatedAt": "2026-12-27T21:49:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T07:45:15.382Z"
     },
     {
       "id": "pr-5406-e1e38fd31bc1-5f6a8df620e0",
