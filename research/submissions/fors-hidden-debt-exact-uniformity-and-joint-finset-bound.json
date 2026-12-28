@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact single-coordinate uniformity and adaptive k-coordinate joint hitting bound 2^(-128|S|) for FORS HiddenDebt runs",
+  "claim": "For every adaptive SourceCostSpec computation, budget, and HiddenDebt state s in pinned leanSPHINCS (FORS.LazyRun.ExposedUniform, zero candidate-defined symbols in the public statement): (1) for any unexposed coordinate c and target digest t0, the final exposure probability equals exactly shareν * Pr[known c ≠ none] (upgrading upstream interp_value_le from inequality to exact equality); and (2) for any nonempty finite set S of unexposed coordinates and target map t, Pr[∀ c ∈ S, known c = some (t c)] ≤ shareν ^ S.card * Pr[∃ c ∈ S, known c ≠ none].",
+  "novelty": "Upstream FORS.LazyRun.ExposedUniform only proves the one-sided single-coordinate inequality interp_value_le. This theorem strengthens it to exact equality across all adaptive SourceCostSpec steps and introduces an inductive multi-coordinate joint hitting bound over arbitrary nonempty finite sets S of unexposed coordinates, handling the fact that each costStep exposes at most one coordinate even under adaptive adversaries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/LazyRun/ExposedUniform.lean",
+      "relationship": "Proves one-sided single-coordinate interp_value_le; this theorem upgrades it to exact equality and generalizes to arbitrary nonempty finite sets S of unexposed coordinates."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/SmallBudget/Contact/Signing.lean",
+      "relationship": "Applies single-coordinate interp_value_le to a single message signing contact event; does not prove multi-coordinate joint bounds."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/055",
+      "relationship": "leanSPHINCS/leanVM post-quantum signature security framework."
+    }
+  ],
+  "research_direction": "Adaptive probability bounds for FORS/leanSPHINCS hidden-row lazy sampling security reductions.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/LazyRun/ExposedUniform.lean",
+        "title": "leanVM FORS/LazyRun/ExposedUniform.lean",
+        "authors": [
+          "leanEthereum Contributors"
+        ],
+        "relationship": "Defines FORS.Security.HiddenDebt.interp, shareν, costStep, and sampleCoordinate.",
+        "priority_evidence": "Pinned LeanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Direct inspection of ExposedUniform.lean showed every branch of sample_value_le and costStep_value_le is exact and exposes at most one coordinate, enabling exact equality and multi-coordinate joint adaptive bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-hidden-debt-exact-uniformity-and-joint-finset-bound.json",
+    "reproduce": "open-agent check research/submissions/fors-hidden-debt-exact-uniformity-and-joint-finset-bound.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xea519eA79C7D5eE2Baa4111D659Ac56Bd327041D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves exact single-coordinate uniformity equality and sharp factorized adaptive k-coordinate hitting bound shareν^|S| * Pr[∃ c ∈ S, exposed] for FORS.Security.HiddenDebt.interp."
+  },
+  "limitations": "Applies to SourceCostSpec computations without honest reads (H = Empty), matching upstream interp_value_le."
+}
