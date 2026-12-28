@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned leanSPHINCS merkleLevels agree with HashSig buildTree at every level; exact truncation frontier",
       "targets": "HashSig.Digest Sphincs.KeyGenerationAndSigning.merkleLevels NPow.toPow Monoid.toNPow Sphincs.KeyGenerationAndSigning.levelNode HashSig.OverPermutation.buildTree HashSig.HashInput HashSig.digestBits lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5463-a78c138d4d2d-622c72f805c7.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52306760462",
-      "updatedAt": "2026-12-28T16:37:48.387Z",
+      "updatedAt": "2026-12-28T16:37:59.142Z",
       "commentId": 8138270908,
       "githubAuthorId": 174376859,
       "prCreatedAt": "2026-12-28T03:44:25Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T16:37:59.142Z"
     },
     {
       "id": "pr-5461-a01a43fa67ca-d6f908d2abdc",
