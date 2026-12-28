@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact leanXMSS signer-independence frontier: randomness/message/leaf factorization iff, strict separation (formal)",
+  "claim": "For pinned EthLib XMSSProver.sign (message, leaf index, randomness bytes to a 1556-byte XMSSSignature), the signature factors through message and leaf alone if and only if it is randomness-independent, so a retry at the same leaf with fresh randomness bytes returns the identical signature exactly for such signers; dually it factors through leaf and randomness alone iff message-independent, and through message and randomness alone iff leaf-independent. The three independencies are strictly separated: there are pinned-interface signers that are randomness-independent but message-dependent, message-independent but leaf-dependent, and leaf-independent but randomness-dependent.",
+  "novelty": "First exact independence frontier for the pinned EthLib XMSSProver.sign itself (zero merged artifacts or submissions mention XMSSProver): the three input-factorization characterizations, strict separation of the three independencies by explicit signers. Distinct from verifier-policy/domain/quorum results over XMSSChecks.verify (different pinned core declaration, the signer rather than the checker) and from placeholder uniqueness: no verify, aggregate, wire, size or encoding claim.",
+  "prior_art": [
+    {
+      "reference": "Open PR #2479 EthLib leanXMSS checks/prover placeholders exact: rejectAll and acceptAll unique, prover.zero unique",
+      "relationship": "Classifies the placeholder prover by uniqueness; this candidate characterizes arbitrary pinned signers by which inputs their signatures can depend on, with no uniqueness claim."
+    },
+    {
+      "reference": "Open PR #4452 leanXMSS message-pin exact frontier: completeness iff pinned, dual-pin acceptance iff keyless",
+      "relationship": "Message-pinning there is about verifier completeness/acceptance; here message-independence is one of three signer input factorizations, with randomness and leaf duals and strict separation, no acceptance claim."
+    },
+    {
+      "reference": "Open PR #2585 Exact conditional-guessing determinism frontier for signer-seed leakage",
+      "relationship": "Seed-leakage guessing determinism; this candidate is the exact factorization frontier of the pinned sign interface itself, no leakage or guessing bound."
+    },
+    {
+      "reference": "Local reserves over XMSSChecks.verify (quorum/domain-separation/policy-refinement frontiers) and in-flight verify-anchored claims",
+      "relationship": "Those order/count/tag verifier acceptance; this candidate anchors XMSSProver.sign instead to disperse correlation, no verify verdict is mentioned."
+    }
+  ],
+  "research_direction": "leanXMSS signer-independence frontier over pinned EthLib XMSSProver.sign (input factorization iff, strict separation)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "2026-12-25: grep merged artifacts+submissions in repos/post-quantum-signatures-research: 'XMSSProver' 0 hits, 'signer-independence'/'randomness-independent'/'leaf-independent' 0 artifact hits; no merged result states a signer input-factorization or independence frontier. (EthLib Merkle climb/path alternative abandoned same day: open #4552/#4487/#2345 already occupy climb/auth-path family.) GitHub API search 2026-12-25 via custom.github-api connector: XMSSProver total 2 (#2479 placeholders, #4452 message-pin), 'signer independence' total 1 (#2585 seed-leakage determinism), 'randomness independent signer' 0, 'sign factorization' 0; no signer-independence/factorization same family, nearest disclosed in prior_art; re-scan at submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-signer-independence-frontier.json",
+    "reproduce": "Fetch EthLib/Base/Bytes.lean, EthLib/Cryptography/Xmss/Types.lean and EthLib/Cryptography/Xmss/Checks.lean at EthLib commit 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c into lib/ mirroring module paths, compile each with lean --root=lib -o <module>.olean (LEAN_PATH=lib), assemble Cand.lean = import Init + import EthLib.Cryptography.Xmss.Checks + namespace B_test + source + end B_test + #print axioms B_test.R.result, run LEAN_PATH=lib lean --trust=0 -DwarningAsError=true Cand.lean: exit 0, axioms [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7EB480005AeA8015fFA3C425Ceb0a3713cB38d75",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-ledger and open/merged PR deduplication; wrote and locally verified the Lean 4.36 proof against pinned EthLib Xmss.Checks, checked axioms and triviality, and prepared this submission with AI assistance."
+  },
+  "limitations": "Signers are arbitrary pinned XMSSProver values and only the sign field is classified: this is the exact interface frontier for which inputs a leanXMSS signature may depend on (retry determinism, message/leaf binding at the interface level), not a claim that any concrete leanXMSS signer is randomness-independent or secure. The aggregate prover fields are untouched, as the pinned structure does not tie them to sign."
+}
