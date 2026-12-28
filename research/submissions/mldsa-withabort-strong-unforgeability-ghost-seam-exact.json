@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact-loss strong unforgeability reduction for Fiat-Shamir with aborts via pair-tracked ghost-seam closure",
+  "claim": "FsAbortSufExact.result upgrades the pinned VCVio@de1c84d6a948a3f7f6b379d94dd4358904188b34 good-key CMA-to-NMA reduction for FiatShamirWithAbort.inROM from existential unforgeability to strong unforgeability with zero custom public definitions in the theorem statement and zero extra loss beyond FiatShamirWithAbort.cmaToNmaLoss.\nFor every identification scheme with aborts, generable relation, message type M, attempt cap maxAttempts, simulator sim, strong-unforgeability adversary adv, query budgets qS and qH, nonnegative real parameters (zeta_zk, eps, p_abort, delta) with p_abort < 1, and good-key event Good, assuming decidable equality on messages and commitments, uniform sampleable challenges, the structural query bound (forall pk, FiatShamir.signHashQueryBound M (oa := adv.main pk) qS qH), the good-key HVZK, commitment-guessing, abort, and bad-key hypotheses, completeness (ids.Complete), and unconditional unique responses (forall pk w c z1 z2, ids.verify pk w c z1 = true -> ids.verify pk w c z2 = true -> z1 = z2), SignatureAlg.strongUnforgeableAdvantage (FiatShamirWithAbort.runtime M) adv <= SignatureAlg.eufNmaAdvantage (FiatShamirWithAbort.runtime M) (FiatShamirWithAbort.simulatedEufNmaAdv ids hr M maxAttempts sim adv.toUnforgeableAdversary) + ENNReal.ofReal (FiatShamirWithAbort.cmaToNmaLoss qS qH eps p_abort zeta_zk delta hp).",
+  "novelty": "Pinned VCVio at de1c84d6a948a3f7f6b379d94dd4358904188b34 proves only existential unforgeability (euf_cma_to_eufNma_of_good_hvzk) for FiatShamirWithAbort.inROM, and Barbosa et al. (CRYPTO 2023, ePrint 2023/246, Section 5 Theorem 3) proves ROM EUF-CMA while noting strong unforgeability under computational unique responses in page 4 footnote 2. This standalone Lean 4 entry formalizes strong unforgeability under unconditional unique responses with the exact unchanged cmaToNmaLoss expression. Hop 0 uses completeness and unique responses to upper-bound strong unforgeability by winning on a fresh (message, commitment) pair. Hop 1 applies the real-to-programmed body bounds from GhostBodies/BodyBounds.lean. Hop 2 appends a final verification hash read on some (w, z), raising the auxiliary hash-query bound to qH + 1, and applies readRecord_expected_pairs_le at qH + 1 so the aborted-attempt ghost seam is absorbed into the existing loss with zero extra penalty. Hop 3 applies the transformed-to-simulated body bound from Security/BodyHops.lean. Hop 4 tracks (message, commitment) pairs in the ghost domain (adapting the hybrid structure of Security/HopLemmas.lean and Hop 4 helpers from Security/NMAReduction.lean) to bound the simulated experiment by eufNmaAdvantage for the named simulatedEufNmaAdv before averaging over key generation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/Security.lean",
+      "relationship": "Pinned upstream EUF-CMA comparator euf_cma_to_eufNma_of_good_hvzk (lines 314-332), managed-to-plain bridge (lines 101-103), WithAbort.lean signing runtime (line 130), and Security/Loss.lean cmaToNmaLoss (lines 67-82)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/GhostBodies/BodyBounds.lean",
+      "relationship": "Pinned upstream real-to-programmed signing-body bounds (lines 229 and 366) reused in Hop 1 alongside GhostBodies/GhostLayer.lean."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/Security/BodyHops.lean",
+      "relationship": "Pinned upstream transformed-to-simulated signing-body bound (line 59) reused in Hop 3, while Security/ReadRecordBound.lean readRecord_expected_pairs_le (lines 170-187) and Security/FirstMoment.lean (line 428) are used in Hop 2 and Security/HopLemmas.lean supplies the adapted hybrid structure."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/Security/NMAReduction.lean",
+      "relationship": "Pinned upstream simulatedNmaAdv, nmaOuterImpl, nmaInnerImpl, and evalDistEq_map_run_simulateQ_ghostNmaImpl_proj2 (lines 106, 137, 462, 503, and 767-778) reused and adapted in Hop 4 under Apache-2.0."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2023/246",
+      "relationship": "Barbosa et al. (CRYPTO 2023, Fixing and Mechanizing the Security Proof of Fiat-Shamir with Aborts and Dilithium) proves ROM EUF-CMA in Section 5 Theorem 3 and notes strong unforgeability under computational unique responses in page 4 footnote 2, whereas this Lean proof assumes unconditional unique responses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/commit/8fa4cc38077afcef59483aa89494fcf930dd0c2d",
+      "relationship": "Precedent merged formal result refining loop-HVZK hypotheses for EUF-CMA rather than proving strong unforgeability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/commit/34506b3da9c0c4703efd6f450eeb19b55134a1cb",
+      "relationship": "Precedent merged formal result on cached-oracle exact abort laws for pinned FiatShamirWithAbort (correctness rather than strong unforgeability)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/commit/9ce555fd52c6d146f524605b7fa29587b4ba30a4",
+      "relationship": "Precedent merged formal result refining commitment-guessing averaging on the EUF-CMA reduction rather than SUF-CMA (alongside SUF relay naturality at commit e3936628b709924be0d0164b6bf3162d24f50452)."
+    }
+  ],
+  "research_direction": "Strong unforgeability of Fiat-Shamir with aborts (ML-DSA-type signatures) in the classical lazy random-oracle model",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/Security.lean",
+        "title": "VCVio FiatShamir WithAbort Security.lean at commit de1c84d6",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Provides the pinned EUF-CMA reduction comparator, managed-to-plain bridge, signing loop, ghost layer, and loss function upgraded here to strong unforgeability.",
+        "priority_evidence": "Present in Verified-zkEVM/VCVio at pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2023/246",
+        "title": "Fixing and Mechanizing the Security Proof of Fiat-Shamir with Aborts and Dilithium",
+        "authors": [
+          "Manuel Barbosa",
+          "Gilles Barthe",
+          "Christian Doczkal",
+          "Jelle Don",
+          "Serge Fehr",
+          "Benjamin Gregoire",
+          "Andreas Hulsing",
+          "et al."
+        ],
+        "relationship": "CRYPTO 2023 literature baseline proving ROM EUF-CMA (Section 5 Theorem 3) and noting strong unforgeability under computational unique responses (page 4 footnote 2).",
+        "priority_evidence": "Published at CRYPTO 2023 and IACR ePrint 2023/246."
+      }
+    ],
+    "discovery_basis": "Inspected the pinned VCVio FiatShamirWithAbort EUF-CMA ghost-cache overlay proof to determine whether it extends to strong unforgeability under completeness and unconditional unique responses without increasing cmaToNmaLoss. Tracking signed (message, commitment) pairs and appending a final verification hash read on some (w, z) raises the auxiliary bound to qH + 1 and absorbs the aborted-attempt ghost seam into the existing loss term."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mldsa-withabort-strong-unforgeability-ghost-seam-exact.json",
+    "reproduce": "Run pnp check --lean on the submission JSON against pinned VCVio@de1c84d6a948a3f7f6b379d94dd4358904188b34 (Lean 4.36.0) or verify via the track Policy v7 verifier. Selected theorem FsAbortSufExact.result, zero dependencies, artifact size 111379 bytes, sha256 7842b68c1fe0895120f6842094469d4601ba213c96a5a302da69c18b1af36e7d, 0 Lean errors, 0 Lean warnings, standard axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original contributions (formal statement, Hop 0 through Hop 4 pair-tracked strong-unforgeability reduction proof, and local Lean 4.36.0 verification prepared with AI assistance) are licensed under CC0-1.0 OR MIT OR Apache-2.0. Adapted and reused portions from pinned VCVio FiatShamirWithAbort (including NMAReduction.lean and HopLemmas.lean) remain under Apache-2.0 with retained notice: Copyright (c) 2026 Quang Dao, Oleksandr Vovkotrub. All rights reserved."
+  },
+  "limitations": "The theorem lives in the classical lazy random-oracle model for finite-attempt Fiat-Shamir with aborts, not the quantum random-oracle model. It inherits the pinned good-key HVZK, commitment-guessing, abort-cap, and bad-key hypotheses and requires completeness together with unconditional (deterministic) unique responses for fixed public key, commitment, and challenge. Concrete FIPS 204 ML-DSA parameter sets (ML-DSA-44, ML-DSA-65, ML-DSA-87) are not instantiated, and concrete ML-DSA provides only computational unique responses under MSIS rather than unconditional uniqueness, so instantiating ML-DSA requires an additional computational-uniqueness reduction hop. Tightness and hypothesis-necessity counterexamples are not included in this theorem."
+}
