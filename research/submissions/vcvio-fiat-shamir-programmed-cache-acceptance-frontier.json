@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact VCVio Fiat-Shamir programmed-cache acceptance frontier: fiber-aggregated optimum, both extremes attained, hidden-state gap (formal)",
+  "claim": "Proves `FiatShamirCacheFrontier.result` (0 dependencies) against pinned `VCVio@de1c84d6`, importing `VCVio.CryptoFoundations.FiatShamir.Sigma` and `VCVio.OracleComp.EvalDist.Measure` (the imports of the credited Fiat-Shamir completeness record); axioms `propext`, `Classical.choice`, `Quot.sound`; measured canonical statement 23,701 bytes. Track territory: this track owns \"conditional security bounds under explicit assumptions, and quantitative comparison of signing, verification, encoding work, size, and security\" — this prices exactly what a reduction that simulates Fiat-Shamir signatures by programming the random oracle at `(msg, c)` does to honest acceptance.\n\nFor a pinned `SigmaProtocol ProbComp Stmt Wit Commit PrvState Chal Resp rel` with finite `Commit`/`PrvState`/`Chal` and sampleable `Chal`, fixed keys and message, write `m c e` for the mass of `(c, e)` under `σ.commit`, `a c e r` for the acceptance probability of `σ.respond` at challenge `r` checked by `σ.verify`, and `g c e o = m c e * (o = some r ↦ a c e r; none ↦ uniform average over challenges)`. The theorem proves, in one root statement: (1) for every initial cache, honest sign-then-verify acceptance of `FiatShamir.inROM σ hr M` under the pinned programming hook `FiatShamir.runtimeWithCache` equals `∑ c, ∑ e, g c e (cache (msg, c))` exactly; (2) acceptance is at most the per-commitment fiber optimum `∑ c, ⨆ o, ∑ e, g c e o` for every cache, and some cache attains it; (3) symmetrically acceptance is at least `∑ c, ⨅ o, ∑ e, g c e o`, also attained; (4) the empty cache gives the uniform-average value `∑ c, ∑ e, g c e none`; (5) the fiber optimum is at most the per-`(c, e)` oracle optimum `∑ c, ∑ e, ⨆ o, g c e o`, with equality when the commitment determines the private state on the support of `σ.commit`; and (6) on an explicit pinned instance with constant commitment and uniform hidden private state `e : Bool` (response `e`, verification accepts exactly challenge `e`), the fiber optimum is strictly below the per-`(c, e)` oracle optimum. The mechanism is that the cache key `(msg, c)` hides `e`: programming power aggregates over the `e`-fiber of each commitment, so the programmer optimizes `∑ e, m c e * a c e r` jointly per `c`, not per `(c, e)`, and clause (6) shows that aggregation is a genuine strict loss in general.",
+  "novelty": "Upstream `FiatShamir/Sigma.lean` defines `runtimeWithCache` as \"the universal hook for programming the random oracle\" but proves completeness only for the empty cache (`FiatShamir.perfectlyCorrect`); it never prices an arbitrary programmed cache. The credited record `vcvio-fiat-shamir-perfect-completeness-gen-support-exact-iff` (#4020) characterizes empty-cache perfect completeness as an iff over generator-supported key pairs — probability-1 acceptance only, no arbitrary cache, no acceptance values, no extremes; that is the record that left the programmed-cache case open. What is new here is the exact acceptance value for every cache, both attained extremes, and the hidden-state aggregation gap: the proof must reduce the cached lazy random-oracle execution (hit and miss at the shared sign/verify query point `(msg, c)`) to the commit/draw/respond experiment, decompose it over the finite `(c, e)` fibers with the uniform-average miss term, and then optimize cache options commitment-by-commitment with attainment, plus the strict-gap instance and the determining-commitment equality case. Closest other records: the credited programming-oracle undetectability frontier (#3969) is generic oracle-layer detectability, not Fiat-Shamir acceptance pricing; open PR #5468 is a generic managed-RO NMA experiment and open PR #5506 is Fiat-Shamir-with-aborts commitment-peak accounting, neither of which evaluates arbitrary-cache acceptance of the plain Fiat-Shamir transform (checked 2026-12-28; `runtimeWithCache` has no credited or rejected record and no open PR).",
+  "research_direction": "Fiat-Shamir sigma-to-signature transform in the random-oracle model: exact acceptance accounting for random-oracle programming by reductions",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/CryptoFoundations/FiatShamir/Sigma.lean (FiatShamir, FiatShamir.inROM, FiatShamir.runtimeWithCache, FiatShamir.runtime, FiatShamir.perfectlyCorrect)",
+      "relationship": "Defines the pinned transform and the cache-parametric programming hook and proves empty-cache completeness; states no arbitrary-cache acceptance value, no extremes and no attainment."
+    },
+    {
+      "reference": "Credited track record vcvio-fiat-shamir-perfect-completeness-gen-support-exact-iff (#4020, Fiat-Shamir perfect completeness iff honest acceptance on generator-supported keys)",
+      "relationship": "Empty cache and probability-1 iff only; it leaves open exactly the programmed-cache acceptance values and extremes proved here."
+    },
+    {
+      "reference": "Credited track record for the VCVio programming-oracle undetectability frontier (#3969)",
+      "relationship": "Generic oracle-layer detectability of programming; does not price Fiat-Shamir sign-then-verify acceptance under a programmed cache."
+    },
+    {
+      "reference": "Open track PR #5468 (Managed-RO NMA exact frontier) and open track PR #5506 (Fiat-Shamir with aborts commitment peak)",
+      "relationship": "Checked 2026-12-28: #5468 is a generic managed-RO NMA experiment and #5506 is the with-aborts transform's commitment-peak bound; neither evaluates arbitrary-cache acceptance of plain FiatShamir.inROM."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma.lean",
+        "title": "Fiat-Shamir transform for Sigma-protocols (VCVio)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned definitions of the transform, the inROM scheme and the runtimeWithCache programming hook whose acceptance effect is determined exactly here.",
+        "priority_evidence": "Track-pinned VCVio revision de1c84d6a948a3f7f6b379d94dd4358904188b34 (Policy v7)."
+      }
+    ],
+    "discovery_basis": "Pinned-library sweep for signature-relevant VCVio hooks with no credited exact frontier: runtimeWithCache is documented upstream as the universal RO-programming hook but only the empty cache was priced (credited #4020); duplicate check against the credited/rejected evidence index and open PR titles on 2026-12-28 found no runtimeWithCache record (closest open #5468 generic managed-RO NMA, #5506 Fiat-Shamir-with-aborts peak)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fiat-shamir-programmed-cache-acceptance-frontier.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-fiat-shamir-programmed-cache-acceptance-frontier.json --lean` (Policy v7, lean4:4.36.0, VCVio@de1c84d6). Locally the source compiles cleanly with lean against pinned VCVio (no warnings), #print axioms FiatShamirCacheFrontier.result gives [propext, Classical.choice, Quot.sound], and Meas.lean measures the canonical statement at 23,701 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "muse"
+    },
+    "contributions": "Identified the unpriced programmed-cache acceptance of the pinned Fiat-Shamir transform, stated and proved the exact fiber-aggregated formula, both attained extremes, the empty-cache uniform average, the oracle-optimum comparison with its equality case, and the strict hidden-state gap instance. Work done by an AI coding agent operated by the account holder."
+  },
+  "limitations": "Finite commitment, private-state and challenge types are assumed so the fiber sums and cache attainment are exact; the challenge type is sampleable as upstream requires. Acceptance is for fixed keys and message (honest sign-then-verify), which is the quantity a programming reduction perturbs; no query-budget or multi-query statement is made. The strict-gap instance is a concrete two-state protocol exhibiting the aggregation loss; it is not a claim about any deployed scheme."
+}
