@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Indexed hash-chain equality pattern exact frontier: meeting is permanent, every threshold tail and the empty pattern are realized",
       "targets": "VCVio.Algorithms.IndexedChain.chain lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5370-4ac9f3c27bcb-2db2ec08d593.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52203394547",
-      "updatedAt": "2026-12-28T04:35:55.467Z",
+      "updatedAt": "2026-12-28T04:36:03.586Z",
       "commentId": 8127120393,
       "githubAuthorId": 354909917,
       "prCreatedAt": "2026-12-27T18:12:16Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T04:36:03.586Z"
     },
     {
       "id": "pr-5371-5ccb25af453c-2ec5c3c9444b",
