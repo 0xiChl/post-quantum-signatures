@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact pairwise opening-depth disagreement frontier of pinned leanXMSS WOTS+C codewords: odd 295..2615, extremal iff, sharp gaps (formal)",
+  "claim": "CodewordPairwiseDisagreement.xmss_codeword_pairwise_disagreement_frontier. For a pinned leanXMSS WOTS+C codeword d : LeanXmss.Encoding (64 chains, digits 0..3) with HashSig.digitSum d = LeanXmss.targetSum = 133, the total pairwise opening-depth disagreement G(d) = sum over ordered chain pairs (i,j) of the truncated difference (d i).val - (d j).val, equivalently sum over i<j of |d_i - d_j|, is classified exactly, with no extra hypothesis: (1) 295 <= G(d) <= 2615 and G(d) is odd; (2) G(d) = 295 iff every chain opens at depth at least 2 and exactly five chains are saturated at depth 3 (the balanced profile 59x2 + 5x3); (3) G(d) = 2615 iff exactly 19 chains are unopened, exactly one opens at depth 1, and exactly 44 are saturated (the concentrated profile); (4) the end gaps are sharp: G(d) = 295 or G(d) >= 411, and G(d) = 2615 or G(d) <= 2613. The proof is the layer-cake decomposition G = c1(64-c1) + c2(64-c2) + c3(64-c3) over the threshold counts c_t = #{i : t <= d_i}, optimized on the ordered simplex c1+c2+c3 = 133. Hence at fixed total signer work 133 and verifier work 59, the pairwise load imbalance between the 64 chain recoveries ranges over odd values in 295..2615 with the stated extremal profiles and no near-extremal codewords inside the gaps.",
+  "novelty": "Nearest neighbours measure different quantities: the quadratic opening-depth energy of one codeword (sum of squares, spectrum 281..397), the adjacent-variation total along chain order (local jumps, order-dependent), the inner product of two codewords, and pairwise L1 distance between distinct codewords of a codebook. None states the within-codeword pairwise L1 disagreement. The new step is the threshold layer-cake identity G = sum_t c_t(64-c_t) and the exact optimization of that concave functional on the ordered simplex c1+c2+c3 = 133 forced by the pinned digit cap and target sum, giving both bounds, parity, the two extremal histogram characterizations, and the sharp second values 411 and 2613 at the two ends.",
+  "prior_art": [
+    {
+      "reference": "Exact energy spectrum of pinned leanXMSS WOTS+C codewords, odd 281..397 (closed PR 5276)",
+      "relationship": "Quadratic sum of squares of one codeword, order-free. Here the pairwise L1 disagreement between chains of one codeword, with threshold decomposition and end gaps; the extremal profiles coincide but the quantity, values and gaps differ."
+    },
+    {
+      "reference": "Adjacent-variation frontier for pinned leanSPHINCS/leanXMSS WOTS+C codewords (merged PR 3400)",
+      "relationship": "Sum of local depth jumps between neighbouring chains, order-dependent. Here all chain pairs, order-free, via threshold counts."
+    },
+    {
+      "reference": "Exact inner-product frontier of pinned leanXMSS codewords, 222..397 (closed PR 3505)",
+      "relationship": "Correlation of two codewords. Here dispersion within one codeword."
+    },
+    {
+      "reference": "Plotkin-Gini frontier for WOTS+C codebooks (closed PR 4590)",
+      "relationship": "Pairwise L1 identity between distinct codewords of a codebook and size caps. Here the exact range, parity, extremal iff and gaps of pairwise disagreement inside a single pinned codeword."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-codeword-pairwise-disagreement-frontier.json",
+    "reproduce": "Run pnp check research/submissions/xmss-codeword-pairwise-disagreement-frontier.json --lean under Policy v7. Select CodewordPairwiseDisagreement.xmss_codeword_pairwise_disagreement_frontier; its conjuncts are the bounds with parity, the two extremal characterizations, and the two sharp end gaps. Verified locally with Lean 4.36.0 in assembled verifier form (import Init plus the imports field plus source extracted from the artifact): exit 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "limitations": "The classification is about the pairwise L1 opening-depth disagreement of one pinned leanXMSS codeword (64 chains, digit cap 3, target sum 133). It does not enumerate which odd values between 411 and 2613 are attained, does not treat the leanSPHINCS target-128 layer, and makes no security, grinding-probability or hash-collision claim; the distribution of G under randomizer search is a separate counting problem.",
+  "research_direction": "leanXMSS WOTS+C codeword layer: exact pairwise opening-depth disagreement frontier and extremal profiles",
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization of the exact pairwise opening-depth disagreement frontier of pinned leanXMSS codewords: layer-cake threshold decomposition of the double sum, concave optimization on the ordered threshold simplex, parity, balanced and concentrated extremal characterizations, and sharp end gaps 411 and 2613."
+  },
+  "provenance": {
+    "mode": "integration",
+    "discovery_basis": "Searched post-quantum-signatures open/closed PRs via GitHub issue search (2026-12-28) for pairwise absolute difference codeword (0), codeword quantile median (0), first moment codeword (nearest positional-moment PR 2773, different functional), adjacent product codeword (nearest adjacent-meet PR 4858), and centre of mass WOTS (PR 1453, moments over the layer). Credited slugs in local state contain no pairwise-disagreement entry; frontier.json has no gini/pairwise entry. Search is not exhaustive.",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "title": "leanVM formal Statement, Statement/LeanXmss.lean and Statement/HashSignatures.lean (Encoding, targetSum, digitSum) at b813e6792f81be77b6b6bef8baae539a0426fe48",
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement",
+        "priority_evidence": "Pinned source of LeanXmss.Encoding, LeanXmss.targetSum and HashSig.digitSum at the Policy v7 LeanVM pin.",
+        "relationship": "Anchor declarations only; the pairwise disagreement frontier is proved here over the pinned codeword layer."
+      }
+    ]
+  }
+}
