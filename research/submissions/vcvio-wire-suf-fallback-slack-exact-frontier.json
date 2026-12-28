@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact VCVio Wire SUF-CMA fallback slack: reduced advantage = wire advantage + malformed-signature fallback slack, equality iff slack 0, attained at 1",
+  "claim": "Proves `WireFallbackSlack.result` (0 dependencies) against pinned `VCVio@de1c84d6`, importing `VCVio.CryptoFoundations.SignatureAlg.Wire`; axioms `propext`, `Classical.choice`, `Quot.sound`; measured canonical statement 16,511 bytes. Track territory: this track owns \"hash-based & one-time signature schemes, encodings, parameter/byte/hash floors, signer retry laws, and signature QROM\" — this is the exact SUF-CMA accounting of the canonical wire-encoding layer of a signature scheme.\n\nFor the pinned `SignatureAlg.Wire.scheme` (strict public-key/signature parsers `CanonicalEncoding`, injective message encoding) and its named reduction `Wire.reduce`, in the random-oracle model `ProbCompRuntime.rom hs`: the reduced strong-unforgeability advantage equals the wire advantage plus exactly the fallback slack — the probability, on the shared key-generation and wire signing stage, that the adversary's raw signature is malformed (`sig.decode raw` is `none`), the fallback pair `(message msg, sig.fallback)` is fresh in the decoded signing log `Wire.decodeLog`, and verification of the read signature accepts (on a malformed signature the read value is the fallback). Hence equality in the pinned bound `Wire.strongUnforgeableAdvantage_le` holds if and only if the slack is 0. The slack is 0 if `sig.encode` is surjective (no malformed wire values), and also 0 if the verifier rejects the fallback for every key and message, even when the encoding is not surjective. The slack is attained at 1: `WireFallbackSlack.attainment` gives a concrete pinned `SignatureAlg` instance (two-element signature space, four-element wire space, encoding `b ↦ (b, true)`, always-accepting verifier) where the wire advantage is 0, the reduced advantage is 1, and the slack is 1, so the pinned bound is maximally strict in general and the slack term is exact, not an estimate.",
+  "novelty": "Upstream `Wire.lean` proves only the inequality `strongUnforgeableAdvantage_le` (wire advantage at most reduced advantage), via `strongUnforgeableExperiment_reduce` and `fresh_of_fresh`. It does not price the loss. What is new here is the exact three-event partition of one shared execution — wire win, malformed-fallback win, and the rest — which needs three steps upstream does not contain: (1) the reverse freshness transfer (a logged wire pair whose signature parses puts the decoded pair in `decodeLog`, making wire freshness and decoded-log freshness equivalent on parsed signatures; upstream proves only the forward direction); (2) the case split on `sig.decode raw` coupling the wire verifier (which rejects malformed signatures without calling the underlying verifier) to the single verification draw on `sig.read raw`; and (3) disjointness/exhaustiveness of the three win events under an arbitrary stateful oracle interpretation, then specialization to the ROM runtime. The equality-iff-zero-slack characterization, the two vanishing regimes (surjective encoding; fallback-rejecting verifier with non-surjective encoding), and the attainment instance with slack exactly 1 are also new. Closest credited records: `vcvio-hashandsign-euf-collision-partition-frontier` prices a digest-collision slack for HashAndSign EUF-CMA — a different scheme, game, and slack event (digest collision, not malformed-encoding fallback in SUF-CMA); `vcvio-canonical-encoding-read-rigidity-frontier-exact` classifies the reader `CanonicalEncoding.read` (fibres, injectivity, aliasing) and explicitly bounds no unforgeability advantage — this result is exactly the advantage accounting it leaves open.",
+  "research_direction": "Canonical wire encodings for PQ signature interfaces: exact SUF-CMA advantage accounting of the strict-parser reduction",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/CryptoFoundations/SignatureAlg/Wire.lean (CanonicalEncoding, Wire.scheme, Wire.reduce, Wire.decodeLog, fresh_of_fresh, strongUnforgeableExperiment_reduce, strongUnforgeableAdvantage_le)",
+      "relationship": "Defines the pinned wire scheme and reduction and proves the advantage inequality priced exactly here; states no slack term, no equality characterization, no vanishing regimes and no attainment."
+    },
+    {
+      "reference": "Credited track record vcvio-hashandsign-euf-collision-partition-frontier (Exact VCVio HashAndSign EUF collision partition)",
+      "relationship": "Same slack-partition shape for HashAndSign EUF-CMA with a digest-collision slack event; different scheme, game (EUF vs SUF) and slack event (digest collision vs malformed wire signature falling back), so it does not price the Wire reduction."
+    },
+    {
+      "reference": "Credited track record vcvio-canonical-encoding-read-rigidity-frontier-exact (Exact canonical wire-encoding reader frontier)",
+      "relationship": "Classifies CanonicalEncoding.read fibres/injectivity/aliasing/composition/rigidity and explicitly bounds no unforgeability advantage; this result adds the missing SUF-CMA advantage accounting for Wire.reduce."
+    },
+    {
+      "reference": "Open track PR #5451 (VCVio Wire message-encoding EUF frontier)",
+      "relationship": "About the message map E -> M and EUF freshness; here the message encoding is assumed injective as upstream and the slack event is signature-decoding failure in SUF-CMA, disjoint from #5451."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/Wire.lean",
+        "title": "Canonical wire interfaces for signatures (VCVio)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned definitions and the advantage inequality whose loss term is determined exactly here.",
+        "priority_evidence": "Track-pinned VCVio revision de1c84d6a948a3f7f6b379d94dd4358904188b34 (Policy v7)."
+      }
+    ],
+    "discovery_basis": "Pinned-library sweep of VCVio SignatureAlg bounds with no credited exact frontier: Wire.strongUnforgeableAdvantage_le had only the credited reader-rigidity record nearby, which leaves advantage accounting open; duplicate check against the credited corpus and open PR titles on 2026-12-28 found no Wire fallback-slack result (closest open #5451 is message-encoding EUF)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-wire-suf-fallback-slack-exact-frontier.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-wire-suf-fallback-slack-exact-frontier.json --lean` (Policy v7, lean4:4.36.0, VCVio@de1c84d6). Locally the source compiles with lean against pinned VCVio, #print axioms WireFallbackSlack.result and WireFallbackSlack.attainment give [propext, Classical.choice, Quot.sound], and Meas.lean measures the canonical statement at 16,511 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "muse"
+    },
+    "contributions": "Identified the unpriced loss in the pinned Wire SUF-CMA reduction, stated and proved the exact fallback-slack partition, the equality characterization, the two vanishing regimes and the attainment instance. Work done by an AI coding agent operated by the account holder."
+  },
+  "limitations": "The message encoding is assumed injective, exactly as in the pinned bound. The slack is stated with the verification draw on sig.read raw; on the malformed event this equals sig.fallback, which is the fallback verification. Attainment uses a concrete always-accepting verifier to show the slack term itself is sharp; it is not a claim about any deployed scheme. No query-budget statement is made (the pinned romQueryBound_reduce already gives budget preservation)."
+}
