@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Block-level sanitizable signatures (#2391): fresh-block forgeries cost the base SUF-CMA bound, no loss per authority, factor 2 for both (formal)",
+  "claim": "Proves Acct.result in Lean 4.36.0 over the pinned Statement.SufCma (leanEthereum/leanVM@b813e679), with credited #2391 and #532 as dependencies: strong unforgeability (SUF-CMA) for #2391's block-level sanitizable signatures, whose record leaves open 'pricing the trichotomy's fresh-block terms in the lazy random-permutation model'. In #2391's model, used by name (a base scheme A : Base signs position-bound payloads (i, b); blockVerify checks every block of an n-block message under its authority's key, the sanitizer's on the designated blocks D and the signer's on the others; Returned), a forgery wins when blockVerify accepts and some block was never Returned by its own authority with that signature: the fresh-block branches of #2391's trichotomy. Its third branch, a recombination of returned blocks, is what sanitizing is for: by #2391's census every recombination verifies and is unreturned, so whole-message strong unforgeability fails. For n >= 1 and every base scheme A whose winning condition holds on every pair it never returned: (1) accountability at no loss: for each authority h (signer or sanitizer), accScheme A D h, where the adversary has h's signing oracle for block requests and names the other authority's public key itself in its forgery, is StronglyUnforgeable with A's own (Qs, slack, bits); (2) both authorities honest: sanScheme A D (keys as #532's two-key multiScheme A 2, requests to either authority) is StronglyUnforgeable with slack 2K + Qs*S + slack at bits whenever A is at bits + 1, where A's key generation and signing make at most K and S permutation calls: a loss of 2, not 2n. Game: Statement/SufCma.lean lines 31-91.",
+  "novelty": "New: (1) the first security bound for #2391's scheme, in two games: per authority, its fresh-block event at no loss even when the other authority is malicious and picks its own key; with both authorities honest, at a factor 2; (2) the step that drops all but one of n base verifications run in sequence under one lazily sampled permutation (marg1, marg, post_le: against each fixed permutation they are independent), which #1221 (two verifications, the last dropped) and #532 (one) do not need. Adapted: #1521's recorder pick (no loss in its claim count k) applied to blocks, so no loss in n. Reused: #2391's model and #532's eager coupling, game lemmas and two-key bound, by name; the recorder, its log lemma and a sequenceFin unfolding copied from credited #1521 (its cost lemma reproved), the bind monotonicity lemma from credited #1221.",
+  "limitations": "Messages have at least one block. The base scheme's winning condition must accept every pair it never returned, the strong notion. In game (1) the adversary has only the honest authority's signing oracle and signs the other authority's blocks itself. In part (2) the costs K and S are hypotheses; no leanXMSS or leanSPHINCS instantiation or numeric bound is stated. Recombinations of returned blocks are accepted by design and not counted as forgeries; privacy, transparency and unlinkability of sanitized signatures are not covered. Classical adversaries, Keccak-f[1600] as a random permutation, as in the pinned model.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2391",
+      "relationship": "zuotu295, credited: the block-level sanitizable scheme's verification, census and accountability trichotomy, with the fresh-block terms left unpriced. Declared dependency; this record prices them."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1221",
+      "relationship": "gqzy999, credited: one fixed and one mutable component, the fixed part SUF-CMA against a revealed sanitizer key; no blocks or accountability. Its bind monotonicity lemma is copied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/532",
+      "relationship": "misaka-eth, credited: multi-key SUF-CMA with loss N. Declared dependency: its lazy-to-fixed-permutation coupling, game lemmas and two-key bound are used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1521",
+      "relationship": "brilliantnodes, credited: a recorder that keeps the signing log and picks an unsigned claim for #532's game. Its recorder and log lemma are copied; its verifier is deterministic under a fixed permutation."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/SufCma.lean#L31-L91",
+      "relationship": "The pinned scheme structure, forgeryGame and StronglyUnforgeable, imported unchanged; both block schemes are played in it."
+    }
+  ],
+  "research_direction": "Security reductions for the pinned hash-based SUF-CMA game: sanitizable signatures with accountability priced against the base scheme",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2391",
+        "title": "Block-level sanitizable signatures: exact census, accountability trichotomy, position-binding frontier",
+        "authors": [
+          "zuotu295"
+        ],
+        "relationship": "Its stated limitation (the trichotomy's fresh-block terms are not priced in the random-permutation model) is the gap closed.",
+        "priority_evidence": "Credited record block-sanitizable-accountability-frontier."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles and bodies of every state up to #5449 were searched on 2026-12-28 for sanitizable, sanitizer, #2391, fresh block, accountability and block-level: no security bound for #2391's scheme exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/block-sanitizable-accountability-suf-cma.json",
+    "reproduce": "Run pnp check research/submissions/block-sanitizable-accountability-suf-cma.json --lean on the pinned Policy v7 verifier. The selected theorem is Acct.result; its parts are marg, post_le, rec_run, game_red, le1 and le2, over #2391's and #532's results."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2391-f932478106c2-8cf2d37833a6",
+      "use": "Base, blockVerify, authorityKey and Returned are the model and the winning event of both schemes.",
+      "importance": "Essential: the theorem prices this record's own fresh-block terms in its own model."
+    },
+    {
+      "id": "pr-532-d943fbe24b94-22d4e1c1d832",
+      "use": "multiScheme and keyLog state part (2); eager, fixedImpl, implW1, hW1_inl, hW1_inr, qca_bind and qca_mono carry the proofs, and MultiKey.result at two keys gives part (2)'s bound.",
+      "importance": "Essential: the lazy-to-fixed-permutation coupling is what makes the block-dropping step provable, and part (2) is its two-key bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter designed the two games and the reductions and proved them in Lean on #2391's model and #532's lemmas."
+  }
+}
