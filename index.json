@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Adaptive-target guessing loss for multi-user leanXMSS: uniform user-leaf guessing uniquely optimal, loss users x lifetime (formal)",
       "targets": "LeanXmss.lifetime MulZeroClass.toZero NPow.toPow Monoid.toNPow LeanXmss.logLifetime OptimalOTS.securityBits lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5422-f1eff795851d-21f30a11f7ed.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52236373761",
-      "updatedAt": "2026-12-28T09:57:53.125Z",
+      "updatedAt": "2026-12-28T09:58:00.189Z",
       "commentId": 8132868073,
       "githubAuthorId": 193806165,
       "prCreatedAt": "2026-12-27T23:09:22Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T09:58:00.189Z"
     },
     {
       "id": "pr-5419-11463dd1fb80-4d2eacc4274b",
