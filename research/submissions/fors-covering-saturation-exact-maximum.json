@@ -1,0 +1,59 @@
+{
+  "attribution": {
+    "contributions": "Statement and Lean proof: exact maximum covered-digest count for the VCVio interleaved-target FORS covering model at every budget, saturation included (convex leaf allocation plus diagonal attainer).",
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "claim": "Contribution.result: for k>=2 coordinates, leaf height h, digit size a and any entry budget m<=2^h*2^a, the greatest number of digests (KeyedHash.Covering.Digest h a k) coverable (KeyedHash.Covering.Covered) by a list of at most m entries is exactly (m/2^a)*(2^a)^k+(m%2^a)^k, as an IsGreatest statement: full leaves saturate one at a time and the remainder leaf contributes (m%2^a)^k.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/fors-covering-saturation-exact-maximum.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/fors-covering-saturation-exact-maximum.json --lean against Lean 4.36.0 with the pinned VCVio stack; theorem Contribution.result, axioms propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Exact maximum for the pinned VCVio interleaved-target covering model only (Digest/Covered), k>=2 and m<=2^h*2^a; no claim about other FORS variants, grinding distributions, or QROM advantages. The sub-saturation formula m^k of merged #5129 is not reproved as a separate statement; it is the m<=2^a case of this formula.",
+  "novelty": "Merged #5129 proves the exact maximum m^k only for m<=2^a and states verbatim in limitations that it does not give the exact maximum for m>2^a where full leaves saturate. Above saturation m^k is false: digit sets cap at 2^a and leaves saturate one by one. This closes exactly that limitation with the saturation profile (m/2^a)*(2^a)^k+(m%2^a)^k at every budget, via a convex leaf-allocation maximisation (concentrating entries into full leaves is optimal) and an attainer of q full diagonal leaves plus one remainder diagonal leaf. It is strictly below the upstream fixed-list bound m*(2^a)^(k-1) at budgets that are not multiples of 2^a.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5129",
+      "relationship": "Credited sub-saturation exact maximum m^k for m<=2^a; limitations explicitly leave the saturation regime m>2^a open, which this result closes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4420",
+      "relationship": "Credited product count for covered digests; no budget maximum or saturation profile."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4173",
+      "relationship": "Credited satList covered-set characterisation; used for the full-leaf attainer, no exact maximum."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Limitations mining of credited #5129 (saturation regime explicitly open), 2026-12-27 deep funnel over fresh merged limitations; convex leaf-allocation profile F(m)=(m/2^a)*(2^a)^k+(m%2^a)^k with diagonal attainer.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5129",
+        "title": "Sub-saturation exact maximum covered-digest count",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "Credited exact maximum m^k for m<=2^a; limitations explicitly exclude m>2^a saturation, which this result closes.",
+        "priority_evidence": "Limitations mining: saturation maximum explicitly not given in #5129; double collision over credited/open corpus plus gh search found no saturation-profile record."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4173",
+        "title": "satList covered set",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "Credited saturated-leaf covered set; attainer ingredient only.",
+        "priority_evidence": "Background/support only; statement anchors in pinned VCVio KeyedHash.Covering Digest/Covered/satList."
+      }
+    ],
+    "mode": "extension"
+  },
+  "research_direction": "Exact covered-digest maxima and interleaved-target (ITSR/FORS) covering budgets for hash-based signatures (SPHINCS+/SLH-DSA parameter pricing).",
+  "schema_version": 3,
+  "title": "FORS covering exact maximum at every budget: full leaves saturate, remainder contributes (m%2^a)^k (formal)"
+}
