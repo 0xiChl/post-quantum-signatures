@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact reduction from synchronized strong unforgeability to tagged signing with public rejection",
+  "claim": "Fix an ambient oracle specification on I : Type, a public preparation program and an adaptive SyncSignatureAlg caller A. One translated program main works for every choice of secret key type, base signer and verifier below. If SigningQueryBound qs A holds, main p makes at most qs tagged signing queries for every public key p. Under the same signing bound, fix any ambient predicate P with the DecidablePred instance required by IsQueryBoundP. If A.forge p makes at most qa ambient P-queries and prepare p e m makes at most qp for every epoch e and message m, main p makes at most qa + qs * qp such queries. The base SignatureAlg B signs triples (epoch, message, salt) and its verifier returns the pure Boolean V. The wrapper W runs base key generation and stores both keys in its signing key. The synchronized oracle runs W.sign only on the first request per epoch. It returns none on rejection and otherwise pairs the prepared salt with the base signature on the triple. Repeats return none without preparation. W verifies by applying V to the triple and signature. For D built from the same main, W.strongUnforgeableExperiment A equals SignatureAlg.strongUnforgeableExperiment D as an OracleComp program, with no rejection term. It also equals SignatureAlg.unforgeableExperiment D.toUnforgeableAdversary if, for every key pair that key generation can return and every triple, each signature that V accepts equals each possible base signing reply on that triple.",
+  "novelty": "Earlier synchronized gap decompositions compare two tests on one interaction and charge for a valid new answer even after a failed first request. Here rejection consumes the epoch but leaves every triple at that epoch unqueried in the base game. The proof matches successful history records exactly to base log entries and shows that each logged reply is possible. Agreement on the logged triple then suffices for ordinary freshness, with no uniqueness across salts. The same translation gives both program equalities and both query bounds. It forwards ambient queries unchanged. Each first request runs preparation once and makes at most one tagged signing query, while repeats run neither step. Thus the signing budget stays at qs and preparation adds at most qs * qp to the caller's ambient budget qa for any chosen predicate.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SyncSignatureAlg/Unforgeability.lean#L44-L344",
+      "relationship": "Lines 44-85 define the history and strong freshness. Lines 142-193 enforce first use even on failure. Lines 288-344 define the caller and synchronized games. SigningQueryBound counts even repeats and rejections. The scheme fields are at https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SyncSignatureAlg/Basic.lean#L32-L38. We relate this history to a separate signer log."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg.lean#L212-L359",
+      "relationship": "Lines 53-90 define the base scheme and its logged signing service. Lines 212-227 and 301-359 give the two target experiments and their tests. We use triples as base messages and the same translated program for both tests."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/00c2a4e9e055ea7e76d6db5efec74fbf7484a959/research/submissions/vcvio-sync-signature-suf-euf-gap-exact.json",
+      "relationship": "This splits strong advantage into ordinary advantage and gap mass for the same synchronized interaction. Our ordinary experiment instead tests freshness of a tagged base input under the reply condition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/8d5ed3ed81da00bd7ab095da310741020cd23542/research/submissions/sync-suf-euf-malleability-gap.json",
+      "relationship": "This identifies the same-game gap with malleability mass including failed first requests. Our cross-game simulation leaves those failures out of the base log, with no loss term for rejection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/15ff250ab1ecd2fe7cbf2b83129fff1923b1d52a/research/submissions/vcvio-sync-burned-epoch-guessing-slim.json",
+      "relationship": "The burned-epoch analysis computes advantages for specific guessing callers. We translate arbitrary interactive callers rather than evaluating a guess."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b15b1997dde415595af689275cefdad1ef93dd83/research/submissions/leanxmss-vcvio-sync-signature-instance-suf-cma.json",
+      "relationship": "The leanXMSS instance transfers a concrete security bound to the synchronized interface. Here the starting point is a wrapper with public preparation, not a claim that leanXMSS satisfies the wrapper equations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/22bdbd128a271f43aa8543b225b5e778f70fe29b/research/submissions/vcvio-sync-suf-same-message-reuse-extraction.json",
+      "relationship": "This extracts two valid signatures after successful reuse under support correctness. Our second equality only needs agreement with possible replies on the exact tagged input, not correctness or uniqueness for a whole epoch and message."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/fb90e04b6033edd592d4c0b107ef2921b5a80251/research/submissions/vcvio-signingview-ambient-transport-exact.json",
+      "relationship": "SigningView transport preserves the raw reply log while changing the ambient interpretation. Here the ambient interface stays fixed and the translated program omits failed requests from a different signing log."
+    }
+  ],
+  "research_direction": "Security reductions for epoch-indexed post-quantum signatures with public salt preparation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The proof comes from distinguishing an epoch consumed by a request from a triple actually submitted for signing. We derived the translation and its history invariant directly for the two VCVio interfaces. The cited records provide comparisons, not imported proofs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-sync-salted-preabort-suf-from-tagged-euf.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-sync-salted-preabort-suf-from-tagged-euf.json --lean with the pinned Policy v7 verifier. The theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the uniform translation and the history and log invariant, and proved both experiment equalities and both query bounds in Lean with AI assistance."
+  },
+  "limitations": "Preparation must use only public inputs and ambient oracles before signing. The base verifier must return a pure Boolean. Secret-dependent rejection and rejection after a base signing query are outside the model. The second equality needs agreement with possible replies, which deterministic signing alone does not imply. Neither equality requires a query bound. The bounds count queries by main p, not internal oracle calls by base key generation or signing. The caller's signing bound counts repeats and rejections against qs even though neither calls the base signer. The ambient bound requires a uniform preparation bound qp for the chosen key and predicate. Rejections can spend that budget, but repeats cannot. These are classical query bounds, not a quantum query analysis, a concrete security estimate or a measure of signature size or hashing work."
+}
