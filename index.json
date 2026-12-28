@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Mixed-arity Merkle signer work exact: product floor I*E>=L-1, compression rate (formal)",
       "targets": "NPow.toPow Monoid.toNPow Sphincs.ForsLeafIndex Sphincs.forsTreeHeight EthLib.Cryptography.Merkle.Position.index EthLib.Cryptography.Merkle.Position.ancestor EthLib.Cryptography.Merkle.Position lambda PProd",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-4806-5f138fd26daa-f8d7c57378c7.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52253273447",
-      "updatedAt": "2026-12-28T11:33:29.721Z",
+      "updatedAt": "2026-12-28T11:33:44.341Z",
       "commentId": 8142642248,
       "githubAuthorId": 96245004,
       "prCreatedAt": "2026-12-25T14:41:56Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T11:33:44.341Z"
     },
     {
       "id": "pr-5433-15055d0c5777-f31488420c42",
