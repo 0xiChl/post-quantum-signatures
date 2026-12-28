@@ -14,19 +14,25 @@
       "verification": "verified",
       "title": "OptimalOTS shadowed cuts: the signing loop caches its own index, so a forger succeeds exactly as often as honest verification (formal)",
       "targets": "OptimalOTS.Dag.Scheme OptimalOTS.Message OptimalOTS.Dag.numCuts OptimalOTS.Dag.Graph.size OptimalOTS.Dag.Scheme.graph SetLike.instMembership OptimalOTS.Dag.Scheme.sets OptimalOTS.Dag.Graph.Visited OptimalOTS.Dag.Graph.len",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-615-4525ec8e9043-e1cb2378c026"
       ],
       "report": "reports/pr-5440-360affec7f3b-b9cec1425984.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52253273447",
-      "updatedAt": "2026-12-28T12:42:17.917Z",
+      "updatedAt": "2026-12-28T12:42:25.374Z",
       "commentId": 8135531099,
       "githubAuthorId": 19184636,
       "prCreatedAt": "2026-12-28T01:26:03Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-28T12:42:25.374Z"
     },
     {
       "id": "pr-5439-7290912b729c-dff0ba6a1544",
