@@ -14,13 +14,15 @@
       "verification": "verified",
       "title": "Message binding of pinned leanSPHINCS in leanVM's random-permutation model: one signature for two messages has probability at most about 69 q^2 2^-128 (formal)",
       "targets": "Common.PermutationQuery LeanVM.Semantics.KeccakState Common.RandomPermutationOracles Common.QueryCostAtMost Common.permutationCallCost ENNReal.instLE PFunctor.FreeM OracleSpec.toPFunctor OracleComp.instEvalDistSemantics",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-4302-ba7473712b78-6b67c206931e"
+      ],
       "report": "reports/pr-5362-859cf1b0a336-99345accbeef.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52202401085",
-      "updatedAt": "2026-12-28T03:26:39.700Z",
+      "updatedAt": "2026-12-28T03:26:50.440Z",
       "commentId": 8125399441,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-27T16:42:44Z",
