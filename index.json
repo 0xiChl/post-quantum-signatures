@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Pinned VCVio Fujisaki-Okamoto delta-correctness frontier exact: saturation at 1, least constant attained, every k/m sharp (formal)",
       "targets": "AsymmEncAlg.ExplicitCoins PFunctor.FreeM.instMonad OracleSpec.toPFunctor DFunLike.coe MeasureTheory.Measure MeasureTheory.Measure.instFunLike OracleComp.instEvalDistSemantics OracleSpec.UniformAnswerMeasure.toAnswerMeasure",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5458-59d72a7103ae-6b457febbe9a.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52304788145",
-      "updatedAt": "2026-12-28T15:45:44.100Z",
+      "updatedAt": "2026-12-28T15:45:54.897Z",
       "commentId": 8137551075,
       "githubAuthorId": 208847254,
       "prCreatedAt": "2026-12-28T03:06:49Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T15:45:54.897Z"
     },
     {
       "id": "pr-5463-a78c138d4d2d-622c72f805c7",
