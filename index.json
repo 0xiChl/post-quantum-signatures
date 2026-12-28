@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Incomparable-encoding error exact: failure count over |R|, zero error iff no failing randomizer",
       "targets": "IncomparableEncoding.failureMass PFunctor.FreeM.instMonad OracleSpec.toPFunctor ProbCompRuntime.probComp DivInvMonoid.toDiv ENNReal.instDivInvMonoid AddMonoidWithOne.toNatCast AddCommMonoidWithOne.toAddMonoidWithOne",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5441-5c3712947969-4bf9a3bd43c3.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/52304788145",
-      "updatedAt": "2026-12-28T13:49:04.469Z",
+      "updatedAt": "2026-12-28T13:49:13.200Z",
       "commentId": 8135546482,
       "githubAuthorId": 354909917,
       "prCreatedAt": "2026-12-28T01:27:23Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T13:49:13.200Z"
     },
     {
       "id": "pr-5444-91ea45b41ec8-e7616287232d",
