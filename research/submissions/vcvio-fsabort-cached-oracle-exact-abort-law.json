@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio Fiat-Shamir with aborts, cached oracle: exact abort law at every cap, two-attempt formula, least cap-2 error q^2+kappa q(1-q) (formal)",
+  "claim": "CachedLaw.result, over pinned VCVio@de1c84d6 (VCVio/CryptoFoundations/FiatShamir/WithAbort.lean). Setting: the signer FiatShamirWithAbort.inROM ids hr M n (fsAbortSignLoop, up to n attempts) under runtime M, the lazy random oracle whose cache persists across the attempts of one signature. A_n is the h_abort quantity of upstream correct, (runtime M).evalDist (sign; isNone) {true}. For finite Commit and Chal: b(w,c) = Pr[commit gives w and respond aborts at challenge c], P(w) = Pr[commitment = w], p = A_1, V = A_2 - p^2.\n(A) For every identification scheme with aborts, key pair and message:\n(1) exact law, every n: A_n = (sum over all functions H : Commit -> Chal of (sum_w b(w, H w))^n) / |Chal|^|Commit|; A_n is the probability that n independent attempts all abort when their challenges come from one uniformly random function H.\n(2) A_1 = Pr[honestExecution = none].\n(3) two-attempt formula: A_2 + sum_w (mean_c b(w,c))^2 = p^2 + sum_w mean_c b(w,c)^2, so V = sum_w Var_c b(w,.) = sum_w P(w)^2 Var_c a(w,c), a = b/P.\n(4) for every m: p^(m+2) + (m+1) p^m V <= A_(m+2) <= p^(m+2) + (sum_{j<=m} (j+1) p^j) V.\n(5) for every m: A_(m+2) = p^(m+2) iff V = 0.\n(6) 0 <= V <= sum_w P(w)^2/4.\n(7) if P(w) <= kappa for all w: V <= kappa (p - p^2), and A_n <= p^n + kappa (p + ... + p^(n-1)) for every n.\n(B) Let Ok q kappa delta say: every complete scheme with finite Commit and Chal whose honest abort probability is <= q and whose commitment probabilities are <= kappa at every valid key pair (the hypotheses of the consumers of #4892 and #5092) satisfies SignatureAlg.Complete (inROM ids hr M 2) (runtime M) delta.\n(8) Ok q kappa (q^2 + kappa q (1-q)) for all q, kappa.\n(9) for all m, N and k <= N+1, at q = k/(N+1) and kappa = 1/(m+1): every delta with Ok q kappa delta is >= q^2 + kappa q (1-q).\nReading. At cap two, credited #4892 and #5092 give q^2 + kappa; (8) multiplies the collision term by q(1-q) <= 1/4 (0.16 at q = 0.8), and (9) says that no smaller error follows from these hypotheses at the grid points. At every cap, (4) and (6) bound the excess over p^n by C(n,2) S/4, S = sum_w P(w)^2, against C(n,2) S (#4892); (7) bounds it by kappa (p + ... + p^(n-1)), at most the consumer term C(n,2) kappa of #4892 and, for p < 1, below kappa p/(1-p) <= kappa/(1-p)^2 (#5092): at p = 0.8, 4 kappa against 25 kappa. (5): for n >= 2 the stateless power formula p^n holds exactly when, at every commitment that occurs, the abort chance does not depend on the challenge.\nHow. The lazy oracle from a cache s equals a uniform function that agrees with s (law, by induction over the cache); given H the attempts are independent. (4) from x^n = p^n + n p^(n-1) (x - p) + (x - p)^2 D_n(x) with 0 <= D_n increasing on [0,1]. (9): m+1 equally likely commitments, N+1 challenges, abort iff the challenge index is below k, one key pair.",
+  "novelty": "The gap is named by credited #4892 (another wallet, 475 points), limitations: 'The sandwich is not shown tight for general n, and the witness only shows the collision term cannot be dropped.' and 'The exact two-attempt formula p^2 + sum_w P(w)^2 Var_c a(w,c) (checked numerically before building) is not formalised.', and by credited #5092 (another wallet, 475): 'Sandwich tightness and exact two-attempt formula from #4892 limitations are not claimed.' The pinned correct docstring: 'A one-attempt power formula for a stateless handler does not by itself establish this bound.'\nNew: the exact law (1) at every cap, the two-attempt formula (3), both sides of the sandwich in the variance V with the exact equality case (5), the variance bounds (6), (7), and the cap-two completeness error with its optimality (8), (9).\nNot new: the one-attempt unfolding of the cached loop and its link to h_abort are from #4892, re-proved here (66 shared code lines with #4892, 36 with #5092, which holds the same lines; credited in the source). The grid of abort masses k/m is the idea of credited #4378 (another wallet, 1200). A moment law for retry is in credited #3879 (another wallet, 225), for independent attempts; its limitations: 'it makes no claim about correlated attempts'.\nUpstream main (f245a817, read 27 Dec 2026) has the same definitions and docstring sentence and no exact law.\nTrack screen, 27 Dec 2026 15:54 UTC, 22 terms (pinned names, subject and mechanism words): 4,189 index verdicts in every status, 1,687 merged records, 314 record files of 316 open heads (to #5352). On this loop: credited #4892, #5092, #3952, #4939, #4958 and our #5161; open #5266 and #5312: other statements (SUF-CMA, challenge re-encoding).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort.lean",
+      "relationship": "Pinned upstream: fsAbortSignAttempt, fsAbortSignLoop, inROM, runtime (lazy random oracle from the empty cache) and correct, whose hypothesis h_abort is the quantity A_n of this entry, and whose docstring says that a stateless power formula does not give it and that the completeness error equals the abort probability. none_le_false (outside the root) reverses prEvent_false_signVerify_le_prEvent_none_sign with its decomposition. 21 shared code lines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4892",
+      "relationship": "Credited (475, another wallet): p^n <= A_n <= p^n + C(n,2) S, the exact honest rejection, a one-commitment witness and the consumer q^n + C(n,2) kappa; its limitations name the tightness of the sandwich and the exact two-attempt formula as open (quoted in the novelty field). This entry gives the exact law, the formula and a sandwich in V. Its definitions rej, cachedNone, the unfolding cachedNone_succ and the link to h_abort are re-proved here in its form: 66 shared code lines, credited in the source."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5092",
+      "relationship": "Credited (475, another wallet): Complete error q^n + min(C(n,2) kappa, kappa/(1-q)^2) and its crossover; its limitations leave the tightness of the sandwich and the two-attempt formula aside. (7) is below its term per key; at cap two (8) improves it by the factor q(1-q) and (9) shows it cannot be improved further. 36 shared code lines, the same lines as #4892's."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4378",
+      "relationship": "Credited (1200, another wallet): the abort-mass spectrum of the pinned IdenSchemeWithAbort: complete schemes attain every abort mass k/m. The grid schemes of (9) use the same idea with N+1 challenges and m+1 commitments, here to pin the completeness error of the signer, another quantity. 1 shared code line."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3879",
+      "relationship": "Credited (225, another wallet): for independent attempts at a fixed key, retry failure is the t-th moment of the per-key failure mass over keys. (1) is a moment law for the correlated attempts of the cached signer: a moment over random functions H, at one key. 0 shared code lines (another library interface)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4890",
+      "relationship": "Credited (325, another wallet): the exact completeness error of the pinned GPV scheme in its random-oracle runtime. (8) and (9) answer the same question for Fiat-Shamir with aborts at cap two. 0 shared code lines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3952",
+      "relationship": "Credited (475, another wallet): expected signing queries times (1 - p) plus failure probability = 1, for the stateless single-attempt abort probability signAttemptAbortProbability. Another quantity: this entry is on the cached runtime, where the failure probability is A_n, not p^n. 1 shared code line."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4939",
+      "relationship": "Credited (475, another wallet): the exact frontier of the within-query collision budget signCollisionBound of the CMA-to-NMA reduction, where the cache size is a priced resource. A security-side budget; this entry is on correctness. 0 shared code lines."
+    }
+  ],
+  "research_direction": "Correctness of the pinned Fiat-Shamir-with-aborts signer (ML-DSA-type signatures): exact abort probability of the cached retry loop",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort.lean",
+        "title": "VCVio CryptoFoundations/FiatShamir/WithAbort.lean at the Policy v7 pin de1c84d6",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Defines the signer, the loop, the runtime and the correctness theorem with its h_abort hypothesis, and names in its docstring the gap between the stateful quantity and a stateless power formula. Used as it is.",
+        "priority_evidence": "Present in Verified-zkEVM/VCVio at the pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4892",
+        "title": "VCVio Fiat-Shamir-with-aborts retry in the cached random oracle (credited record and artifact fs-abort-cached-ro-retry)",
+        "authors": [
+          "The author of #4892 (wallet 0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC)"
+        ],
+        "relationship": "Names the two open questions answered here; its one-attempt unfolding of the cached loop and its link to h_abort are re-proved here in its form, credited in the source header.",
+        "priority_evidence": "Merged record on research in MuncleUscles/post-quantum-signatures, credited 475 points."
+      }
+    ],
+    "discovery_basis": "Read the limitations of the credited records on the pinned Fiat-Shamir-with-aborts files for gaps they name: #4892 and #5092 both leave the exact two-attempt formula and the tightness of the sandwich open. Asked what the lazy oracle is as a distribution: an eager uniform function, so the cached loop is n independent attempts given one random function, which gives the law at every cap. Checked the law, the two-attempt formula and the sandwich by brute force on small schemes before building (1,865 cases, all equal). Then asked what the hypotheses of #4892 certify at cap two, found the error q^2 + kappa q (1-q) and the grid schemes that attain it. Searched the track as the novelty field says, with the words of the mechanism too (random function, variance, two-attempt, moment, collision term, correlated attempts), and upstream main (f245a817) for an exact law (27 Dec 2026: none)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fsabort-cached-oracle-exact-abort-law.json",
+    "reproduce": "pnp check research/submissions/vcvio-fsabort-cached-oracle-exact-abort-law.json --lean, or pnp preflight PR_NUMBER --wait, on the track's pinned Policy v7 verifier (image ba418ed1). Selected theorem CachedLaw.result; imports VCVio.CryptoFoundations.FiatShamir.WithAbort, VCVio.OracleComp.EvalDist.Sum, VCVio.OracleComp.Constructions.SampleableType.Measure, Mathlib.Tactic; no dependencies. A local run of scripts/verify_full_lean.py (pnp da044c0f, policy 1a1c83a6) on the exact artifact bytes (sha256 4a9961b485847ea3d44e2640091742015ef48c3a55ccc8246aba0212c338fed3, 77,213 bytes) passed on 27 Dec 2026: no sorry, axioms propext, Classical.choice, Quot.sound; rendered statement 32,416 bytes; intake probe at the default budget: 0 of 2 parts closed."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Stated, proved and checked by an AI coding agent (Claude Code, model claude-opus-5-5) working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the target, the statements, the proofs, the grid schemes, the prior-art search and the local verifier run. The signer, the runtime, the correctness theorem and the docstring that names the gap are by the VCVio author; the two open questions and the one-attempt unfolding are by the author of #4892."
+  },
+  "limitations": "(B) is stated at cap two. In the artifact, outside the selected theorem (statement size limit): complete_general, the error q^n + kappa (q + ... + q^(n-1)) at every cap; complete_converse, every completeness error is at least the key-averaged abort probability; grid_optimal, Complete delta of the grid schemes iff q^2 + kappa q (1-q) <= delta. No optimality is claimed at caps above two; there the law (1) is exact but the two sides of (4) differ.\nOne message per signing run from the empty cache, as in upstream correct; caches shared across messages or signing queries are not in the selected statement.\nFinite commitment and challenge types: (1) sums over all functions Commit -> Chal; nothing is computed for ML-DSA-size types, and no real scheme or parameter set is instantiated. The grid schemes are toy schemes (one key pair, verification accepts everything).\nCorrectness only: no unforgeability statement. Classical random-oracle model, as pinned.\n66 code lines are shared with #4892 (its unfolding, re-proved and credited) and 36 with #5092 (the same lines). This account has another entry on the pinned Fiat-Shamir-with-aborts files (#5161, unforgeability); 6 generic shared lines, no statement shared."
+}
