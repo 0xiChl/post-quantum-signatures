@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Budget-indexed potential union and slack bound of pinned VCVio charged-query programs",
+  "claim": "For a pinned VCVio oracle program oa making at most n charged queries (IsQueryBoundP), interpreted by a stateful implementation so, and a budget-indexed potential Phi monotone in the remaining budget whose one-step expectation rises at most one budget level on charged steps and not at all otherwise, an event E on which Phi 0 is at least 1 has probability at most Phi n s. A tighter pathwise budget m <= n gives the sharper bound Phi m s <= Phi n s; two such potentials give the union bound Pr[E or F] <= Phi n s + Psi n s; Phi n s below 1 forces positive E-free mass; Phi n s = 0 forces zero event probability; and the expected charged-query count is at most n.",
+  "novelty": "Upstream ExpectedQueryCount proves only the single-potential Markov bound prEvent_run_le_of_isQueryBoundP for a budget-indexed potential. It does not state that a tighter pathwise charged-query budget sharpens the bound through the potential's budget monotonicity, the two-potential union bound Pr[E or F] <= Phi n s + Psi n s obtained by adding potentials, the below-1 inversion to positive event-free mass, or zero-potential vanishing, alongside the expected charged count bound. That is the accounting a hash-oracle signing simulation with two bad events and a slack query budget consumes. No sequential oa >>= k root form is used.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/ExpectedQueryCount.lean at pinned VCVio@de1c84d6 (prEvent_run_le_of_isQueryBoundP, lintegral_run_le_of_isQueryBoundP, expectedSimulatedQueryCount_le_of_isQueryBoundP)",
+      "relationship": "Upstream proves the single-potential event bound and expected-count bound; the tighter-budget slack form, two-potential union bound, below-1 inversion and zero-potential vanishing proved here are not stated there."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited ExpectedQueryCount #3857 and ExpectedPotential #4851",
+      "relationship": "Adjacent charge accounting on different objects: #3857 decomposes expected counts over charged predicates, #4851 charges first firing of a state predicate. This claim indexes the potential by remaining charged-query budget, a different pinned mechanism with budget slack and union forms."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed #2265 coherent-index mass budget frontier",
+      "relationship": "Screened this round and not rebuilt: the coherent-index mass candidate family is already occupied cross-track, so this reserve uses the budget-indexed potential family instead."
+    }
+  ],
+  "research_direction": "Budget-indexed potential accounting for charged-query hash-oracle signing simulations",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-28 org:MuncleUscles all tracks open+merged+closed behind credited DeferredSampling/ExpectedQueryCount #3857/WeightedCap/MarkedReplies/reachableWhen/probe-eps/collisionPotential/sampleIID/LeakBound/discard-hybrid/charged-rerun/ExpectedPotential #4851/query-mass #4870 and in-judging round-truncation #5277, distinct-key fresh-query #5284, canonical-graph footprint #5529; sequential forms dead (rules 70/71/74), hit-charge dead (rule 75). First candidate coherent-index mass killed by pq-theory #2265/#3945/#4295 closed index-mass frontiers (cross-track, rule 69). Key-function searches total=0: lintegral_run_le_of_isQueryBoundP, prEvent_run_le_of_isQueryBoundP. Title-family/synonym: budgeted expected potential 0, budget-indexed potential 0, potential slack tighter budget query 0, slug 0; remaining budget potential 13 and IsQueryBoundP potential bound 4 are adaptive-prefix/ITSR/SM-rTCR families, budget potential union bound oracle 7 are EthLib/table-growth/collision families, none the pinned budget-indexed potential object. Slug file 404 on research. No rate limiting (rate remaining >= 18 throughout)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-budget-indexed-potential-union-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-budget-indexed-potential-union-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Budget-indexed potential accounting for pinned VCVio charged-query programs: event bound Phi n s, tighter-budget slack form, two-potential union bound, below-1 inversion, zero-potential vanishing, and expected charged count at most n. Non-sequential root form (single program, no oa >>= k). AI-assisted (Muse)."
+  },
+  "limitations": "The potential step inequality must hold at every state and budget level, and Phi must be monotone in the remaining budget; the event bound needs Phi 0 at least 1 on the whole event. The union bound sums the two initial potentials, so it is vacuous when that sum reaches 1. The interpretation is a stateful ProbComp implementation; lossy implementations are not covered. Import VCVio.OracleComp.QueryTracking.ExpectedQueryCount is the exact import of credited #3857, so hosted olean presence is evidenced by credited use."
+}
