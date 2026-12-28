@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact in-place rewrite budget for restoring a fixed-length EthLib XMSS proof from verified spares",
+  "claim": "FrameRepair.repair characterizes when k whole-frame substitutions suffice to restore a claim-set buffer. Suppose there is at least one requested claim and the replacement bank contains a verified entry for each. There must be at least as many slots as distinct requested claims. Then the minimum is the larger of the number of unusable slots and the number of distinct claims missing from the usable slots.",
+  "novelty": "Every changed position is paired with its original entry. The proof bounds absent claims by the projection of the changed positions. Conversely it constructs a repair by retaining necessary representatives, reusing bad positions and sacrificing redundant positions when capacity is tight. A single substitution can discharge both lower bounds. The resulting encoded bytes pass the native checker with all positions preserved and all replacements drawn from the supplied bank.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1448",
+      "relationship": "Gives possible accepted lengths without any initial buffer. Here a fixed original buffer and a finite bank constrain the output."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3808",
+      "relationship": "Studies survival after erasures. This theorem instead characterizes the least in-place rewrite budget including missing coverage and unusable entries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4738",
+      "relationship": "Filters a pool to an admissible subsequence. The new criterion must preserve every slot and minimizes positional changes under a replacement constraint."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5423",
+      "relationship": "Our prior continuation theorem chooses an arbitrary suffix after an incomplete entry. It cannot change any earlier entry. Here the length is fixed and existing positions can be replaced only from a supplied bank."
+    }
+  ],
+  "research_direction": "Fixed-capacity restoration of serialized native aggregate buffers",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean",
+        "title": "EthLib.Cryptography.Proofs.Xmss.ClaimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "The public EthLib source at the policy pin predates this submission.",
+        "relationship": "Uses the native byte encoder and checker. The codec round trip follows the private upstream proof and deduplication helpers are reused from #5423. The constructive positional repair and matching cost bounds are new here."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation with related open and adjudicated submissions. Citations identify nearby work from that review. No general priority claim is intended."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-frame-repair.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-frame-repair.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed this theorem and Lean proof for metaremover. Local Lean checks used selected pinned declarations with an equivalent decoder termination proof. Full imports require hosted verification."
+  },
+  "limitations": "Inputs are lists of complete frames. This is an existence criterion with reusable spares and a fixed signature predicate. It allows no insertion, deletion or reordering. The objective counts changed frames, regardless of how many bytes differ inside each."
+}
