@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact reachable-state frontier of pinned leanXMSS signer: end record/memory pairs iff release conditions, memory four-form law (formal)",
+  "claim": "XmssSignerReachable.xmss_signer_reachable_state_frontier. For the pinned EthLib leanXMSS signer (XmssSigner: persisted record plus optional memory counter; steps XmssSignerStep persist/sign/crash/restart; runs XmssSignerRun), the reachable end states are classified exactly, with no extra hypothesis: XmssSignerRun s L t holds iff L is strictly increasing, satisfies the first-leaf condition (memory counter or at/above the initial record) and the record-gap condition (a jump of more than one lands at/above the initial record), avoids the top leaf, the end record is at/above the initial record and strictly above every released leaf, and the end memory has one of four forms: crashed (none); one past the last released leaf; a restart value between the initial and final records and above every released leaf; or, when nothing was released, the untouched initial memory. The empty-release reading is the same law at L = []: record only forward, memory crashed, untouched, or a restart value in the record window. Hence a signer snapshot or backup taken after releasing L is attainable iff it has one of these forms; in particular memory can never sit strictly between last+1 and the initial record.",
+  "novelty": "Nearest neighbours classify different objects of the same signer: which leaf sequences are releasable (existential end state), the minimum counter reloads for a fixed release log and endpoint states, rollback safety, and step-by-step classification. None states which (record, memory) end-state pairs a run releasing a prescribed list can reach. The new step is the joint necessity invariant tracking the four memory forms through persist/crash/restart/sign, plus sufficiency by a controlled schedule (record at most max(initial record, last+1), memory one past the last leaf) followed by persist/crash/restart adjustment to every admitted end state, giving the exact forbidden memory window between last+1 and the initial record.",
+  "prior_art": [
+    {
+      "reference": "Exact leanXMSS signer gap frontier: releasable leaf sequences iff increasing, first-leaf and record-gap conditions (closed PR 4784)",
+      "relationship": "Classifies the released sequence with an existential end state. Here the end state itself: exact reachable (record, memory) pairs for a prescribed release list, including the four memory forms and the empty-release reading."
+    },
+    {
+      "reference": "Exact minimum counter reloads for a fixed EthLib XMSS release log and endpoint states (closed PR 3754)",
+      "relationship": "Optimizes reload count between given endpoints. Here attainability of endpoints: which end states exist at all for a given start and release list, with no cost quantity."
+    },
+    {
+      "reference": "EthLib leanXMSS signer rollback is safe exactly above every non-maximal released leaf (closed PR 3889)",
+      "relationship": "Safety of rolling the record back after release. Here the forward reachable-state set of the pinned step relation, before any rollback."
+    },
+    {
+      "reference": "EthLib leanXMSS signer-step classification exact: every step is persist, covered sign, crash or restart (closed PR 3203)",
+      "relationship": "Single-step taxonomy. Here the multi-step reachable-state frontier: joint record/memory classification over arbitrary runs and release lists."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-signer-reachable-state-frontier.json",
+    "reproduce": "Run pnp check research/submissions/xmss-signer-reachable-state-frontier.json --lean under Policy v7. Select XmssSignerReachable.xmss_signer_reachable_state_frontier; its conjuncts are the reachable end-state iff for a prescribed release list and the empty-release reading. Verified locally with Lean 4.36.0 in assembled verifier form (import Init plus the imports field plus source extracted from the artifact): exit 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "limitations": "The classification is for the pinned single-signer step relation: one persisted record, one optional memory counter, atomic persist/sign/crash/restart steps. Concurrent instances sharing a key, storage failures beyond the crash step, and the cost (steps or reloads) of reaching an admitted end state are not treated; no security claim about leaf reuse beyond the pinned model is made.",
+  "research_direction": "Stateful XMSS signer semantics: exact reachable end states of the pinned EthLib signer, snapshot and backup attainability",
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization of the exact reachable-state frontier of the pinned leanXMSS signer: necessity invariant tracking the four end-memory forms through the pinned step relation, controlled attainability schedule with record bound max(initial record, last+1), persist/crash/restart end-state adjustment, and the empty-release reading."
+  },
+  "provenance": {
+    "mode": "integration",
+    "discovery_basis": "Searched post-quantum-signatures open/closed PRs via GitHub issue search (2026-12-29) for XmssSignerRun reachable end state record memory (only minimum-reloads PR 3754 and a security PR), signer reachable state frontier (no signer-state classification), XmssSignerRun final state classification (0), xmss_signer_reachable_state_frontier (0), reachable end state signer memory trichotomy (0). Credited slugs in local state contain no reachable-state entry; frontier.json has no reachable-state entry. Search is not exhaustive.",
+    "sources": [
+      {
+        "authors": [
+          "ethereum"
+        ],
+        "title": "EthLib Proofs.Xmss.Leaves: the leanXMSS signer and its runs",
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Leaves.lean",
+        "priority_evidence": "Pinned EthLib source at the Policy v7 commit; the signer, its steps and its runs are defined there.",
+        "relationship": "Defines XmssSigner, XmssSignerStep and XmssSignerRun, the pinned signer transition system whose reachable end states are classified here."
+      },
+      {
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "priority_evidence": "Classical background; no priority claimed for XMSS.",
+        "relationship": "Background on hash-based signatures and one-time leaf reuse, the hazard the persisted record defends against."
+      }
+    ]
+  }
+}
