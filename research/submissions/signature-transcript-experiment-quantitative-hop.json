@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Quantitative game-hopping bound eps_k + q * eps_s + eps_v for VCVio SignatureAlg transcript experiments",
+  "claim": "For any two VCVio SignatureAlg implementations A and B over a stateful ambient oracle interpretation so (VCVio.CryptoFoundations.SignatureAlg.TranscriptCongr, zero candidate-defined symbols in the public statement) and any reachable invariant I pk sk s preserved by allowed ambient steps and B's signing algorithm, if A's key generation, signing, and verification are within eps_k, eps_s, and eps_v of B's in measureETVDist respectively, then against any adversary making at most q signing queries: (1) the measureETVDist between A's and B's unforgeableTranscriptExperiment outputs is at most eps_k + q * eps_s + eps_v; and (2) for every event ev, its probability under A is at most its probability under B plus eps_k + q * eps_s + eps_v.",
+  "novelty": "Upstream VCVio.CryptoFoundations.SignatureAlg.TranscriptCongr proves only exact measure equality (eps_k = eps_s = eps_v = 0). We generalize it to a quantitative adaptive hybrid/game-hopping inequality in measureETVDist valid for arbitrary subprobability measures and invariant-scoped stage comparisons.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/de1c84d6/VCVio/CryptoFoundations/SignatureAlg/TranscriptCongr.lean",
+      "relationship": "Upstream proves exact measure congruence when keygen, sign, and verify agree identically; this result generalizes it to quantitative event-distance bounds eps_k + q * eps_s + eps_v."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/common/Common/Signature.lean",
+      "relationship": "Instantiates signature unforgeability experiments over stateful oracle interpretations for post-quantum schemes."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2004/331",
+      "relationship": "Bellare-Rogaway game-playing framework; hybrid composition bounds total advantage loss linearly across q adaptive signing oracle calls."
+    }
+  ],
+  "research_direction": "Quantitative compositional game-hopping bounds for post-quantum signature unforgeability experiments in VCVio.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/de1c84d6/VCVio/CryptoFoundations/SignatureAlg/TranscriptCongr.lean",
+        "title": "VCVio TranscriptCongr.lean",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Proves exact unforgeableTranscriptExperiment measure congruence under reachable invariants.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Formal inspection of VCVio.CryptoFoundations.SignatureAlg.TranscriptCongr showed only exact equality congruence (eps = 0), with no quantitative event-distance hybrid theorem for SignatureAlg.unforgeableTranscriptExperiment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/signature-transcript-experiment-quantitative-hop.json",
+    "reproduce": "open-agent check research/submissions/signature-transcript-experiment-quantitative-hop.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4a07Ab8c3aC2422b0C9d2b05ec9a73A66e206F72",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves a bind closure lemma for measureETVDist (via measureETVDist_bind_bind_le_add_lintegral) and generalizes SignatureAlg.unforgeableTranscriptExperiment congruence to the quantitative invariant-scoped adaptive hybrid bound eps_k + q * eps_s + eps_v in both measureETVDist and event probability, with zero candidate-defined symbols in the public statement."
+  },
+  "limitations": "States the one-sided inequality for a fixed event (apply with A and B swapped for the two-sided bound) and assumes a uniform per-signing error eps_s."
+}
