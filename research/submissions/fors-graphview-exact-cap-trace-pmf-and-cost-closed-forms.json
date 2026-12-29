@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact cap-trace PMF equivalence, abort-prefix witness, and closed-form tree costs for FORS GraphView",
+  "claim": "For pinned leanSPHINCS (FORS.GraphView.Cost, zero candidate-defined symbols in the public statement), any SourceCostSpec computation, budget, and stateless ProbComp oracle implementation: (1) treeOpenCost + forsHeight + 2 = 3 * 2^forsHeight exactly; (2) treePathCost lay + min (keptHeight lay) (layerHeight lay) + 258 = 258 * 2^(min ...) + (layerHeight lay - min ...); (3) every capped trace output (including aborted none runs) has traceCost <= budget; (4) the exact PMF mass of every (some v, entries) output under cap equals the uncapped trace mass if traceCost entries <= budget and 0 otherwise; (5) every aborted (none, entries) run has a realizable uncapped extension whose traceCost strictly exceeds budget; and (6) trace obeys exact monadic bind homomorphism.",
+  "novelty": "Upstream FORS.GraphView.Cost defines HiddenCost.cap, trace, treeOpenCost, and treePathCost without closed-form geometric sums, exact PMF preservation of within-budget runs, or the exceeding-extension characterization of aborted runs; Scan.lean and FixedRun.lean only prove one-way support inclusions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/GraphView/Cost.lean",
+      "relationship": "Defines HiddenCost.cap, trace, traceCost, treeOpenCost, and treePathCost without proving closed forms or exact cap-trace PMF equivalence."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/ScanSigner/Scan.lean",
+      "relationship": "Proves one-way costRunH_cap_cost_le for seed-free runs only; does not prove exact PMF equality, abort-extension existence, or general stateless ProbComp oracle equivalence."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/055",
+      "relationship": "leanSPHINCS/leanVM post-quantum signature framework."
+    }
+  ],
+  "research_direction": "Exact weighted-budget oracle semantics and closed-form signing cost bounds for FORS/leanSPHINCS GraphView reductions.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/GraphView/Cost.lean",
+        "title": "leanVM FORS/GraphView/Cost.lean",
+        "authors": [
+          "leanEthereum Contributors"
+        ],
+        "relationship": "Defines SourceCostSpec, cap, trace, treeOpenCost, and treePathCost.",
+        "priority_evidence": "Pinned LeanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Direct inspection of FORS/GraphView/Cost.lean and Scan.lean showed missing closed-form geometric sums for treeOpenCost/treePathCost and missing exact PMF equivalence and abort-extension semantics for HiddenCost.cap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-graphview-exact-cap-trace-pmf-and-cost-closed-forms.json",
+    "reproduce": "open-agent check research/submissions/fors-graphview-exact-cap-trace-pmf-and-cost-closed-forms.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdFe22784E10dD65Abd40F4f82C619D360bff5467",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves exact geometric-series identities for treeOpenCost and treePathCost, exact cap-trace PMF mass equality for every completed run, universal capped traceCost bound, exceeding-extension witness for every aborted run, and monadic trace bind homomorphism."
+  },
+  "limitations": "Applies to stateless ProbComp query implementations over SourceCostSpec; does not cover stateful lazy-table implementations."
+}
