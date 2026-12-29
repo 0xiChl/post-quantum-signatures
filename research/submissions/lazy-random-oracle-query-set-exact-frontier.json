@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Lazy random-oracle query-set exact frontier: final-cache law equal for all caches iff same queried points",
+  "claim": "One theorem, Contribution.lazy_random_oracle_query_set_exact_frontier, over the pinned VCVio lazy random oracle (OracleSpec.randomOracle, OracleSpec.queryAll, QueryCache, VCVio de1c84d6), the ROM layer in which hash-based signature verification and Fiat-Shamir signing query the hash oracle: two query lists induce the same final-cache distribution for every starting cache and every Bool continuation iff the lists contain exactly the same points, so order and multiplicity of hash queries are irrelevant and the queried set is the exact invariant.",
+  "novelty": "Upstream VCVio Commute proves only that permuting a query list preserves the final-cache distribution (evalDist_simulateQ_queryAll_run_bind_of_perm) and that single queries commute with computations. It does not prove that duplicates can be dropped, nor any necessity direction. This result closes the frontier exactly: equality for all caches and Bool continuations holds iff the two lists have the same elements, so the queried set, not the list, permutation class, or multiplicity profile, is the complete invariant of a batch of lazy-ROM hash queries as arises in SPHINCS-/XMSS-style verification schedules.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/Commute.lean",
+      "relationship": "Proves query/query and query/computation commutation and permutation invariance of queryAll final-cache distributions; no duplicate elimination and no necessity direction."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/Basic.lean",
+      "relationship": "Defines the lazy random oracle as uniform sampling with caching and its run equation used for the cache-occupancy witness."
+    }
+  ],
+  "research_direction": "Exact queried-set frontier for lazy random-oracle hash-query batches.",
+  "provenance": {
+    "discovery_basis": "Read VCVio OracleComp/QueryTracking/RandomOracle/Commute at Policy v7 pin de1c84d6 (VCVio prefix in post-quantum-signatures-config/.open-math/open-policy.json libraries): permutation invariance only, no converse. GitHub PR search on MuncleUscles/post-quantum-signatures (2026-12-28, connector API): queryAll 0 hits, evalDist_simulateQ_queryAll_run_bind_of_perm 0, fst_map_run_list_mapM_of_fresh 0; neighbouring families checked and avoided as occupied: SigningHazard 5, LabelledPath 1, leastPre 2, CanonicalEncoding 3, HashChain 12, ComplementaryChecksum 7, RadixEncoding 5, WeightedCap 1, AdaptivePrefix 1. Local proofs/spec slugs: no query-set entry. Limits: search-API title/body matching, not every PR body read in full.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision; upstream proves only the permutation direction.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/Commute.lean",
+        "relationship": "Commutation and permutation-invariance lemmas used for sufficiency; exact set iff proved here.",
+        "title": "VCVio.OracleComp.QueryTracking.RandomOracle.Commute at the pinned Policy v7 commit"
+      },
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/Basic.lean",
+        "relationship": "Lazy random oracle definition and run equation used for the necessity witness.",
+        "title": "VCVio.OracleComp.QueryTracking.RandomOracle.Basic at the pinned Policy v7 commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lazy-random-oracle-query-set-exact-frontier.json",
+    "reproduce": "Verified locally on 2026-12-28 with Lean 4.36.0 and VCVio at de1c84d6a948a3f7f6b379d94dd4358904188b34: lake env lean --trust=0 on the proof file (single listed import + namespace Contribution source, no import lines inside the namespace source) exited 0, and #print axioms Contribution.lazy_random_oracle_query_set_exact_frontier reports exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I read the pinned VCVio RandomOracle/Commute module, which proves permutation invariance of queryAll final-cache distributions but no converse and no duplicate elimination, checked GitHub PR search for queryAll and evalDist_simulateQ_queryAll_run_bind_of_perm (0 hits each) and neighbouring families (SigningHazard, LabelledPath, OrderedResolver, CanonicalEncoding, HashChain, ComplementaryChecksum, RadixEncoding all occupied), then proved the exact set characterization: dedup invariance via query/computation commutation plus cache-hit elimination, permutation invariance for the reverse direction, and a cache-occupancy Bool continuation from the empty cache for necessity."
+  },
+  "limitations": "This is about the pinned VCVio lazy random oracle on a function spec D ->o R with decidable D and sampleable R, final-cache distributions observed through Bool continuations, exactly as stated; it does not bound query counts, collision probabilities, or any sig_bytes/verifier_hashes/eip7623 totals, and says nothing about programmed or quantum oracles."
+}
