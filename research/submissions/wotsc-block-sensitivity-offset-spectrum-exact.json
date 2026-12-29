@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact block-sensitivity offset spectrum of pinned leanXMSS/leanSPHINCS WOTS+C acceptance: every deficit and excess (formal)",
+  "claim": "BlockSensitivitySpectrum.result (Lean 4.36.0, imports Statement.LeanXmss, Statement.LeanSphincs, Mathlib.Tactic.NormNum, Mathlib.Tactic.Ring; dependencies []) closes the full block-sensitivity offset spectrum of the pinned WOTS+C acceptance verdicts (64 chains, digits 0..3). A block is sensitive below target with deficit d>0 exactly when its total headroom sum_{i in B}(3-x_i) is at least d, and above target with excess e>0 exactly when its digit total is at least e (characterisation of credited #3139). For leanXMSS (target sum 133): at every deficit 1<=d<=133 the greatest possible number of pairwise disjoint sensitive blocks, over all words at that deficit, is exactly min((59+d)/d, 64/((d+2)/3)), and at every excess 1<=e<=59 it is exactly min((133+e)/e, 64/((e+2)/3)); both the upper bound for every word and family and an attaining word and family are proved. For leanSPHINCS (target sum 128): at every deficit 1<=d<=128 the exact maximum is min((64+d)/d, 64/((d+2)/3)) and at every excess 1<=e<=64 it is min((128+e)/e, 64/((e+2)/3)). The first term is the rationing bound (total headroom resp. digit total over the offset); the second is the chain bound (a sensitive block needs at least ceil(offset/3) chains). First values: leanXMSS deficits 60,30,20,15,12,... excesses 64,64,45,32,27,...; leanSPHINCS deficits 64,33,22,17,13,... excesses 64,64,43,32,26,... . Attainment is by k blocks of ceil(offset/3) chains in threshold profile carrying block total offset plus a threshold allocation of the remaining total, the rest placed on the remaining chains; no case split on the offset. 5-tuple context: this is a verdict-complexity law of the pinned encodings, not a new parameter set; the pinned leanSPHINCS instance is 7740-byte signatures, 515 verifier permutations, EIP-7623 gas 309600, q_s=1182000000, plain k-tree FORS predicate (quoted from credited records); leanXMSS signatures are 1556 bytes.",
+  "novelty": "Credited #3139 (leanxmss-block-sensitivity-ceiling-spectrum) proved the sensitive-block characterisation and exact ceilings only at leanXMSS deficits/excesses 1,2,3 (60/30/20 and 64/64/45), stating in its limitations that matching attainments at every larger offset are not claimed; it does not treat leanSPHINCS. This record proves the exact maximum at every offset at both pinned layers, identifying the two competing bounds (rationing vs chain count) and attaining the minimum of the two uniformly in the offset. Fresh scan 2026-12-28: research 7995f8fb, 1765 credited slugs, block-sensitivity appears only in #3139's slug; 305 open PRs, no open block-sensitivity PR (the one open sensitivity hit is FORS+C exactly-one-zero Boolean complexity, a different measure); no open webski101 signatures PR.",
+  "limitations": "Block sensitivity of the digit-sum verdict only: no decision-tree depth, randomized query bound, concrete-scheme security bound, or digest-preimage statement. The sensitive-block characterisation itself is credited #3139's; the root theorem states the spectrum in headroom/digit-total block form, which is that characterisation. Codewords (offset 0, block sensitivity 64) are credited #3139 and not restated. Exactly the two pinned layers (64 chains, digit cap 3, targets 133 and 128); other chain counts, caps and targets are not classified, although the proof is uniform in the offset.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3139",
+      "relationship": "Credited leanXMSS block-sensitivity ceiling spectrum: sensitive-block characterisation (headroom/digit-total thresholds), rationing bounds, exact ceilings at deficits/excesses 1,2,3 and codewords; its limitations leave matching attainments at larger offsets unclaimed and do not treat leanSPHINCS. This record closes that gap at every offset at both layers, with dependencies [] (no bundle imported)."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned leanXMSS Encoding/ChainIndex/targetSum 133 used in the root statement."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned leanSPHINCS Encoding/ChainIndex/targetSum 128 used in the root statement."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean",
+      "relationship": "HashSig.digitSum and WinternitzDigit used in the root statement."
+    }
+  ],
+  "research_direction": "Verdict complexity of pinned WOTS+C acceptance: exact block-sensitivity spectrum at every offset, both pinned layers",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Gap in the limitations of credited #3139 (matching attainments at larger offsets not claimed; leanSPHINCS untreated), found by scanning credited limitations on 2026-12-28 against 1765 credited slugs and 305 open PRs. Formula verified independently in Python for every offset at both layers (construction check: k blocks of ceil(offset/3) chains, threshold allocation, exact totals) before formalization.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3139",
+        "title": "Exact block-sensitivity ceiling spectrum of pinned leanXMSS WOTS+C acceptance",
+        "authors": [
+          "verlianmr"
+        ],
+        "relationship": "Names the gap closed here and provides the sensitive-block characterisation used to read the headroom/digit-total block form as block sensitivity.",
+        "priority_evidence": "Credited on the research branch as leanxmss-block-sensitivity-ceiling-spectrum (PR #3139 merged)."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-block-sensitivity-offset-spectrum-exact.json",
+    "reproduce": "pnp format both JSON files, then pnp check research/submissions/wotsc-block-sensitivity-offset-spectrum-exact.json; hosted Lean verification runs pinned Policy v7 on the signed claim. Locally checked Lean 4.36.0 against pinned Statement modules (see attempt log): warningAsError exit 0, axioms propext/Classical.choice/Quot.sound only, reachable-constants audit zero private/eq/splitter, no self-defined constants in root statement, six isolated checkers on serialized export."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A",
+    "contributions": "Agent-authored (Muse Spark, Muse harness) under the direction of the account owner: credited-limitations gap scan, spectrum formula and Python verification at every offset, Lean proof, local verification and submission record. No credited dependency is reused; dependencies [].",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    }
+  }
+}
