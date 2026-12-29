@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Logged ROM fresh-query charge exact frontier: expectation splits per key, budget tight iff no slack",
+  "claim": "One theorem, Contribution.expectedFreshQueryCharge_exact_frontier, over the pinned VCVio logged random-oracle run (OracleComp.randomOracleLoggedRun, freshKeysOfLog and expectedFreshQueryCharge at VCVio de1c84d6): for a finite hash-key type D, an interleaved private-sampling/hash-query program oa and finite per-key error weights, the expected distinct-query charge of the actual cached run -- each distinct hash key charged once however often it is queried -- decomposes exactly as the sum over keys of error t times the probability that t appears in the run's ordered hash-query log. Consequently a per-key budget bound sum error t * q t, for budgets q t <= 1 dominating the true query probabilities, is attained if and only if every key with positive weight is queried with probability exactly q t: no slack anywhere else can compensate, and a key that is never queried may carry an arbitrary budget for free.",
+  "novelty": "Upstream VCVio LoggedRun defines randomOracleLoggedRun, freshKeysOfLog, freshQueryCharge and expectedFreshQueryCharge and proves the bind/handoff equations and that forgetting the log recovers the ROM execution; ExpectedFreshQuery and ExpectedFreshQueryInfinite only bound bad-event probabilities by this expectation. Neither evaluates the expectation nor says when a per-key budget bound on it is tight. This result closes both: the expectation is exactly the weight-times-query-probability sum over keys, and such a budget bound is attained iff every positively weighted key meets its budget exactly, so distinct-query charging in the ROM has no hidden cross-key subsidy. GitHub search on the track for LoggedRun, expectedFreshQueryCharge, freshQueryCharge, freshKeysOfLog, randomOracleLoggedRun and tableFreshKeys returned 0 hits each.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/LoggedRun.lean",
+      "relationship": "Defines randomOracleLoggedRun, freshKeysOfLog, freshQueryCharge and expectedFreshQueryCharge, proves bind/handoff and log-forgetting projection; no evaluation of the expected charge and no tightness criterion."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/ExpectedFreshQuery.lean",
+      "relationship": "Bounds bad-event probabilities by expectedFreshQueryCharge (prEvent_interleavedFreshBad_le_expectedCharge and relatives); the expectation itself is left unevaluated, which is the gap closed here."
+    }
+  ],
+  "research_direction": "Exact per-key decomposition and budget-tightness frontier for expected distinct-query charge in the logged ROM run.",
+  "provenance": {
+    "discovery_basis": "Read VCVio OracleComp/QueryTracking/RandomOracle/LoggedRun at Policy v7 pin de1c84d6 (VCVio prefix in post-quantum-signatures-config/.open-math/open-policy.json libraries; LoggedRun is in the VCVio umbrella import list and every upstream name used -- expectedFreshQueryCharge, randomOracleLoggedRun, freshKeysOfLog -- is defined in that single module, so no name is pulled from outside the imported module): definitions and handoff equations only, no evaluation of the expected distinct-query charge. GitHub PR search on MuncleUscles/post-quantum-signatures (2026-12-29, connector API): LoggedRun 0 hits, expectedFreshQueryCharge 0, freshQueryCharge 0, freshKeysOfLog 0, randomOracleLoggedRun 0, tableFreshKeys 0; neighbouring families checked and avoided as occupied: Wire canonical-encoding freshness (#2768), HashChain antichain (#4976), PRF hidden-bit (#4301/#4520), query-log consistency/recheck (#3932/#5191), birthday/log-cache collision, guardQueryBudget, expectedSimulatedQueryCount, one-way/trapdoor frontiers. Local proofs/spec slugs: no loggedrun or fresh-charge entry. Limits: search-API title/body matching, not every PR body read in full. Before signing, confirm VCVio.OracleComp.QueryTracking.RandomOracle.LoggedRun is in the pinned verifier bundle and re-measure estStmt with the current pnp tools.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision; upstream defines the logged run and expected charge but does not evaluate the expectation.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/LoggedRun.lean",
+        "relationship": "Logged cached ROM run, distinct fresh keys and expected distinct-query charge used in the statement; exact decomposition and budget-tightness iff proved here.",
+        "title": "VCVio.OracleComp.QueryTracking.RandomOracle.LoggedRun at the pinned Policy v7 commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/loggedrun-fresh-charge-exact-frontier.json",
+    "reproduce": "Verified locally on 2026-12-29 with Lean 4.36.0 and VCVio at de1c84d6a948a3f7f6b379d94dd4358904188b34: lake env lean --trust=0 on the proof file (single listed import + namespace Contribution source, no import lines inside the namespace source) exited 0, and #print axioms Contribution.expectedFreshQueryCharge_exact_frontier reports exactly [propext, Classical.choice, Quot.sound]. estStmt to be re-measured with pnp check (PNP_TOOLS pnp-tools-da044c0f-git) before signing; statement is a single conjunction over one imported module with no self definitions in the root statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I read the pinned VCVio LoggedRun module, which defines the logged cached run, its distinct fresh keys and the expected distinct-query charge, and the ExpectedFreshQuery bounds that charge bad events against that expectation, but nowhere evaluates the expectation itself. I checked GitHub PR search on the track for LoggedRun, expectedFreshQueryCharge, freshQueryCharge, freshKeysOfLog, randomOracleLoggedRun and tableFreshKeys (0 hits each) and local spec/proof slugs (no loggedrun/fresh-charge entry), then proved the exact per-key decomposition by writing the distinct-key charge as a finite sum of key indicators and integrating termwise, and the tightness frontier by splitting the sum at any key whose budget has slack and using finiteness of the weights to keep the strict inequality strict in ENNReal."
+  },
+  "limitations": "This is about the pinned VCVio logged run exactly as stated: finite key type D with decidable equality, sampleable answer types, empty initial cache, and finite error weights (an infinite weight would let one key absorb all slack, which is why finiteness is a hypothesis of the tightness iff). Budgets q are probabilities (q t <= 1) dominating the true query probabilities. It evaluates the expected distinct-query charge only; it does not bound any bad-event probability, collision probability, or signature byte/hash total, and says nothing about quantum oracles or a nonempty initial cache."
+}
