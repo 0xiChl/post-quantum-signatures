@@ -1,0 +1,42 @@
+{
+  "attribution": {
+    "contributions": "Statement and Lean proof: exact product frontier for random-oracle cache collisions, adaptive upper bound, fresh-query attainment, and collision-exposing experiment bound.",
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "claim": "Contribution.rom_cache_collision_exact_product_frontier: for the pinned EthLib random-oracle cache (Collision, romImpl, experimentWith), from any collision-free cache with n entries every adaptive computation with at most q oracle queries ends colliding with probability at most 1 - prod_{j<q} (1 - (n+j)/N), N the number of answers; querying q fresh distinct inputs from the empty cache attains 1 - prod_{j<q} (1 - j/N) exactly; and every collision-exposing experiment with query budget q wins with probability at most the same product bound, improving the q(q-1)/(2N) charge and saturating at 1 once q > N.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rom-cache-collision-exact-product-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/rom-cache-collision-exact-product-frontier.json --lean against Lean 4.36.0 with the pinned EthLib/VCVio stack; theorem Contribution.rom_cache_collision_exact_product_frontier."
+  },
+  "kind": "lemma",
+  "limitations": "Classical lazy random oracle with uniform answers on a finite answer type; the starting cache must be collision-free with finite entry count n, and attainment needs q distinct fresh inputs. No QROM statement, no concrete hash instantiation, and no bound for experiments whose wins do not expose a cache collision.",
+  "novelty": "Credited prefilled-cache birthday work states in limitations that it gives the union-bound form sum_{j<q} (n+j)/N, not the exact product formula, sharp only at q=1; the credited EthLib experiment bound charges q(q-1)/(2N) and is not shown tight. This closes that gap: survival multiplies by exactly 1-m/N at each cache-growing step and by 1 otherwise, so adaptivity, repeats and private coins cannot beat the product, fresh distinct queries attain it, and the bound saturates at 1 in the regime q>N where the union bound is vacuous.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4719",
+      "relationship": "Prefilled ROM cache birthday bound in union-bound form; limitations state the exact product formula is not given, which this result closes."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Limitations mining of credited #4719 (union-bound form, not the exact product formula for fresh distinct queries), 2026-12-28 autonomy funnel with closed/open double-search and closest full-text read.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4719",
+        "title": "Prefilled ROM cache birthday bound: qk/C honest-prefill term, collision dichotomy",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "Union-bound birthday form whose limitations name the exact product formula as not given.",
+        "priority_evidence": "Limitations mining: exact product formula not given, sharp only at q=1; gh closed/open search 2026-12-28 found no exact adaptive product optimum record."
+      }
+    ],
+    "mode": "extension"
+  },
+  "research_direction": "Classical ROM unforgeability query bounds for hash-based signatures: exact collision pricing of the lazy random-oracle cache that extraction arguments consume.",
+  "schema_version": 3,
+  "title": "ROM cache collision exact product frontier: adaptive q-query collision probability at most 1-prod(1-(n+j)/N), attained by fresh distinct queries (formal)"
+}
