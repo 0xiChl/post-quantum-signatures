@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact leanSPHINCS FORS opening path frontier: distinct siblings per level for 2^k leaves, sharp at every k and level (formal)",
+  "claim": "Contribution.result is the exact per-level frontier for the deduplicated authentication-path storage of a batch of FORS openings in one pinned leanSPHINCS tree, stated in the root over Sphincs.ForsLeafIndex with k at most Sphincs.forsTreeHeight equal to 10 and level z below 10. The pinned signer reads the path node (leaf >>> z) ^^^ 1 at level z of a leaf opening, so a leaf set S uses at level z the number of distinct sibling indices (s >>> z) ^^^ 1 attained by leaves s in S: exactly the sibling digests at that level a batch verifier or store must keep once per distinct node when the same FORS tree is opened at many leaves. For every k at most 10, every level z below 10 and every leaf set S of exactly 2^k leaves, the distinct sibling count at level z satisfies the fiber bound 2^k at most 2^z times the count, equivalently the count is at least the ceiling of 2^k / 2^z, and the cap bound: the count is at most min (2^k) (2^(10 - z)). Both bounds are sharp at every k and every level: some leaf set of 2^k leaves attains the floor max 1 (2^k / 2^z) distinct siblings at level z, and some leaf set of 2^k leaves attains the cap min (2^k) (2^(10 - z)). The cap is per level: distinct siblings number at most the leaves and at most the 2^(10 - z) sibling slots, since the quotient s / 2^z is below 2^(10 - z) and flipping its low bit stays below that even bound. The fiber bound is the obstruction: one sibling node at level z serves at most 2^z leaves, exactly those in the opposite half-block with a fixed quotient s / 2^z, counted fiberwise with the remainder s mod 2^z as the fiber coordinate. The two extremal families attain their bound at every level simultaneously, in opposite regimes: the aligned block of the first 2^k leaves attains the floor at all 10 levels, its sibling indices at level z below k filling the range below 2^(k - z) and collapsing to the single index 1 at levels z at least k; the transversal of leaves whose top k bits run over all values with low bits zero attains the cap at all 10 levels, its sibling indices all distinct at levels z at most 10 - k and filling every sibling slot at higher levels. Summing the per-level frontier over the 10 levels, a batch of 32 openings in one FORS tree at k equal to 5 needs between 67 and 222 distinct sibling digests in total, against 320 sibling slots before deduplication, and both totals occur. The numbers are forced by the pinned shape: forsTreeHeight 10 gives the 10 levels and the slot counts 2^(10 - z), and the sibling index formula of the pinned opening gives the fiber size 2^z.",
+  "novelty": "Neighbours: the FORS shared-opening gap frontier counts sibling digests shared by exactly two openings of one tree and its forest total, never 263 with second maximum 262; here a batch of 2^k leaves in one tree, the exact minimum and maximum distinct sibling count at every level, attained at every k and level, with extremal families attaining all levels simultaneously. The EthLib two-leaf multiproof helpers record counts the minimal helper set for two leaves of a generic EthLib tree by lowest common ancestor level; here the node set is the union of the individual pinned FORS opening paths, not a minimal multiproof helper set, for 2^k leaves at the pinned height 10, with extremal families. Multiproof helper disjointness and merge records price savings when merging helper sets; here no merge algorithm, the exact per-level storage frontier of the union itself. The PORS dyadic-block and distinct-parent laws are distributions of block and parent counts for a uniform revealed subset of a generic tree; here deterministic extremal bounds per level for the pinned leanSPHINCS sibling index formula, with the fiber bound 2^z per sibling node. The FORS heap-index ancestor law classifies children and ancestors in the global node numbering; here distinct sibling indices per level over a leaf set. Shared authentication siblings of two hypertree indices is a two-index spectrum in the hypertree; here one FORS tree, 2^k leaves, both extremes. Duplication checked against the research/submissions index (1753 records, rechecked 28 Dec 2026 after the hypertree shared-sibling and FORS covering-saturation merges) and 200 open PR titles for FORS opening path union, batch opening storage, multiproof, shared opening and sibling phrasing; no record states this frontier.",
+  "prior_art": [
+    {
+      "reference": "FIPS 205, Stateless Hash-Based Digital Signature Standard, FORS few-time signature and authentication paths; leanSPHINCS Statement.LeanSphincs Sphincs.ForsLeafIndex and Sphincs.forsTreeHeight",
+      "relationship": "Source of the pinned shape: 24 FORS trees of height 10, each opening carrying one sibling digest per level, the sibling at level z read at index (leaf >>> z) ^^^ 1. Here the distinct sibling nodes of a batch of 2^k openings in one tree are bounded exactly."
+    },
+    {
+      "reference": "post-quantum-signatures leansphincs-fors-shared-opening-gap-frontier: per-tree never 10, forest total never 263, second maximum 262 sharp",
+      "relationship": "Two openings sharing sibling digests. This record is the batch frontier: 2^k leaves in one tree, exact minimum and maximum union of all opening paths, both attained at every k."
+    },
+    {
+      "reference": "post-quantum-signatures leansphincs-hypertree-authpath-shared-sibling-exact-frontier (PR #5406, merged 28 Dec 2026): shared authentication siblings of two hypertree indices, spectrum 0..26",
+      "relationship": "Two hypertree indices and the positions where their signatures read the same sibling. This record is one FORS tree opened at 2^k leaves: the size of the union of all opening paths per level, minimum and maximum, not a two-index sharing spectrum."
+    },
+    {
+      "reference": "post-quantum-signatures fors-covering-saturation-exact-maximum (PR #5357, merged 28 Dec 2026): digests coverable by an entry budget",
+      "relationship": "Covering digests with a budget of entries across k coordinates. This record is authentication-path storage of a leaf batch in one tree, a different node set with per-level fiber and slot bounds."
+    },
+    {
+      "reference": "post-quantum-signatures ethlib-two-leaf-multiproof-helpers-exact: h + l - 2 helpers by LCA level for two leaves",
+      "relationship": "Minimal multiproof helper set for two leaves of a generic tree. This record counts the union of the pinned FORS opening paths themselves for 2^k leaves, a different node set, at height 10 with extremal families."
+    }
+  ],
+  "research_direction": "Hash-based few-time signature opening structure: exact deduplicated authentication-path storage for batches of FORS openings at the deployed leanSPHINCS shape",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines FORS trees and authentication paths in hash-based signatures.",
+        "priority_evidence": "FIPS 205 FORS sections; pinned leanSPHINCS Statement.LeanSphincs Sphincs.ForsLeafIndex, Sphincs.forsTreeHeight equal to 10, and the opening path index (leaf >>> z) ^^^ 1 read by the pinned signer."
+      }
+    ],
+    "discovery_basis": "Per-level extremal argument with simultaneous attainment. At level z the distinct sibling indices (s / 2^z) ^^^ 1 over 2^k leaves number at most min (2^k) (2^(10 - z)): at most the leaves, and at most the sibling slots because the quotient s / 2^z is below 2^(10 - z) and flipping its low bit stays below that even bound. They number at least max 1 (2^k / 2^z): each sibling index has fiber at most 2^z leaves, those sharing the quotient s / 2^z, counted by fiberwise card decomposition with the remainder s mod 2^z as the fiber coordinate. The aligned block of the first 2^k leaves attains the floor at every level at once, and the transversal with top k bits varying and low bits zero attains the cap at every level at once, so the per-level frontier is exact at every k at most 10 and every level, and summing over the 10 levels gives for instance 67 to 222 distinct sibling digests for 32 openings. Formalized in Lean 4.36.0 with indicator sums and simp only, no sorry, no native_decide, no credited dependencies, compiled locally with the pinned toolchain against exact stub copies of the upstream definitions. No local definitions reachable from the root."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-fors-opening-path-union-frontier.json",
+    "reproduce": "pnp check research/submissions/leansphincs-fors-opening-path-union-frontier.json --lean; locally compiled with Lean 4.36.0, Statement.LeanSphincs and Mathlib big-operator and bitwise modules, theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5e952cA180d4F90473b87f0BD1e422e800086157",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan, FORS opening path union frontier and extremal families, Lean formalization, and submission record drafting."
+  },
+  "limitations": "Scope is the union of authentication-path sibling nodes for 2^k leaves in a single pinned leanSPHINCS FORS tree of height 10, counted by node identity per level: it does not count leaf secrets, does not price a minimal multiproof helper set, does not model hash computation or scheduling, and says nothing about batches across several trees, leaf counts that are not powers of two, or other tree heights; no hash property is proved."
+}
