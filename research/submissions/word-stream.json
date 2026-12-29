@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Padding-free little-endian UInt64 streaming of native EthLib XMSS aggregate records across word boundaries",
+  "claim": "Words.result reconstructs the initial partial word followed by the exact native data from the emitted UInt64 words and final carry. For n paired entries and p initial bytes below eight, it emits 202n + floor((p+4n)/8) words and retains (p+4n) mod 8 bytes.",
+  "novelty": "The implementation encodes each native record incrementally, flushing only on the eighth byte. It proves the base-256 accumulator fits UInt64 on every flush and unpacking in little-endian order is exact. The carry invariant composes across ragged rows without per-entry padding, including a word that straddles two entries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean#L94-L111",
+      "relationship": "Defines the native ordered serialization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+      "relationship": "The 1620-byte record size explains the four-byte phase change."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3075",
+      "relationship": "Native byte-list codec without a UInt64 accumulator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3719",
+      "relationship": "Single signature field layout rather than an unpadded stream of aggregate records."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3012",
+      "relationship": "Leaf lane gathering addresses a separate input layout without the cross-record carry used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5346",
+      "relationship": "My sidecar recovered original nested inputs. This writer preserves only the native serialized output and its initial partial word."
+    }
+  ],
+  "research_direction": "Implement the ordered record serialization in XMSSProver.claimSet.proveAggregates using complete 64-bit words and a residual byte buffer shared across entries.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean#L94-L111",
+        "relationship": "Defines the native ordered serialization.",
+        "title": "EthLib XMSSProver.claimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1456",
+        "relationship": "The 1620-byte record size explains the four-byte phase change.",
+        "title": "leanXMSS claim-set prover and merge have exact 1620-byte accounting: zip-min truncation, per-occurrence cost, no merge deduplication",
+        "authors": [
+          "ujfbeohmtahl"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3075",
+        "relationship": "Native byte-list codec without a UInt64 accumulator.",
+        "title": "Exact XMSS claim-entry codec frontier: 1620-byte entries, decode iff length multiple, roundtrip",
+        "authors": [
+          "xiaoyu7799"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3012",
+        "relationship": "Leaf lane gathering addresses a separate input layout without the cross-record carry used here.",
+        "title": "Gather leanXMSS leaf bytes directly into Keccak lanes with exact effect preservation",
+        "authors": [
+          "alaminvyn"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared native byte serialization, single-record layout and lane gathering with a continuous little-endian word stream over all paired entries."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/word-stream.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/word-stream.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa developed the word accumulator, little-endian inverse and native streaming and carry proofs."
+  },
+  "limitations": "Functional writer with complete words stored in reverse list order until readout. It starts with fewer than eight unflushed bytes. No hardware store, performance, validity or recovery of discarded rows claim. Native XMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature."
+}
