@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact lookahead for decoding arbitrary EthLib XMSS byte chunks by frame start",
+  "claim": "HaloDecode.window proves that a right lookahead of claimEntrySize minus one bytes is necessary and sufficient for the given chunk decoder to agree with decodeClaimEntries on every byte stream and every chunking. A chunk owns frames whose first byte is local. It skips the bytes consumed by earlier frames, rounds its local extent up to whole frames, and invokes the native decoder on just that slice plus the needed lookahead.",
+  "novelty": "The invariant covers every incoming skip, including skips larger than an entire chunk. The summary retains only the next h raw bytes for lookahead and a function of the next offset for joining results. A cut lemma handles partial final frames so the exact Option result survives malformed lengths as well as valid inputs. A single complete frame with just one byte in the first chunk witnesses necessity for every smaller window.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2858",
+      "relationship": "Addresses concatenated aggregate acceptance. Our statement concerns the exact decoded list or failure and how to compute it locally."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3075",
+      "relationship": "Gives whole-stream length and round-trip laws. This proof establishes an offset-aware recursive decomposition on arbitrary raw chunks and the least sufficient lookahead."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3314",
+      "relationship": "A left-to-right parser carries an incomplete suffix forward. Here a chunk owns the frame starting in it and reads a bounded prefix to the right, with an offset-indexed correctness invariant."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5423",
+      "relationship": "Our earlier proof asks whether any accepting suffix exists within a budget. Here all bytes are given and native decoding must be reproduced exactly."
+    }
+  ],
+  "research_direction": "Chunk-local decoding of arbitrary native XMSS aggregate streams",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean",
+        "title": "EthLib.Cryptography.Proofs.Xmss.ClaimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "The public EthLib source at the policy pin predates this submission.",
+        "relationship": "Uses the pinned recursive decoder and entry size. The cut lemma, offset invariant and exact lower bound are proved against the decoder itself."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation with related open and adjudicated submissions. Citations identify nearby work from that review. No general priority claim is intended."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-halo-decoding.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-halo-decoding.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed this theorem and Lean proof for metaremover. Local Lean checks used selected pinned declarations with an equivalent decoder termination proof. Full imports require hosted verification."
+  },
+  "limitations": "The bound applies to this frame-start ownership rule and local decode algorithm. It measures right lookahead in bytes, excluding output lists and closures. It is neither a global parser memory bound nor a timing claim."
+}
