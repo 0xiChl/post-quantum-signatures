@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact WOTS+C offline-budget frontiers at every budget, one or several checkpoints per chain, pinned leanSPHINCS and leanXMSS: closes a #5253 limitation (formal)",
+  "claim": "SELECTED THEOREM OfflineFrontier.result (Lean 4.36.0, imports Statement.LeanSphincs and Statement.LeanXmss, no dependencies). It closes the limitation credited #5253 names, \"it does not model storing several checkpoints per chain\", and gives the exact frontier at every offline budget B on both pinned WOTS+C layers. Codewords: x : Sphincs.Encoding with Sphincs.TargetSum.Valid x (64 chains, digits at most 3, sum 128) and x : LeanXmss.Encoding with HashSig.digitSum x = LeanXmss.targetSum (sum 133). Before the digest is known the signer walks chain i to position p i, spending budget p = sum of p i offline hash steps. Two online costs: onlineKeep p x = sum of (x i - p i), truncated, where every walked value is kept so a digit at or below p i is free; and online p x, #5253's model with one stored value per chain and restart from the secret when p i > x i (same bodies as #5253's Precomputation.budget and online, for any chain count). For each model and layer the theorem has two conjuncts: every layout p has a valid codeword costing at least F(budget p), and for every B some layout of budget at most B caps every valid codeword at F(B). Since each F is nonincreasing in B, F(B) is exactly the least worst-case online work over layouts of budget at most B. Several checkpoints per chain: leanSPHINCS F = max (min 128 (149-B)) (max (min 85 (170-B)) (min 42 (192-B))); leanXMSS F = max (min 133 (152-B)) (max (min 88 (172-B)) (min 44 (192-B))). One value per chain: leanSPHINCS F = max 64 (min 128 (max (149-B) (min 85 (192-B)))), i.e. 128 up to B = 21, 149-B to 64, 85 to 107, 192-B to 128, and 64 for every B >= 128; leanXMSS F = max 63 (min 133 (max (152-B) (min 88 (191-B)))), i.e. 133 to 19, 152-B to 64, 88 to 103, 191-B to 128, 63 for every B >= 128. Keeping every walked value gives the same frontier up to budget 85 (leanSPHINCS) and 84 (leanXMSS), then lowers it: at budget 128 the worst case is 42 instead of 64 on leanSPHINCS and 44 instead of 63 on leanXMSS, with a third plateau to budget 150 / 148 and a descent to 0 at 192. The layouts in the upper-bound proofs are explicit: two adjacent positions, the first k chains one position deeper. Use: a signer that walks WOTS+C chains before the digest arrives (latency-bounded signing) reads off the least offline budget for a target worst-case online chain work, and a layout that reaches it. This moves chain work before the digest; it does not lower the total signing-hash count. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Credited #5253 (banglento) pins the one-value model on leanSPHINCS only on budgets 64..107 (worst case 85) and at 128 (64). New here: (1) the several-checkpoint frontier its limitations exclude, with plateaus 85/42 (88/44 on leanXMSS) and 42 vs 64 at budget 128; (2) proved exact values at every budget in both models; (3) the floor 64 / 63 over all mixed layouts above budget 128; (4) leanXMSS, where #5253's construction is not enough: it raises only position-1 and position-2 chains, and uniform position 3 then gives total cap 128 < 133, so position-3 chains must be raised too; the odd sum also moves the second descent to 191-B (plateau ends at 103) through a parity count. Credit: #5253's provenance already describes the per-histogram cap-raising computation as exact and reports 84 at budget 108. The one-value lower bound here is #5253's cap-raising codeword construction, generalised, with its helper lemmas copied from its CC0/MIT artifact. The several-checkpoint lower bound is a different construction (exact caps: digit 3 on the shallowest chains), and the upper bounds are per-chain linear inequalities on two-position layouts. Open #2210 uses the same several-checkpoint cost model for a different quantity (total offline plus online work at the all-2 word). Closed, uncredited #1589 reports 149-K (K 22..43) in a storage-slot model, which agrees there with the first descent here because those optimal layouts store position 1 only. Credited #1219 is the slot model with free offline work.",
+  "limitations": "The several-checkpoint model has unlimited storage: it keeps every walked value (sum of p i values, up to 192). Keeping all walked values weakly dominates keeping any subset for the same offline steps, so by a one-line argument outside the theorem this is also the frontier over arbitrary checkpoint subsets with unbounded storage; the joint offline-steps by storage-slots frontier is not proved. The worst case is over the pinned constant-sum layer, not a digest distribution. Only chain steps are counted: no PRF, retry or grinding, FORS, tree, memory or other hash costs; one OTS key. Per-layout exact worst cases and the minimiser sets (for example the unique layout (64-B, B, 0, 0) by position counts on budgets 22..64 on leanSPHINCS, 20..64 on leanXMSS) were checked by exhaustive computation only and are not in the theorem. In the one-value model an optimal layout without position 3 exists at every budget (computed); with every walked value kept, position 3 is needed from budget 151 (leanSPHINCS) / 149 (leanXMSS) (computed). Only the two pinned layers (64 chains, radix 4, sums 128 and 133). 5-tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s): signature format unchanged; verifier hashes and gas not affected; signing_hashes not reduced (offline steps only move chain work before the digest), the theorem bounds only its online WOTS+C chain-step part; q_s N/A.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5253",
+      "relationship": "Credited one-value offline-precomputation model on leanSPHINCS (475): budget and online are its definitions, generalised to any chain count; its lower bounds at budgets up to 107 and at 128 are corollaries here; its per-layout uniform values (85, 64, and the uniform-depth-3 value 128) are not restated. Its limitations exclude several checkpoints per chain, which this record treats. Its cap-raising codeword construction is generalised here (position-3 raising, target sum 133), and its provenance already reports the computed value 84 at budget 108."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2210",
+      "relationship": "Open. Same several-checkpoint cost model (offline cost = greatest stored position, online = digit minus the greatest stored position at most the digit), but a different quantity: total offline plus online work at the all-2 word. No budget frontier. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1589",
+      "relationship": "Closed, never credited (rejected by the verifier's triviality rule). Slot-model frontier for K <= 63, min(128, 149-K, 192-2K). Its 149-K regime (22 <= K <= 43) agrees numerically with the first descent here, since on budgets up to 64 the optimal layouts use position 1 only, where one slot equals one offline step."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1219",
+      "relationship": "Credited slot model: at most K stored values across chains with free offline work, worst charge floor((193-K)/2) for 64 <= K <= 192, except 63 at K = 65. Its limitations exclude offline cache construction costs, which are the budget here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/945",
+      "relationship": "Closed, rejected (0). Multi-chain checkpoint slot budget law (per-chain cap under a slot budget). Different resource (slots, not offline steps). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5133",
+      "relationship": "Credited (alaminvyn): worst-case online WOTS+ signing work under a payload-cache slot budget, radix 16 with checksum chains, 15m - 8K + b(K). Different scheme and resource (stored nodes, not offline steps). Not used."
+    }
+  ],
+  "research_direction": "WOTS+C signer precomputation: exact offline-budget frontiers at every budget on the pinned leanSPHINCS and leanXMSS layers",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5253",
+        "title": "Exact offline-precomputation / online-work frontier for pinned leanSPHINCS WOTS+C: 85 plateau to budget 107, 64 at 128, depth-3 overshoot trap (formal)",
+        "authors": [
+          "banglento"
+        ],
+        "relationship": "Names the limitation closed here, provides the one-value model and the cap-raising codeword construction generalised here.",
+        "priority_evidence": "Credited on ResearchV6 as pr-5253-1c11cc53b1b4-a8fc32cd6d02 (475 points)."
+      }
+    ],
+    "discovery_basis": "Exhaustive max-plus DP over all 47,905 position histograms per layer and per model (counts of positions 0..3 over 64 chains), checked against brute force over every layout and codeword on small layers; the closed forms match at every budget 0..192. The greedy choices used in the Lean lower bounds were checked on every histogram. PRs searched through #5525 on 2026-12-28 (titles and bodies): 5253, checkpoint, offline budget, precomput, overshoot, online work, plateau, multi-checkpoint."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-offline-budget-frontier.json",
+    "reproduce": "Run the pinned full Lean verifier (Policy v7 image ba418ed1, protocol da044c0f) on research/artifacts/wotsc-offline-budget-frontier.json, root OfflineFrontier.result, imports [Statement.LeanSphincs, Statement.LeanXmss], no dependencies. #print axioms gives propext, Classical.choice, Quot.sound; no sorry, native_decide or decide-based enumeration."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted (Claude, Anthropic): gap analysis, exhaustive frontier DP, several-checkpoint construction, generalisation of #5253's construction to leanXMSS, two-position upper-bound layouts with the parity count, Lean formalization and verification; human-directed submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
