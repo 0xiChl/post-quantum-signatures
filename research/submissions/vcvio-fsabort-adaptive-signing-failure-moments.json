@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir with aborts: moment bounds for any signing failure in an adaptive session",
+  "claim": "SessionFailure.result uses VCVio at de1c84d6a948a3f7f6b379d94dd4358904188b34. Run SignatureAlg.unforgeableTranscriptExperiment for any adversary against FiatShamirWithAbort.inROM with n attempts per request. Under FiatShamirWithAbort.runtime, let P be the probability that the signing log contains at least one none response. Public hash queries and all signing attempts use one initially empty lazy random oracle.\n\nFor each key pair in the support of key generation, assume FiatShamir.signHashQueryBound with at most s signing requests and h direct hash queries by the adversary. At that pair assume an honest execution aborts with probability at most p and each particular commitment has probability at most d. For every positive integer r = k+1, put D(j) = product over 0 <= i < j of min(1, p+i*d). Then\n\nP^r <= s^(r-1) * (s*h + s*(s+1)/2) * D(n*r).\n\nThe caller may repeat messages, query hashes before signing and choose later requests from earlier replies. The result needs no independence across cached challenges, finite commitment type or completeness assumption. It includes zero query budgets and n = 0. Only the proof uses the longer cap n*r.\n\nIllustration by integer arithmetic outside Lean: take p = 1/2, d = 2^-64, s = 2^20, h = 2^64 and n = 168. The r = 1 upper bound exceeds 2^-84. At r = 4 the right side is below 2^-524, so P < 2^-131. To check, multiply the integers 2^63+i for 0 <= i < 168*r and divide by 2^(64*168*r) to evaluate D.",
+  "novelty": "A bound for one signature from an empty cache cannot simply be applied to a message selected after hash replies. Even the exact cached single-call law leaves caches shared across signing requests out of scope. The stateless signer-retry frontier averages over keys, not over observations of one shared oracle.\n\nThe new step is to sum the conditional failure probabilities of n*r attempts over the distinct messages touched so far. Before a query, adding a new message costs at most D(n*r). For a fixed set the expected sum stays unchanged across an entire signing call, by the pinned random-oracle presampling law. With s requests still available, each direct hash read costs at most s copies of D. Signing costs decrease from s to one, giving the triangular term.\n\nFor a requested message, presample just the finitely many commitments in the support. At that point the long failure probability is the r-th power of the short one. Averaging a tangent inequality links the actual short call to the long-loop sum without exposing the cache to the caller. Optimizing after averaging over generated keys bounds the log event itself. No credited proof is imported.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b177e07ccb0f0183550543018975d71fe3726a7d/research/submissions/vcvio-fsabort-cached-oracle-exact-abort-law.json",
+      "relationship": "The merged exact law averages one message over random functions and gives variance and cap-two results. Its limitations exclude caches shared across signing requests. Here the selected event ranges over the whole adaptive log."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7a1ad00a1262981f94322f81c300689c63c6b8be/research/submissions/fs-abort-cached-ro-retry.json",
+      "relationship": "The merged collision sandwich charges repeated commitments within a single signature. We bound each next attempt on an initially untouched message, then track the effect of adaptive selection across requests."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/2835fced70290e7d862aea52f967f89771b1c57c/research/submissions/fs-abort-cap-independent-collision-frontier.json",
+      "relationship": "This merged completeness bound limits the additive collision cost independently of the cap for p < 1. The product here enters a session bound with separate public hash and signing budgets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/2e62c7caf8e94155a3b21f837e1340962c50d963/research/submissions/vcvio-fsabort-cached-oracle-complete-general-every-cap.json",
+      "relationship": "The open every-cap result bounds sign-then-verify error for one message using a geometric sum. Our event is exhaustion anywhere in a sequence of requests, regardless of verification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/483a0bc49bc252810234ee4f55c5db0d0a305d20/research/submissions/vcvio-fsabort-cached-oracle-complete-converse.json",
+      "relationship": "The open converse lower-bounds completeness error by key-averaged abort probability at a fixed message. We upper-bound failure for an adaptive caller and do not assume completeness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b3b7f0e9dbb8181067397b751f6008ddc0999af5/research/submissions/vcvio-fsabort-optimal-commitment-peak-from-nonabort-fibers.json",
+      "relationship": "The open peak theorem optimizes the commitment bound over seed representations that preserve transcript laws. We take the peak as input and bound how often any request exhausts its attempts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f18c1dd59c17f932f7e04b8ecae0d7835fd15f93/research/submissions/mldsa-withabort-strong-unforgeability-ghost-seam-exact.json",
+      "relationship": "The open strong unforgeability reduction tracks returned pairs to test for a new forgery. We inspect the log for missing signatures and need neither a simulator nor unique responses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/bc1f044b49d8f0d67b282291b2091fe2ff7abc05/research/submissions/vcvio-fs-clipped-overlap-cma-nma.json",
+      "relationship": "The open overlap bound compares real and simulated signing distributions for the non-aborting transform. This result concerns the real retry loop alone and the risk of exhausting it."
+    }
+  ],
+  "research_direction": "Signer retry distributions and adaptive query bounds for Fiat-Shamir with aborts in the classical random oracle model.",
+  "limitations": "The probability concerns an initially empty classical random oracle shared throughout one experiment. The query bounds are structural, not bounds in expectation. The abort and commitment assumptions must hold for every generated key pair. The result need not be tight, and the right side can exceed one. It does not bound forgery, verification error or quantum queries. The numerical illustration is not a concrete ML-DSA parameter claim.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The problem was to bound a failure in the actual signing log when the next message can depend on public hash reads. Counting the remaining requests that can use each newly touched message led to the triangular coefficient. Applying the presampling law to a longer loop gives a family of bounds for the same signer rather than changing its retry policy."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fsabort-adaptive-signing-failure-moments.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-fsabort-adaptive-signing-failure-moments.json --lean under Policy v7 and inspect SessionFailure.result."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "I derived and formalized the adaptive signing log bound, the product estimate and the moment argument with AI assistance. The signer, transcript, cache semantics and presampling theorem come from pinned VCVio."
+  }
+}
