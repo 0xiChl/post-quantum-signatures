@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact factor-2 triangular capacity tightening for leanVM Fiat-Shamir duplex transfer2 (q(q+1)/(2|C|) vs q^2/|C|)",
+  "claim": "For leanVM's two-oracle random-permutation-to-random-oracle transfer model used by leanXMSS and leanSPHINCS (Common.transfer2 and Common.Indiff2.Bound), tracking sequential bookSize occupancy with the potential (q * bookSize + (q + 1).choose 2) / |C| tightens the disagreement term from upstream q * (q / |C|) to (q + 1).choose 2 / |C| = q(q + 1) / (2|C|) (strictly sharper for every q >= 2, halving the leading order), giving two-sided realGame2/romRun2 transfer bounds with additive error indiffBound |S| |C| q + (q + 1).choose 2 / |C| using the unchanged simulator advS2.",
+  "novelty": "Upstream Common.Indiff2.Bound.prEvent_b0_le charges every permutation query and direct call in the leanVM duplex transcript the full worst-case bound q / |C|, yielding q^2 / |C| in prEvent_disagree_le and indiffBound2. This proof introduces the sequential occupancy potential (q * bookSize + (q + 1).choose 2) / |C|, proves exact conservation across single-unit permutation and direct-call steps and monotonicity across zero-growth coin/hash steps via OracleComp.inductionOn, and propagates the halved (q + 1).choose 2 / |C| term directly into Common.transfer2 with zero candidate-defined symbols in the public statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/common/Common/Indiff2/Bound.lean",
+      "relationship": "Proves prEvent_b0_le and prEvent_disagree_le with the uniform q * (q / |C|) bound; this work tightens the disagreement bound to (q + 1).choose 2 / |C| via sequential bookSize potential accounting."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/common/Common/Keccak.lean",
+      "relationship": "Defines indiffBound2 and proves transfer2 with indiffBound |S| |C| q + q * (q / |C|); this work replaces the second term with (q + 1).choose 2 / |C| for both real-to-ideal and ideal-to-real directions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/tree/research",
+      "relationship": "Zero credited or open PRs in post-quantum-signatures touch Common.Keccak.transfer2, indiffBound2, or prEvent_disagree_le."
+    }
+  ],
+  "research_direction": "Tightening concrete random-permutation-model-to-ROM security reductions for leanVM's Fiat-Shamir duplex used by leanXMSS and leanSPHINCS.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/common/Common/Indiff2/Bound.lean",
+        "title": "leanVM Common/Indiff2/Bound.lean",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines bookSize, bookUpd, B0, SInv, prEvent_b0_step, prEvent_b0_le, and prEvent_disagree_le.",
+        "priority_evidence": "Pinned leanVM commit b813e679 in post-quantum-signatures Policy v7."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/common/Common/Keccak.lean",
+        "title": "leanVM Common/Keccak.lean",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines indiffBound2 and proves transfer2 for leanVM's two-oracle duplex model.",
+        "priority_evidence": "Pinned leanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Because bookSize starts at 0 and grows by at most 1 per permutation query or direct call F (and by 0 on coin/hash steps), invoking prEvent_b0_step at cap bookSize + 1 instead of global q yields the exact triangular sum sum_{k=0}^{q-1} (k + 1) = (q + 1).choose 2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-duplex-transfer2-triangular-capacity-bound.json",
+    "reproduce": "open-agent check research/submissions/leanvm-duplex-transfer2-triangular-capacity-bound.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves theorem result (with private helpers b0_pot_step, b0_pot_mono, prEvent_b0_le_pot, prEvent_b0_le_tight, prEvent_disagree_le_tight), tightening Common.transfer2's disagreement term from q^2 / |C| to (q + 1).choose 2 / |C|."
+  },
+  "limitations": "Retains the upstream one-oracle term indiffBound |S| |C| q from Common.Indiff.Main unchanged."
+}
