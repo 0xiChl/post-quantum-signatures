@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact unit-neighbor degree formula and unique constant-2 maximizer for leanSPHINCS WOTS+C TargetSum code",
+  "claim": "For the leanSPHINCS WOTS+C TargetSum code (FORS.Security.EncodingCode in FORS.GraphView.Position, 64 base-4 digits summing to 128, zero candidate-defined symbols in the public statement), we characterize the exact unit-neighbor graph degree of every valid codeword reference: (1) for each lowered chain index, (unitNeighbors reference lowered).card equals #{j | j != lowered and reference j < 3} when reference lowered > 0 and 0 otherwise, proved via an explicit move bijection; (2) (allUnitNeighbors reference).card equals posCount * capCount - midCount, where posCount counts nonzero digits, capCount counts digits below 3, and midCount counts digits in {1, 2}, using pairwise disjointness across lowered indices; and (3) (allUnitNeighbors reference).card = neighborBound (4032) if and only if every digit of reference equals 2, proving upstream allUnitNeighbors_card_le is sharp and uniquely attained.",
+  "novelty": "Upstream FORS.GraphView.Position proves only the upper bounds unitNeighbors_card_le (<= 63) and allUnitNeighbors_card_le (<= 4032). We establish the exact per-chain and total unit-neighbor cardinality formulas for every valid codeword and classify equality at 4032 as uniquely the constant-2 codeword.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/GraphView/Position.lean",
+      "relationship": "Upstream proves the upper bounds <= 63 and <= 4032; this theorem gives exact formulas and the unique equality characterization at 4032."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/GraphView/Position.lean#L2760",
+      "relationship": "valid_encoding_classification classifies pairs of valid codewords into equal, unit neighbors, and distance >= 2; this result determines the exact size of the unit-neighbor stratum for each codeword."
+    },
+    {
+      "reference": "https://sphincs.org/",
+      "relationship": "Bernstein et al. define constant-sum Winternitz encodings; this theorem determines exact unit-step degree and unique extremal codeword for leanSPHINCS's (64, 4, 128) instance."
+    }
+  ],
+  "research_direction": "Exact combinatorial characterization of the WOTS+C TargetSum neighborhood graph in leanSPHINCS security reductions.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/GraphView/Position.lean",
+        "title": "leanVM FORS/GraphView/Position.lean",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines UnitNeighborAt, unitNeighbors, allUnitNeighbors, neighborBound, and proves upper bounds unitNeighbors_card_le and allUnitNeighbors_card_le.",
+        "priority_evidence": "Pinned LeanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Formal inspection of FORS.Security.EncodingCode in FORS/GraphView/Position.lean showed only upper bounds (<= 63 and <= 4032) without exact degree formulas or an equality characterization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-unit-neighbor-exact-degree-unique-max.json",
+    "reproduce": "open-agent check research/submissions/fors-unit-neighbor-exact-degree-unique-max.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x795756554a2D15a8FF4D414160b192462C4453a0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves exact per-chain unit-neighbor cardinality via an explicit step-move bijection, exact total unit-neighbor cardinality posCount * capCount - midCount via pairwise disjointness, and exact equality iff every digit equals 2, with zero candidate-defined public symbols."
+  },
+  "limitations": "Covers the unit-neighbor stratum (backward weight 1) for leanSPHINCS's (64, 4, 128) TargetSum code; higher-weight strata are not quantified here."
+}
