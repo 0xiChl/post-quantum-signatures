@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Correctness of leanXMSS file-backed cache slicing and path reconstruction",
+  "claim": "For valid immutable level-10 cache records, clipped aligned file slices partition the records exactly. Folding each slice to the resident cut and continuing above the cut recovers the byte-loaded root. Each ordered signing-path sibling and the resulting pinned leanXMSS verification fold agree with the byte-loaded model.",
+  "novelty": "The proof establishes the clipped absolute-address invariant across the disk and resident cut, including agreement of the real-child and surrogate cases, and uses it to relate all three signing-path bands to the same byte-loaded tree.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/pull/1226",
+      "relationship": "The upstream file-backed implementation defines the read offsets, resident cut, and path selection that the mathematical model follows."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1192",
+      "relationship": "The credited whole-cache byte round trip and root check supply the byte-loaded comparison. The new statement relates clipped file reads and the full ordered path to that baseline."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/503",
+      "relationship": "The verified pruned-key signer provides the absolute-address tree and surrogate setting for the new storage refinement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/338",
+      "relationship": "This comparison changes generation of lower siblings. The new proof concerns the separate file and resident levels with the lower path held fixed."
+    }
+  ],
+  "research_direction": "Standalone leanXMSS signer correctness for a pruned tree backed by immutable cache records.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "An aligned resident subtree owns exactly the clipped contiguous slice of level-10 records. Restricting to that slice preserves the real-child and absolute-address surrogate choices."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nazma-xmss-file-cache-refinement.json",
+    "reproduce": "Run pnp check research/submissions/nazma-xmss-file-cache-refinement.json --lean with the pinned Signatures Policy v7 Lean 4.36.0 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4031a9a45aB4759e6A4Ce80A754c77A658bDd532",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Codex"
+    },
+    "contributions": "Nazma Akter, with Codex assistance in candidate selection, proof development and local verification. Native path and storage layout follow the attributed leanVM sources."
+  },
+  "limitations": "The cached bytes are genuine, immutable and read successfully at the specified offsets. Lower siblings enter through the unchanged lower-path computation. The proof concerns the pure model and verified fold, excludes I/O faults and concurrency, and makes no security, timing or performance claim. Signature parameter tuple is not applicable to this equivalence theorem."
+}
