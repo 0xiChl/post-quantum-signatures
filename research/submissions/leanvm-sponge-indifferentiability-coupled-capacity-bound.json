@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Coupled potential capacity bound for leanVM sponge indifferentiability: (q^2+q)/|C| vs (3q^2+2q)/|C|",
+  "claim": "For leanVM's one-oracle sponge indifferentiability theorem (Common.indifferentiability, used by leanXMSS and leanSPHINCS), coupling permutation queries and absorbed hash blocks under a single quadratic potential (q^2 + q - p^2) / |C| reduces the capacity term from upstream (q (2q + 1) + q (q + 1)) / |C| = (3q^2 + 2q) / |C| to (q^2 + q) / |C| (strictly smaller for every q >= 1, nearly a 3x reduction in the capacity term), proving both real-to-ideal and ideal-to-real bounds for Common.realGame and Common.idealGame with error q * (q / |S|) + (q^2 + q) / |C| and zero custom symbols in the public statement.",
+  "novelty": "Upstream Common.Indiff.Main.prEvent_visRun_le adds the worst-case visible-phase bound q(2q+1)/|C| and the worst-case end-phase bound q(q+1)/|C| separately, paying 3q^2 + 2q in the numerator. This proof introduces a coupled quadratic potential (q^2 + q - (q - b - h)^2) / |C| tracking paid permutation calls p and absorbed hash blocks h simultaneously via OracleComp.inductionOn, proves the algebraic coupling inequality h(2e + 1 + h) + p^2 <= q^2 + q for e <= p and p + h <= q, and propagates the (q^2 + q)/|C| bound directly into Common.indifferentiability.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/common/Common/Indiff/Main.lean",
+      "relationship": "Proves Common.indifferentiability with indiffBound |S| |C| q = q^2 / |S| + (q (2q + 1) + q (q + 1)) / |C| by bounding visible and end phases separately; this work couples both phases under one potential to achieve (q^2 + q) / |C|."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/tree/research",
+      "relationship": "Zero credited or open PRs in post-quantum-signatures touch Common.Indiff.Main, Common.indifferentiability, or indiffBound."
+    },
+    {
+      "reference": "https://keccak.team/files/SpongeIndifferentiability.pdf",
+      "relationship": "Bertoni et al. (Eurocrypt 2008) establishes the leading-order N^2 / (2 |C|) sponge capacity term; this work cuts leanVM's capacity numerator from 3q^2 + 2q down to q^2 + q (factor ~3 tighter) using the unchanged upstream simulator."
+    }
+  ],
+  "research_direction": "Tightening concrete sponge-indifferentiability bounds for leanVM's hash-based signature security proofs (leanXMSS and leanSPHINCS).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/common/Common/Indiff/Main.lean",
+        "title": "leanVM Common/Indiff/Main.lean",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines indiffBound, visF, visRun, hiddenSet, knownC, and proves indifferentiability.",
+        "priority_evidence": "Pinned leanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "If a run spends p permutation calls and h absorbed hash blocks with p + h <= q, the visible phase consumes at most p^2 / |C| while the end phase consumes at most h(2p + 1 + h) / |C|; summing them directly gives (p + h)^2 + h <= q^2 + q instead of charging q(2q + 1) + q(q + 1) separately."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-sponge-indifferentiability-coupled-capacity-bound.json",
+    "reproduce": "open-agent check research/submissions/leanvm-sponge-indifferentiability-coupled-capacity-bound.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa600DA528315C15596f8ABc5e6B31a09052fE2c9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves theorem result (with private helpers endPhase_coupled_le, tsum_ite_le_prEvent_add_local, visF_step_coupled_le, visF_coupled_induction, prEvent_visRun_le_coupled), strictly tightening Common.indifferentiability's capacity term from (3q^2 + 2q) / |C| to (q^2 + q) / |C|."
+  },
+  "limitations": "Retains the upstream permutation-to-function switching term q * (q / |S|) and the upstream factor-2 capacity accounting relative to Bertoni et al.'s leading q^2 / (2 |C|)."
+}
