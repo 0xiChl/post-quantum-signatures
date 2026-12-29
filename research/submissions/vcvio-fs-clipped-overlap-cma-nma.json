@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir CMA to NMA: exact signing distance, sharp affine costs from clipped overlap and a binomial collision bound",
+  "claim": "For the VCVio Fiat-Shamir Sigma transform in the classical random oracle model, fix a generable relation, a transcript simulator and nonnegative extended costs z and b. Messages and commitments have decidable equality, messages are nonempty and challenges are inhabited and sampleable. For keys (p,w), let u(c) sum the smaller of the real and simulated probabilities of (c,e,r) over challenge and response pairs (e,r). For any stored pair, message m, log and cache, starting with the bad flag clear, the total variation distance between the real and simulated signing outputs including the full next state is 1 minus the sum of u(c) over uncached (m,c). CmaH3StepFacts for cost z + b*|cache| holds iff z + sum_c min(b,u(c)) >= 1 for every related pair. Under this condition, for every adversary A with signHashQueryBound s h at every public key, its unforgeableAdvantage is at most Fork.advantage of cmaToNmaAdv for A at h plus s*z + (s*h + choose(s,2))*b.",
+  "novelty": "The bad flag separates cache hits. On misses the returned commitment and the updated cache recover the challenge, so no further overlap is lost. Caching exactly the commitments with u(c) > b forces the converse. Thus b need not cover simulator mass that has no real counterpart. If no key is stored, averaging over key generation suffices. Applying the expected resource bound before final verification charges only earlier signings, replacing s*(s+h) by s*h + choose(s,2). For illustration, suppose all related pairs have the same honest law with commitments uniform on N values. Let the simulator draw from that law with probability 1-d and output a fixed transcript on a new commitment otherwise. The old hypotheses require z,b >= d each. Here z=d and b=(1-d)/N suffice. For s=16, h=64, N=2^20 and d=1/1024, the additive loss falls from at least 1.265625 to below 0.016715. This arithmetic illustrates the criterion, not a separate formal result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Security.lean#L63-L79",
+      "relationship": "The same reduction uses separate transcript distance and peak commitment bounds and pays s*z + s*(s+h)*b. The fork parameter stays h here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Hops.lean#L126-L160",
+      "relationship": "Defines the H3 obligations, including the full signing distance on every valid state. The clipped sum removes the cache quantifier from this criterion."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Hops.lean#L849-L928",
+      "relationship": "Bounds the signing step and supplies sufficient H3 conditions. The equality and converse here replace this estimate, retaining the invariant and non-signing facts."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/ProgramLogic/Relational/SimulateQ/StateDependent.lean#L519-L634",
+      "relationship": "Provides the generic binomial bound. I use real cache size as the resource with signing growth at most one."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Chain/Reduction.lean#L324-L378",
+      "relationship": "Already separates candidate generation from the final check. I keep that split and change both the step criterion and the accumulated cost."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/16b36f60635ad96a5ad780cafa543218b078496e/research/submissions/stateful-fiat-shamir-signed-fresh-joint-budget-exact-frontier.json#L5-L6",
+      "relationship": "Proves sharp structural budgets (s,h+1). The final hash still counts as a query but cannot precede a signing step."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/9fbbf71e250ba9ec9bf6e55c77a296d444018a4c/research/submissions/vcvio-fs-simulator-commit-predictability-floor-exact.json#L5-L6",
+      "relationship": "Constrains the simulator commitment marginal on a finite alphabet. The slope here prices shared full transcripts instead."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/9ce555fd52c6d146f524605b7fa29587b4ba30a4/research/submissions/vcvio-fsabort-cma-nma-key-averaged-commitment-guessing.json#L5-L6",
+      "relationship": "Averages guessing probabilities across keys for the transform with aborts. Here the criterion is pointwise over related keys without aborts."
+    }
+  ],
+  "research_direction": "Classical random oracle unforgeability bounds for Fiat-Shamir signatures from Sigma protocols",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Hops.lean#L792-L845",
+        "title": "VCVio stateful Fiat-Shamir signing simulation",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The normalization of the linked simulator follows this Apache-2.0 calculation. I use equality of computations with an explicit output map for the overlap proof.",
+        "priority_evidence": "The cited lemmas are present in the Policy v7 baseline."
+      }
+    ],
+    "discovery_basis": "The new step is to minimize the uncached shared mass plus the cache charge for the actual signing handlers. The comparison is limited to the pinned VCVio development and related PQS work, not a claim of literature priority for total variation or collision counting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fs-clipped-overlap-cma-nma.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-fs-clipped-overlap-cma-nma.json --lean under Policy v7 and inspect FSClip.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "I derived and formalized the signing overlap identity, the affine criterion and its use in the reduction with AI assistance."
+  },
+  "limitations": "Exactness concerns the full flagged state and affine bounds on all valid states, including unreachable caches. It does not imply an optimal bound on observable forgery probability. The result stops at forkable no-message success. It does not cover quantum queries, aborts or a concrete signature instance."
+}
