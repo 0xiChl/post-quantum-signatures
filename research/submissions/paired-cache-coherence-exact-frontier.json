@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Paired-value ROM cache coherence exact frontier: half cache represents joined cache for all programs iff rows agree",
+  "claim": "One theorem, Contribution.pairedCache_coherence_exact_frontier, over the pinned VCVio paired-value random oracle (RandomOraclePairedValue.splitCache, joinCache and readHalves at VCVio de1c84d6), the representation that answers a full-word hash query from two coherently cached half-word rows as used in the SLH-DSA random-oracle proof: a half-word cache c can serve as the split representation of its joined full-word cache for every Bool program -- the full-oracle run from joinCache e c and the half-oracle run of readHalves from c have the same output law -- if and only if c is coherent, i.e. at every key the left row is populated exactly when the right row is. One populated half without its partner is already fatal: a one-query program testing that half against its cached value is certain in the half world and fails with positive probability in the full world, where the joined row is empty and the answer is a fresh uniform full word.",
+  "novelty": "Upstream VCVio PairedValue proves splitCache/joinCache form a Galois connection with joinCache (splitCache cache) = cache, and evalDist_world_run_joint: starting the half oracle from a split cache preserves the joint law. It does not characterize the range of splitCache or which arbitrary half caches may start the half world. This result closes that frontier exactly: output-law equality for all Bool programs holds iff the half cache is coherent (left row populated iff right row populated at every key), so a single unpaired half row -- which joinCache silently drops -- provably changes the law, and coherence is the complete invariant. GitHub search on the track for splitCache, joinCache and readHalves returned 0 hits each.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/PairedValue.lean",
+      "relationship": "Defines splitCache, joinCache and readHalves, proves joinCache (splitCache cache) = cache, the Galois connection, and joint-law equality from a split starting cache; no coherence characterization of arbitrary half caches."
+    }
+  ],
+  "research_direction": "Exact coherence frontier for paired-value random-oracle cache representation.",
+  "provenance": {
+    "discovery_basis": "Read VCVio OracleComp/QueryTracking/RandomOracle/PairedValue at Policy v7 pin de1c84d6 (VCVio prefix in post-quantum-signatures-config/.open-math/open-policy.json libraries): split-start joint-law equality only, no range/coherence characterization. GitHub PR search on MuncleUscles/post-quantum-signatures (2026-12-28, connector API): splitCache 0 hits, joinCache 0, readHalves 0; neighbouring families checked and avoided as occupied: AggregateSignatureAlg singleton coherence, Fischlin extraction partition, PRF hidden-bit ideal-gap identity, vector-commitment ROM completeness, FiatShamir final-query sharpness, HashAndSign collision partition. Local proofs/spec slugs: no paired-cache entry. Limits: search-API title/body matching, not every PR body read in full.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision; upstream proves only the split-start direction.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/PairedValue.lean",
+        "relationship": "Paired-value cache representation and split-start joint-law theorem used for sufficiency; exact coherence iff proved here.",
+        "title": "VCVio.OracleComp.QueryTracking.RandomOracle.PairedValue at the pinned Policy v7 commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/paired-cache-coherence-exact-frontier.json",
+    "reproduce": "Verified locally on 2026-12-28 with Lean 4.36.0 and VCVio at de1c84d6a948a3f7f6b379d94dd4358904188b34: lake env lean --trust=0 on the proof file (single listed import + namespace Contribution source, no import lines inside the namespace source) exited 0, and #print axioms Contribution.pairedCache_coherence_exact_frontier reports exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I read the pinned VCVio PairedValue module, which proves joinCache (splitCache cache) = cache, a Galois connection, and equality in distribution of the full and half worlds when the half cache starts split, but no characterization of which half caches can start the half world. I checked GitHub PR search on the track for splitCache, joinCache and readHalves (0 hits each) and local spec/proof slugs (no paired-cache entry), then proved the exact coherence frontier: coherence gives c = splitCache (joinCache c) and the upstream joint-law theorem applies; incoherence at one key is separated by a single-query Bool program whose false outcome is reachable in the full world and unreachable in the half world."
+  },
+  "limitations": "This is about the pinned VCVio paired-value cache representation exactly as stated: a fixed equivalence e : Full ≃ Half × Half, decidable keys and half equality, sampleable Full and Half, and nontrivial Half (with a one-element Half a lone populated row carries no information and coherence is not necessary). It classifies starting half caches for output-law equality over all Bool programs; it does not bound query counts, collision probabilities, or any signature byte/hash totals, and says nothing about quantum oracles."
+}
