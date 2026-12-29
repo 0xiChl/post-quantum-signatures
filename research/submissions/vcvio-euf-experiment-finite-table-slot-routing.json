@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio EUF-CMA experiment: whole-experiment hash charge sizes one uniform finite table with slot routing (formal)",
+  "claim": "Contribution.result proves the finite-table interface for the pinned VCVio EUF-CMA experiment (imports [VCVio.CryptoFoundations.SignatureAlg.RomWork, VCVio.OracleComp.QueryTracking.RandomOracle.SlotRenaming]). For every hash label and answer type with decidable labels and sampleable answers, signature scheme over private coins plus the hash oracle, EUF adversary with RomQueryBound qh qs, and honest RomWorkBounds keygen sign verify, honest lazy hashing of the whole unforgeableExperiment has the same joint distribution of win bit and chronological hash receipt log as first-use slot routing through one uniform table on Fin (keygen + (qh + qs * sign) + verify); and every supported table run has empty overflow cache, an injective Assigned finite-slot assignment, and every receipt agreeing with the table cache. The EUF whole-experiment bound is derived from isQueryBoundP_runWithSigningOracle with the keygen and verify certificates (upstream names only the strong-experiment bound), transported to the right-query predicate slot routing consumes.",
+  "novelty": "Upstream proves the pieces separately and leaves the EUF join downstream: RomWork accounting charges keygen, adversary hash queries, qs signing executions and verification, but its named experiment bound is for the strong experiment, while SlotRenaming routes an abstract budgeted program through a uniform finite table with no signature experiment, honest work, or signing oracle in sight. This is the interface ROM EUF-CMA proofs consume to presample one finite hash table sized by the whole-experiment charge -- honest traffic included, not just the adversary budget -- while retaining receipt provenance and excluding the overflow fallback on every supported run. Distinct from the strong-experiment fresh bad-cache bound (probability of a bad cache predicate, strong experiment) and the tagged cache-growth bound (pathwise cached-point growth, adversary-only charge): here a distributional equality for the EUF win bit jointly with the receipt log, plus slot assignment and receipt-table agreement.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 SignatureAlg.RomWork (RomWorkBounds, isQueryBoundP_runWithSigningOracle, isQueryBoundP_strongUnforgeableExperiment)",
+      "relationship": "Pinned upstream whole-experiment hash accounting. Its named experiment bound covers the strong experiment only; this result derives the EUF experiment bound from the signing-oracle transport plus keygen/verify certificates and consumes the charge as the finite table size."
+    },
+    {
+      "reference": "VCVio@de1c84d6 OracleComp.QueryTracking.RandomOracle.SlotRenaming (simulateQ_honest_eq_uniform_table, tableRun_no_overflow, tableRun_assigned, tableRun_receipts)",
+      "relationship": "Pinned upstream slot routing for an abstract budgeted program. It knows nothing of signature experiments or honest work; this result instantiates its budget with the whole EUF experiment charge and its program with unforgeableExperiment."
+    },
+    {
+      "reference": "rom-work-exact-frontier (research submissions tree; PR #3162 whole-experiment ROM work)",
+      "relationship": "Closed frontier proving the whole-experiment charge is necessary. Distinct: necessity of the count, not a finite-table distributional interface for the EUF experiment."
+    },
+    {
+      "reference": "vcvio-strong-experiment-fresh-bad-cache-bound (local layer31, PR #5623 in judging)",
+      "relationship": "Fresh-answer bad-cache probability bound for the strong experiment charged to honest plus adversary work. Distinct experiment (strong vs EUF), conclusion (bad-event probability vs joint win-bit/receipt-log distribution equality with slot assignment), and anchor (FreshAnswer vs SlotRenaming)."
+    },
+    {
+      "reference": "vcvio-tagged-experiment-cache-growth-bound (local layer30, PR #5486 merit-rejected)",
+      "relationship": "Pathwise cache-growth bound for the tagged experiment charged to the adversary budget. Distinct: deterministic cached-point growth with scheme queries excluded by tagging, versus distributional finite-table routing of the untagged EUF experiment charged to honest plus adversary work."
+    }
+  ],
+  "research_direction": "ROM/QROM unforgeability interfaces for post-quantum signature schemes: finite-table presampling of the whole EUF-CMA experiment.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-29: research submissions tree 1775 slugs, no slot-routing/finite-table/euf-experiment slug (nearest slot slugs are leanxmss-keygen-per-slot-capacity, vcvio-fs-forking-slot-marginal, xmss-slot-wear-dual, all unrelated); bricks ethpq.org/bricks.json SlotRenaming 0, simulateQ_honest_eq_uniform_table 0, tableRun_no_overflow 0, finite-table 0, slot-routing 0, RomWorkBounds 3 (rom-work necessity and local strong/tagged); PR search SlotRenaming 0, simulateQ_honest_eq_uniform_table 0, tableRun_no_overflow 0, slot renaming random oracle 0, finite table signature experiment only closed #3342 quantum advice. Anchors read at VCVio@de1c84d6 in EthLib packages; proof verified against real pinned imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-euf-experiment-finite-table-slot-routing.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-euf-experiment-finite-table-slot-routing.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the EUF-CMA finite-table slot-routing interface: derived the whole-experiment hash bound keygen + (qh + qs * sign) + verify for unforgeableExperiment from RomWorkBounds, RomQueryBound and isQueryBoundP_runWithSigningOracle, transported it to the right-query predicate, and composed simulateQ_honest_eq_uniform_table with tableRun_no_overflow, tableRun_assigned and tableRun_receipts to get joint win-bit/receipt-log distribution equality with one uniform finite table plus empty overflow, injective slot assignment and receipt-table agreement on every supported run."
+  },
+  "limitations": "Constant-range hash oracle D -> R only (slot routing is stated for a single answer type), and the table size is the whole-experiment charge, so honest keygen/sign/verify certificates must count every oracle-backed derivation. The distributional equality is for the win bit jointly with the receipt log, not the final cache; overflow exclusion and slot assignment are support statements for the table run. No advantage bound is computed; downstream ROM arguments consume the interface."
+}
