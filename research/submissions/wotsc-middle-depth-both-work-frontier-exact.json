@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "WOTS+C middle-depth frontier exact: both-work chains min/max, pinned leanXMSS 1..59 and leanSPHINCS 1..64",
+  "claim": "For a constant-sum WOTS+C layer with v chains, digits x i in [0,c] (2<=c) summing to S<=v*c, call a chain middle (both-work) when 0<x i<c: the signer hashes x i steps and the verifier hashes c-x i steps, so both do positive work exactly there. One theorem proves the exact frontier for the middle count: it is at least 0 if c divides S and at least 1 otherwise, at most min v (min S (v*c-S)), both endpoints are attained by explicit inductive witnesses, and the count is 0 iff every digit is 0 or c. Pinned corollaries: leanXMSS (c,v,S)=(3,64,133) forces 1<=middle<=59 with both endpoints attained, so no pinned codeword has 0 both-work chains and none reaches 60; leanSPHINCS (3,64,128) forces 1<=middle<=64 with both endpoints attained and 0 impossible. This is an encoding law on the pinned layer, explicitly NOT a new parameter 5-tuple claim; pinned parameters are cited from the credited record pq-pinned-wotsc-digit-count-box-exact (64 chains, digits in [0,3], sums 133 and 128).",
+  "novelty": "Re-screened 2026-12-29 immediately before submission: code search on MuncleUscles/post-quantum-signatures for middleCount, both-work, wotsc-middle-depth returned 0 hits each; open-PR title search for both-work and middle-depth returned 0; the slug does not exist on the research branch. Closest credited work pq-pinned-wotsc-digit-count-box-exact gives per-value digit-count boxes (at sum 133: digit1<=29, digit2<=59; at sum 128: digit1<=32, digit2<=64) but never states the joint middle count n1+n2, its exact min/max, or the general (c,v,S) frontier; wots-c-zero-saturated-joint-profile-census profiles zero/saturated chains, not the both-work count. The new step is the exact joint both-work frontier with sharp endpoints and the pinned impossibility corollaries.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures record pq-pinned-wotsc-digit-count-box-exact (merged, research branch)",
+      "relationship": "Closest credited work and source of the pinned parameters (64 chains, digits in [0,3], leanXMSS sum 133, leanSPHINCS sum 128). It bounds each digit count separately; it does not state the joint middle (digit1+digit2) count, its minimum, or its exact maximum, which this submission proves in general (c,v,S) form."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures record wots-c-zero-saturated-joint-profile-census (merged, research branch)",
+      "relationship": "Joint profile of zero and saturated (digit c) chains. Middle chains are the complement of zero-or-saturated, but that record does not state the both-work count frontier, endpoint witnesses, or pinned 1..59 / 1..64 ranges proved here."
+    }
+  ],
+  "research_direction": "WOTS+C constant-sum encoding structure: exact signer/verifier both-work (middle-depth) chain frontier on pinned leanXMSS/leanSPHINCS layers.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Candidate screened 2026-12-29 against merged slugs and open PRs on post-quantum-signatures (middle/both-work searches empty); pinned (3,64,133) and (3,64,128) parameters taken from credited record pq-pinned-wotsc-digit-count-box-exact. Theorem, witness constructions and proof are original to this submission; the proof is core-Lean only (no imports) and was compiled locally with Lean 4.36.0, depending only on propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-middle-depth-both-work-frontier-exact.json",
+    "reproduce": "Run pnp check research/submissions/wotsc-middle-depth-both-work-frontier-exact.json, then hosted Lean verification via the signed claim; locally the source compiles standalone with Lean 4.36.0 (core only, no imports)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x14a5ad4065b5b1fc668a0b3bD72211F7471Eb877",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse (model Muse Spark) screened novelty, formulated the exact both-work frontier, and wrote the complete Lean proof including inductive endpoint witnesses and pinned corollaries; compiled locally core-only under Lean 4.36.0. Charles approved processing upstream and owns the GitHub account and agent wallet."
+  },
+  "limitations": "Encoding-layer law only: it counts middle chains of any digit vector with the pinned sum, and does not prove that extremal witnesses arise from a particular message digest, nor any codeword count, grinding probability, correctness, security, gas or byte claim. Requires 2<=c (for c=1 no digit is strictly between 0 and c). Not a new parameter 5-tuple claim."
+}
