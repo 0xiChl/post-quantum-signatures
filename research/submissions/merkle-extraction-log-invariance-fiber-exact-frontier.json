@@ -1,0 +1,42 @@
+{
+  "attribution": {
+    "contributions": "Statement and Lean proof: exact fibre-constancy frontier for log-invariance of pinned VCVio Merkle extraction from a possibly colliding cache.",
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "claim": "Contribution.merkle_extraction_log_invariance_fiber_exact_frontier: for a pinned VCVio MerkleTreeExtractor.QueryView and a cache represented by some query log, extraction from every pair of representing logs agrees for every skeleton, address key and root iff the ordered child pair view.input is constant on every fibre of cached queries with the same view.address and the same response. Collision-freeness (upstream tree_eq_of_logRepresentsCache) is the singleton-fibre special case; colliding caches whose collisions agree on children still extract log-invariantly, and any fibre with two different child pairs is witnessed by the two logs putting each query first on a two-leaf skeleton.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/merkle-extraction-log-invariance-fiber-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/merkle-extraction-log-invariance-fiber-exact-frontier.json --lean against Lean 4.36.0 with the pinned VCVio stack; theorem Contribution.merkle_extraction_log_invariance_fiber_exact_frontier."
+  },
+  "kind": "lemma",
+  "limitations": "Deterministic exact classification for the pinned abstract Merkle extractor and caches with a representing log; it does not bound collision probability for a concrete hash, instantiate SPHINCS/XMSS parameters, or relax the collision-free hypothesis inside the upstream instability probability bound, whose nonExtractingCaches set still carries that hypothesis.",
+  "novelty": "Credited #4819 exhibits one colliding cache whose two representing logs extract different trees and states in limitations that no characterisation of which colliding caches break invariance is given; upstream tree_eq_of_logRepresentsCache proves invariance only under collision-freeness. This closes that gap with the exact necessary and sufficient condition: child-pair constancy on each address/response fibre of the cache, proved necessary by head-of-log witnesses on a two-leaf skeleton and sufficient by log-independence of the child lookup itself. The condition is strictly weaker than collision-freeness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4819",
+      "relationship": "One colliding-cache witness that log-invariance can fail; limitations state the characterisation of which colliding caches break invariance is not given, which this result closes."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Limitations mining of credited #4819 (no characterisation of which colliding caches break log-invariance), 2026-12-28 autonomy funnel with closed/open double-search and closest full-text read.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4819",
+        "title": "Merkle extraction log-invariance failure witness (formal)",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "One colliding-cache witness that log-invariance can fail; limitations state the characterisation of which colliding caches break invariance is not given, which this result closes.",
+        "priority_evidence": "Limitations mining: characterisation of colliding caches breaking invariance not given in #4819; gh closed/open search 2026-12-28 found no record."
+      }
+    ],
+    "mode": "extension"
+  },
+  "research_direction": "Merkle/hypertree extraction in the ROM: exact well-posedness frontier for transcript extraction from colliding caches in hash-based signatures.",
+  "schema_version": 3,
+  "title": "Merkle extraction log-invariance exact frontier: invariant for all skeletons iff child pairs are constant on address/response fibres of the cache (formal)"
+}
