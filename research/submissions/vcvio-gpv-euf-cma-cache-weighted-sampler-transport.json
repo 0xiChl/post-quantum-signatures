@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "GPV EUF-CMA sampler transport by mean target error and cached excess",
+  "claim": "GPVCacheTransport.result bounds the absolute change in GPV forgery probability when only the trapdoor sampler changes. It compares two real SignatureAlg.unforgeableAdvantage experiments in the classical random-oracle model. Both use GPVHashAndSign.runtime, the same key generator, evaluation map, shortness test and adversary program. On each key pair in the support of key generation, signHashQueryBound limits this program to s signing and h direct hash queries. Public randomness is unrestricted. The final verification read is not a direct adversary query.\n\nFix a generated key pair k. Let d(c) be measureETVDist between the two preimage draws at target c, with all sets of preimages measurable. Write E for expectation over a uniform target and N for the number of salts. For any nonnegative extended threshold b(k), set t = max(b(k), E[d]) and e = E[max(d - t, 0)]. The absolute difference in advantages is at most the key-generation average of\n\ns * t + (s * h + choose(s, 2)) * e / N.\n\nThe proof maintains an upper bound u on the sum of cached excesses in each message row. An empty cell contributes zero. A new hash value increases the bound by at most its excess, of mean e. A hit leaves the row unchanged. The uniform signing salt therefore limits the immediate expected cost to t + u/N even if the message depends on earlier replies. With s and h queries left, the bound for the joint output and state adds s*u/N to the displayed expression. Induction on the oracle program closes this bound, starting with an empty cache. The common verification and freshness test cannot increase total variation.",
+  "novelty": "The pinned abs_advantage_toReal_sub_le_of_trapdoorSample_measureTVDist pays a uniform worst-target error on every signature. Taking b(k) to be the largest d at that key recovers this price per key. Taking b(k) = 0 instead charges the mean for each signature and weights possible reuse by the mean positive excess alone. Unlike a comparison restricted to executions without repeated salts, the proof retains every cache hit and adds no separate salt-collision probability. Neither sampler needs correctness, regularity or common support.\n\nFor scale, suppose E[d] <= 2^-300 at every generated key but some target has distance one. With b = 0, e <= E[d]. At s = h = 2^64 and N = 2^320 the formula gives at most 2^-236 + 1.5 * 2^-492 < 2^-235, whereas the uniform worst-target estimate is vacuous. This arithmetic illustrates the general theorem, not a measured error or a separate formal claim.",
+  "research_direction": "Classical random-oracle unforgeability and adaptive query bounds for salted GPV hash-and-sign signatures",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/SamplerTransport.lean#L212-L294",
+      "relationship": "The pinned two-sided comparison assumes a uniform TV bound at all targets of all honest keys. The new inequality uses target averages and a separate excess term for adaptive reuse."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/FlagHandlers.lean#L923-L984",
+      "relationship": "The real handler draws the salt, reads the cache and samples at the returned target. We use these transitions while tracking excess by message rather than stopping on the salt flag."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/AppendQuery.lean#L266-L279",
+      "relationship": "Identifies each EUF-CMA advantage with the key-generation average of the real verification game. We apply this identity to both samplers."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/EvalDist/Sum.lean#L42-L200",
+      "relationship": "Provides contraction under a common continuation and averaging under a common draw. The new argument supplies the affine cache bound for those operations."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/Security.lean#L208-L218",
+      "relationship": "Gives the 320-bit salt and 2^64 query scale used in the conditional illustration, not a sampler accuracy estimate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/133c3a4b125d00d3a44b6a3413b15be0989d81b9/research/submissions/vcvio-gpv-salt-collision-exact-frontier.json",
+      "relationship": "Computes the collision probability for fixed cache families. Here answers and future queries are adaptive, and a hit costs sampler discrepancy rather than a unit failure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/168ac434ee00b5d374a656b8588f598d71a46fbe/research/submissions/vcvio-gpv-euf-cma-endpoints-single-guessing-term-union-salt-sum.json",
+      "relationship": "Sharpens the guessing and salt terms in a forgery reduction under correctness and regularity. It does not compare the two real sampler games."
+    },
+    {
+      "reference": "https://github.com/playfaculty/post-quantum-signatures/blob/cc1c3d94d294d75b3bc787c26119d924476557a9/research/submissions/vcvio-gpv-smooth-joint-sampler-euf-cma.json",
+      "relationship": "The smooth joint-law comparison bounds clean success against a correct regular reference and adds a full salt sum. Our two-sided sampler comparison keeps flagged executions and scales reuse by mean excess."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The question came from comparing the uniform sampler bound with the exact lazy-cache transitions in pinned VCVio. Tracking the sum above a threshold for every message makes the estimate survive adaptive message choices. The proof was developed directly for those transitions. The comparison covers the pinned GPV files and related public GPV submissions listed here, not an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-gpv-euf-cma-cache-weighted-sampler-transport.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-gpv-euf-cma-cache-weighted-sampler-transport.json --lean under post-quantum-signatures Policy v7 with Lean 4.36.0 and the pinned VCVio library. Check GPVCacheTransport.result in the standalone bundle."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the cache excess invariant, proved the adaptive sampler comparison and prepared the Lean artifact and explanation with AI assistance."
+  },
+  "limitations": "This is a conditional GPV EUF-CMA sampler-transport precision budget. It bounds the change in success probability, not the full forgery probability. It does not estimate Falcon's actual sampler, prove signing correctness or cover quantum queries. The model uses uniform salts and uniform fresh hash values. The bound need not be tight. No FORS predicate or implementation cost model applies. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, s) for arbitrary s, including 2^16 and 2^20."
+}
