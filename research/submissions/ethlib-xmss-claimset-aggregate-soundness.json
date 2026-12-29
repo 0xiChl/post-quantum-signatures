@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanXMSS claim-set aggregate soundness lift, duplication invariance, exact entry cost (formal)",
+  "claim": "For EthLib XMSSChecks.claimSet: single-signature VerifySoundOn lifts to AggregateSoundOn (an accepted aggregate certifies every key of every statement signed its message), acceptance is invariant under duplicating a statement, and every accepted proof has byte length exactly 1620 times its entry count with distinct claims bounded by entries. Consumer: beacon-chain/leanVM aggregator accepting STARK aggregate proofs via claim-set checks.",
+  "novelty": "Upstream EthLib proves claim-set prover completeness/merge and states check soundness assumptions, but no theorem lifts VerifySoundOn to AggregateSoundOn for claimSet, nor duplication invariance or exact accepted-proof entry cost. Live gh searches claimSet AggregateSoundOn / XMSSChecks claimSet sound 0 hits; closed #3635/#2436/#2513 are message-grouping/claim-multiset/duplicate-pubkey frontiers, none states the soundness lift.",
+  "prior_art": [
+    {
+      "reference": "EthLib Proofs/Xmss/ClaimSet prover completeness and merge",
+      "relationship": "Prover side only; no VerifySoundOn-to-AggregateSoundOn soundness lift for claimSet checks."
+    },
+    {
+      "reference": "Closed PR #3635 claim-set message-grouping frontier",
+      "relationship": "Grouping frontier; no aggregate soundness consequence or duplication invariance."
+    },
+    {
+      "reference": "Closed PR #2436 claim-multiset frontier and #2513 duplicate-pubkey threshold",
+      "relationship": "Multiset/threshold frontiers; neither states the soundness lift or exact accepted-proof entry cost."
+    }
+  ],
+  "research_direction": "leanXMSS aggregate proof claim-set soundness for beacon-chain aggregation",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures",
+        "title": "EthLib XMSSChecks.claimSet",
+        "authors": [
+          "track contributors"
+        ],
+        "relationship": "Upstream claim-set checks, VerifySoundOn/AggregateSoundOn definitions are the anchor; this bundle adds the soundness lift, duplication invariance and exact entry cost.",
+        "priority_evidence": "Upstream proves prover completeness/merge and states soundness assumptions separately; no lift theorem."
+      }
+    ],
+    "discovery_basis": "Upstream states claim-set soundness assumptions separately with no VerifySoundOn-to-AggregateSoundOn lift theorem for XMSSChecks.claimSet."
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/ethlib-xmss-claimset-aggregate-soundness.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/ethlib-xmss-claimset-aggregate-soundness.json. Local Lean --trust=0 clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75"
+  },
+  "limitations": "Soundness is conditional on the single-signature VerifySoundOn assumption; no STARK prover soundness, no concrete XMSS instantiation bound beyond the 1620-byte entry size."
+}
