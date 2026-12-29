@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir with aborts: exact capped Hellinger affinity and a square-root simulation bound for adaptive EUF-CMA",
+  "research_direction": "Classical random-oracle unforgeability for ML-DSA-style signatures with bounded retries and adaptive signing requests.",
+  "claim": "CappedAffinity.result bounds SignatureAlg.unforgeableAdvantage for FiatShamirWithAbort.inROM in VCVio. Fix an identification scheme with aborts, a generable relation, decidable equality for commitments and messages, sampleable challenges, attempt cap n, any public-key simulator and a chosen-message adversary. Let bad keys have probability at most delta. Only on good pairs in the support of key generation, assume that each commitment has probability at most eps, honest abort probability is at most p < 1, and FiatShamir.signHashQueryBound holds with s signing and h hash queries.\n\nFor a key pair k, let P and Q be the honest and simulated one-attempt laws, a and b their respective abort probabilities and G(x) the sum of x^i for 0 <= i < n. Over non-aborting transcripts z (commitment, challenge, response), set F(k) = sqrt(a^n b^n) + sqrt(G(a) G(b)) sum_z sqrt(P(z) Q(z)). Inside the proof, a private lemma shows this equals the Hellinger affinity of the two private first-success loops, including exhaustion.\n\nLet B be the plain EUF-NMA advantage of simulatedEufNmaAdv and C = cmaToNmaLoss(s,h,eps,p,0,delta) = 2s(h+1)eps/(1-p) + s(s+1)eps/(2(1-p)^2) + delta. For every nonnegative weight t, the EUF-CMA advantage is at most C + t B + E_k[(1-t + sqrt((1+t)^2 - 4t F(k)^(2s)))/2]. The expectation uses the actual key generator. As an algebraic consequence at t = 1, the simulation term specializes to E_k[sqrt(1-F(k)^(2s))], which is at most sqrt(s) times E_k[sqrt(1-F(k)^2)] (a derived consequence rather than a separate exported conjunct). No bound on simulator aborts, common support or per-attempt total variation is required.",
+  "novelty": "The loop-HVZK reduction adds a total variation bound s times. Here the proof computes capped affinity from single attempts and multiplies a lower bound on affinity through the actual adaptive signing program. Cauchy-Schwarz applies separately to the final win and loss events. A signing request costs one factor F, even with the evolving hash cache and signed-message log. Other requests and the common verification step cost no factor. A weighted binary test then bounds the win probability without multiplying collision or bad-key costs by t. The proof also localizes the two upstream collision bounds by fixing the adversary code at each generated good key.\n\nFor example, suppose both loops exhaust with probability 1/2. Conditional on returning a transcript, they exchange probabilities (1+d)/2 and (1-d)/2 of two classes, with identical laws within classes. Then F = (1+sqrt(1-d^2))/2. Loop total variation costs s d/2 for 0 <= d <= 1. Since 1-F^2 <= d^2, t = 1 costs at most sqrt(s)d. At t = 2 the term is at most 2(1-F^(2s)) <= 2s d^2, in exchange for 2B instead of B. For s = 2^32 and d = 2^-64 this last additive cost is at most 2^-95 instead of 2^-33. This is a comparison of bounds, not measured parameters.",
+  "limitations": "This classical random-oracle reduction concerns existential forgery on a fresh message. It does not cover superposition queries, prove strong unforgeability or instantiate FIPS 204. The capped formula describes private transcript draws, not independent attempts under a cached live oracle. The original collision estimates still use 1/(1-p). The expectation includes all keys and can overcharge bad keys. The simulator and its one-attempt probabilities must come from the application. The bound need not improve on total variation for every distribution. The theorem proves the weighted inequality, not an optimal weight or an equality for forgery probabilities.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/Security.lean#L314-L343",
+      "relationship": "The pinned plain NMA reduction pays s times the one-attempt simulation distance divided by 1-p. I reuse its collision lemmas and final bridge but replace the simulation argument."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/8fa4cc38077afcef59483aa89494fcf930dd0c2d/research/submissions/vcvio-fsabort-loop-hvzk-cma-nma-frontier.json",
+      "relationship": "The closest merged result assumes a uniform capped-loop total variation bound zeta and pays s zeta. Here the input is the pair of one-attempt laws and the keywise test uses F^(2s)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/9ce555fd52c6d146f524605b7fa29587b4ba30a4/research/submissions/vcvio-fsabort-cma-nma-key-averaged-commitment-guessing.json",
+      "relationship": "Averages the commitment guessing cost across keys. The present expectation instead averages the nonlinear simulation error and retains a pointwise commitment bound on generated good keys."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/943441d87e52d17313327fe0c4dc7313a2048d90/research/submissions/parallel-qrom-fs-aborts-mldsa-tight.json",
+      "relationship": "Uses total variation and order-two Renyi bounds in a parallel quantum model. This proof uses square-root products of masses in the classical VCVio reduction, with no likelihood ratios."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/3add58416f961b93aa029d3676d633e2c8102696/research/submissions/vcvio-fiat-shamir-programmed-cache-acceptance-frontier.json",
+      "relationship": "Optimizes honest sign-then-verify acceptance over initial caches for a fixed message in the non-aborting Sigma transform. Here the cache evolves during adaptive signing and the event is a fresh forgery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/bc1f044b49d8f0d67b282291b2091fe2ff7abc05/research/submissions/vcvio-fs-clipped-overlap-cma-nma.json",
+      "relationship": "Clips shared mass by commitment to price cache size in the non-aborting transform. The new weight multiplies NMA advantage rather than cache size and the overlap includes capped exhaustion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f18c1dd59c17f932f7e04b8ecae0d7835fd15f93/research/submissions/mldsa-withabort-strong-unforgeability-ghost-seam-exact.json",
+      "relationship": "Upgrades freshness to message-signature pairs using completeness and unique responses while keeping the original loss. Here freshness stays message-based and the simulation loss changes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b3b7f0e9dbb8181067397b751f6008ddc0999af5/research/submissions/vcvio-fsabort-optimal-commitment-peak-from-nonabort-fibers.json",
+      "relationship": "Rearranges finite seeds to lower the commitment peak without changing cached signing. Here the representation stays fixed and no finite seed model is needed."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The two private signing loops feed the same cache update. Comparing both outcomes of the final Boolean test suggested carrying affinity through that shared continuation rather than adding distances. The contribution is the capped formula and weighted adaptive bound for this reduction, not the general notion of affinity or the upstream game transitions."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fsabort-capped-affinity-euf-cma.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-fsabort-capped-affinity-euf-cma.json --lean under Policy v7 and inspect CappedAffinity.result."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "I derived and formalized the capped affinity identity, adaptive comparison and weighted EUF-CMA bound with AI assistance."
+  }
+}
