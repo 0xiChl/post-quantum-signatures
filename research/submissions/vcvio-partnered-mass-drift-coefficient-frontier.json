@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio partnered-mass drift: coefficient 1 per singleton digest rate is exact",
+  "claim": "In pinned VCVio a signer grinding for an accepted digest (the WOTS+C/FORS+C retry shape) runs a first-accepted scan over counter positions through one lazy random oracle. At a fixed signing key a cached word acquires a partner when another address of the same key holds a word decoding to the same digest (randomOracle.Partners.Partner), so the digest becomes reachable from two messages. Partnered mass is the probability the scan selects a partnered row and cached mass the probability it selects an initially accepted occupied row. Upstream partnered_mass_drift_outside charges one fresh query outside the scan at the same key for the drift of partnered mass at the singleton digest rate epsilon times the cached mass, and compensate spends exactly that charge in the compensating potential paying for new partnerships across messages at one key. Exactly: a coefficient C bounds the mean partnered mass after a fresh outside query by the original partnered mass plus C * epsilon * cachedMass for every accepted scan, signing key and decoder if and only if 1 <= C. One cached accepted row matched by the fresh reply with probability 1/2 already realizes the full drift, so no budget of this shape can use a smaller coefficient.",
+  "novelty": "Upstream VCVio defines partners and partnered mass for the accepted scan, proves the outside-query drift bound with coefficient 1, and spends it in the compensation budget, but never shows the coefficient cannot be lowered. Screening 2026-12-29: credited research submissions (1770 slugs, research head 91166ffb; no partner/partnered-mass/drift-coefficient/cached-mass slug), the bricks index (generated 2026-12-21; partner/AcceptedScan/partnered zero hits), GitHub open (324 titles) plus closed (5265 titles union) PRs (no partner/partnered-mass title; the only AcceptedScan title is closed #4684, a scan exhaustion frontier for a different quantity), and GitHub PR search for PartnerSet, selection_gain_set_le, partner gain coefficient, unpartnered, partneredMass, partnered-mass drift and the slug (all zero). The exact coefficient frontier, with the one-row sharp instance, is the new content.",
+  "limitations": "It prices exactly the coefficient in the singleton-rate drift charge for one fresh query outside the scan; it does not improve the partnered-mass potential itself, does not show the full compensation budget is attained, and says nothing about queries inside the scan (which carry an extra forced-mass term) or weighted charges that price different digests at different rates.",
+  "research_direction": "Exact coefficient frontier of the outside-query partnered-mass drift charge pricing extraction budgets for grinding signers.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/AcceptedScan/PartnerSet.lean",
+      "relationship": "Pinned upstream selection_gain_set_le: fresh-query first-partner gain over an unpartnered set bounded by epsilon times original selection mass, the step feeding the drift bound. No lower bound on the drift coefficient."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/AcceptedScan/Partners.lean",
+      "relationship": "Pinned upstream Partner definition (same digest at two addresses of one key), monotonicity and uniqueness of the newly partnered old row. It fixes the hazard shape, not the gain coefficient frontier."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/AcceptedScan/PartnerDrift.lean",
+      "relationship": "Pinned upstream partnered_mass_drift and partnered_mass_drift_outside: mean partnered mass after a fresh query bounded by original partnered mass plus epsilon times cached mass (outside case). No lower bound on the coefficient."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/AcceptedScan/Compensation.lean",
+      "relationship": "Pinned upstream compensating potential paying for new partnerships across messages and scan schedules at one key. It consumes the charge; it does not price its coefficient."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4684",
+      "relationship": "Closed AcceptedScan.scanWithAnswer exhaustion frontier (exhaustion probability and append factorization). It prices scan exhaustion, not the partnered-mass drift coefficient."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1770, research head 91166ffb; no partner/partnered-mass/drift slug), bricks index (generated 2026-12-21, partner/AcceptedScan zero hits), open PR titles (324), closed PR titles (5265 union) and GitHub PR search for PartnerSet/selection_gain_set_le/unpartnered/partneredMass/partnered-mass-drift/slug (2026-12-29); upstream proves the coefficient-1 upper bound without showing it is best possible.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/AcceptedScan/PartnerDrift.lean",
+        "title": "VCVio partnered-mass drift bound (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Upstream partnered-mass drift bound with coefficient 1; the root statement proves the exact coefficient frontier.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures policy."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-partnered-mass-drift-coefficient-frontier.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-partnered-mass-drift-coefficient-frontier.json --lean. Selected theorem Contribution.result, imports [VCVio.OracleComp.QueryTracking.RandomOracle.AcceptedScan.Compensation]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the exact coefficient frontier of the VCVio partnered-mass drift charge (model Muse Spark 1.3, harness Muse). Upstream VCVio declarations attributed to VCVio contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
