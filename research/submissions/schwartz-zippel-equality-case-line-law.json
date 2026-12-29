@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Equality case of the pinned Schwartz-Zippel bound d/|F|: met iff every line in some coordinate direction has exactly d zeros; each variable has degree 0 or d",
+  "claim": "SZE.result, over pinned VCVio@de1c84d6 (VCVio/OracleComp/Constructions/SampleableType/SchwartzZippel.lean and ToMathlib/Algebra/MvPolynomial/SchwartzZippel.lean). Setting: a finite field F, a finite index type of variables (empty allowed), the uniform sampler of the assignments, a degree d with 1 <= d < |F|, and a nonzero polynomial f of total degree at most d. The pinned prEvent_eval_eq_zero_univ_le_div bounds the probability that f vanishes at a uniform assignment by d/|F|. The theorem says exactly when that bound is met: (1) Pr[f(x) = 0] = d/|F| if and only if there is a variable i such that EVERY line parallel to the i-th axis (the points obtained from one assignment by changing only coordinate i) contains exactly d zeros of f; (2) when it is met, the degree of f in every variable is 0 or d (never strictly between), the total degree is exactly d, and along EVERY variable of degree d every axis-parallel line contains exactly d zeros. Proof: summing, over every assignment, the zeros of f on the line in direction i through it gives |F| times the zero count of f. If f has degree k in variable i and d = k + a, a line on which f vanishes identically lies in the zero set of the coefficient of X_i^k, a nonzero polynomial of total degree at most a, so the pinned counting bound card_zeros_le_of_totalDegree_le, applied a second time to that coefficient, caps those lines; every other line carries at most k zeros; and a line with all |F| points as zeros forces the restriction to vanish because its degree is below |F| (Mathlib Combinatorial Nullstellensatz). Equality in the pinned bound then forces a*k = 0, which gives (2), and with a = 0 no line vanishes identically and every line carries exactly d zeros, which gives (1). The probability form is bridged to counting by the pinned prEvent_uniformSample. Checked by the official verifier: pass, production_verified, no sorry, axioms propext, Classical.choice, Quot.sound, no dependencies; rendered statement 21,206 bytes.",
+  "novelty": "The pinned VCVio proves only the upper bounds (prEvent_eval_eq_zero_univ_le_div, prEvent_eval_eq_zero_le_div, card_zeros_le_of_totalDegree_le), and so does upstream Verified-zkEVM/VCVio main f245a817 (committed 25 Dec 2026), read on 28 Dec 2026; Mathlib at the pinned fc4f59e5 has only the upper bounds schwartz_zippel_sup_sum and schwartz_zippel_totalDegree. Credited #5447 (another author) proves the exact maximum min(d,|F|)/|F| and exhibits one attainer, a product of distinct linear factors in one coordinate; its own limitations say: \"It does not classify all extremal polynomials (only exhibits the linear-factor attainer)\". This entry is the other direction: what EVERY attainer looks like when d < |F|, namely the line law (1) and the degree rigidity (2), which #5447 neither states nor implies. It is not a reformulation: the converse of (1) is counting, but the forward direction needs the pinned bound a second time, on the leading coefficient in one variable, and an inequality chain that forces a*k = 0. Rejected #4077 treated one variable only. In the literature the minimum-weight codewords of generalized Reed-Muller codes were classified by Delsarte, Goethals and MacWilliams (1970): in this regime an attainer is a scalar times a product of d distinct parallel affine hyperplane equations. Statements (1) and (2) follow from that classification; this entry does not prove the full classification. No formal proof of any equality case is in the pinned libraries, upstream VCVio, Mathlib, or the track: the search on 28 Dec 2026 (1,775 merged records, 4,401 index entries, 330 of the 332 open pull requests carrying a research record, up to #5631) found only #5447 and #4077.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/Constructions/SampleableType/SchwartzZippel.lean",
+      "relationship": "Pinned upstream: prEvent_eval_eq_zero_univ_le_div, the bound d/|F| whose equality case this entry characterises. Upper bound only; no pinned proof is changed and no pinned code is copied."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/ToMathlib/Algebra/MvPolynomial/SchwartzZippel.lean",
+      "relationship": "Pinned upstream: card_zeros_le_of_totalDegree_le, the counting bound. The proof applies it twice, to f and to the leading coefficient of f in one variable."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5447",
+      "relationship": "Credited #5447 (another author): exact maximum min(d,|F|)/|F|, one attainer, and when d/|F| is attainable. Its limitations say it does not classify the extremal polynomials. This entry proves the structure every attainer has for d < |F|; no code of #5447 is reused."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4077",
+      "relationship": "Rejected #4077: the same exact-maximum question in one variable. Different object: this entry is about the multivariate equality case."
+    },
+    {
+      "reference": "P. Delsarte, J.-M. Goethals, F. J. MacWilliams, On generalized Reed-Muller codes and their relatives, Information and Control 16 (1970) 403-442",
+      "relationship": "Classifies the minimum-weight codewords of generalized Reed-Muller codes; for d < |F| this gives the attainers as products of d parallel hyperplane equations, from which (1) and (2) follow. Not formalised here; cited from memory, not re-read for this entry."
+    },
+    {
+      "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/Nullstellensatz.lean",
+      "relationship": "Mathlib eq_zero_of_eval_zero_at_prod_finset, used to show that a restriction of degree below |F| that vanishes on a whole line is zero."
+    }
+  ],
+  "research_direction": "Prove the full Delsarte-Goethals-MacWilliams classification over the pinned bound: every attainer is a scalar times a product of d parallel hyperplanes.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/Constructions/SampleableType/SchwartzZippel.lean",
+        "title": "VCVio Schwartz-Zippel probability bounds at the Policy v7 pin de1c84d6",
+        "authors": [
+          "Katerina Hristova",
+          "Quang Dao"
+        ],
+        "relationship": "States the bound d/|F| that this entry shows is met exactly by the polynomials with the line law, and the degree rigidity those polynomials obey.",
+        "priority_evidence": "Present in Verified-zkEVM/VCVio at the pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34."
+      }
+    ],
+    "discovery_basis": "Read the verdicts of the two track entries on the pinned Schwartz-Zippel bound: #4077 was rejected as the one-variable case, #5447 was credited for the multivariate maximum and says in its limitations that the extremal polynomials are not classified. Worked out the equality case on paper (line sums in one coordinate direction and the pinned bound applied to the leading coefficient), proved it in Lean over the pinned declarations, and ran the official verifier locally. Checked upstream VCVio main, Mathlib at the pin and the whole track as the novelty field says."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/schwartz-zippel-equality-case-line-law.json",
+    "reproduce": "pnp check research/submissions/schwartz-zippel-equality-case-line-law.json --lean, or pnp preflight PR_NUMBER --wait, on the track's pinned Policy v7 verifier (image ba418ed1). Selected theorem SZE.result; imports VCVio.OracleComp.Constructions.SampleableType.SchwartzZippel, Mathlib.Combinatorics.Nullstellensatz, Mathlib.Algebra.MvPolynomial.Monad, Mathlib.Algebra.MvPolynomial.Degrees; no dependencies. A local run of scripts/verify_full_lean.py (pnp da044c0f, policy 1a1c83a6) on the exact artifact bytes (sha256 61c2e0c271e6fa355251e2b26225f9577d712bb16c1a3b8a5a1c3ce9ed72e681, 29,347 bytes) passed on 28 Dec 2026 at 18:16 UTC: no sorry, axioms propext, Classical.choice, Quot.sound; rendered statement 21,206 bytes; intake probe at the default budget: 0 of 2 parts closed."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Stated, proved and checked in one session by one AI coding agent (Claude Code; the session reports the model ID claude-opus-5 and was set to Opus 5.6 on 27 Dec 2026; no second model worked on this entry), working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the target, the statements, the proofs, the prior-art search and the local verifier run. The Schwartz-Zippel bounds are by the VCVio authors. No proof code of another record, and none of the pinned libraries, is reused here."
+  },
+  "limitations": "Only the regime 1 <= d < |F| is treated: at d >= |F| the pinned bound is at least 1 and #5447 already gives the saturated maximum. The statement is written for a finite field; the pinned bound is stated for a finite integral domain, which is a field, so nothing is lost in substance, but the statement does not quantify over domains. Only sampling over the whole field is treated, not the subset-product variant prEvent_eval_eq_zero_le_div. The line law is about lines parallel to a coordinate axis; lines in other directions are not treated. The full geometric classification (the zero set is a union of d parallel affine hyperplanes, equivalently f is a scalar times a product of d distinct shifts of one nonzero linear form) is NOT proved here; (1) and (2) are consequences of it and a first formal step towards it. Delsarte, Goethals and MacWilliams (1970) is cited from memory and was not re-read for this entry. No signature parameter, byte, hash or gas improvement is claimed; the relevance is that a polynomial identity check in a Fiat-Shamir or QROM signature proof pays exactly this bound as its soundness price (as credited #5447 states), and the theorem says which checks make that price tight."
+}
